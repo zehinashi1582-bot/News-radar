@@ -1,0 +1,519 @@
+﻿YouTube_URL抽出iPhone 最終版手順書
+作成日：2026/11/03
+対象：iPhone共有、PC版Chromeブックマークレット、Google Apps Script、Googleスプレッドシート
+
+============================================================
+1. この仕組みでできること
+============================================================
+YouTube動画の情報をGoogleスプレッドシートへ追記します。
+
+保存項目：
+A列：Date（保存日時、日本時間）
+B列：Channel Name（チャンネル名）
+C列：Title（動画タイトル）
+D列：URL（YouTube動画URL）
+
+利用方法：
+・iPhoneのYouTubeアプリから共有して保存
+・PC版ChromeでYouTube動画を開き、ブックマークレットで保存
+
+管理機能：
+・保存件数の確認
+・最新10件の表示
+・見出し行を残して全ログ削除
+
+仕様：
+・YouTube以外のURLは保存しません。
+・iPhoneからタイトルやチャンネル名が渡されない場合は、YouTube oEmbedから取得します。
+・同じURLを複数回保存した場合は、その都度新しい行として追加します。
+・スプレッドシート数式インジェクションを防ぐ処理を含みます。
+
+保存先スプレッドシートID：
+1kgo60bLppWBGSfndQjf3KOXErRpsv3hrEjLCPk3eHVo
+
+保存先シート名：
+ログ
+
+使用中のWebアプリURL：
+https://script.google.com/macros/s/AKfycbx8FPFD0Dgm8hiT0gqrS3ITwpm46dJp7QOzB_6qXQnf1GauIlpZzGXCfO3Ihr3ChmOp/exec
+
+============================================================
+2. Googleスプレッドシートを準備する
+============================================================
+1. 対象のGoogleスプレッドシートを開きます。
+2. 保存先のシート名を「ログ」にします。
+3. 1行目に次の見出しを入力します。
+
+A1：Date
+B1：Channel Name
+C1：Title
+D1：URL
+
+4. 2行目以降は空欄にします。
+
+============================================================
+3. Google Apps Scriptを作成する
+============================================================
+1. PCのブラウザでGoogle Apps Scriptを開きます。
+2. 使用するGoogleアカウントでログインします。
+3. 「新しいプロジェクト」をクリックします。
+4. プロジェクト名を設定します。
+   例：YouTube URLログ保存002
+5. 「コード.gs」に最初から入っているコードをすべて削除します。
+6. 次の完成コードを貼り付けます。
+
+============================================================
+4. コード.gs 完成コード
+============================================================
+const SPREADSHEET_ID = "1kgo60bLppWBGSfndQjf3KOXErRpsv3hrEjLCPk3eHVo";
+const SHEET_NAME = "ログ";
+const COLS = 4;
+
+function doGet(e) {
+  const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = spreadsheet.getSheetByName(SHEET_NAME);
+
+  if (!sheet) {
+    throw new Error("「ログ」タブが見つかりません。");
+  }
+
+  const params = e && e.parameter ? e.parameter : {};
+  const lastRow = sheet.getLastRow();
+
+  const getRows = () =>
+    lastRow > 1
+      ? sheet
+          .getRange(2, 1, lastRow - 1, COLS)
+          .getDisplayValues()
+          .filter(row => row.some(v => v))
+      : [];
+
+  // 全ログ削除（見出し行は残す）
+  if (params.clear === "1") {
+    if (lastRow > 1) {
+      sheet.getRange(2, 1, lastRow - 1, COLS).clearContent();
+    }
+    return ContentService.createTextOutput("全ログ削除完了");
+  }
+
+  // 保存件数確認
+  if (params.count === "1") {
+    return ContentService.createTextOutput("保存件数：" + getRows().length);
+  }
+
+  // 最新10件表示
+  if (params.list === "1") {
+    const logs = getRows()
+      .slice(-10)
+      .reverse()
+      .map(row => row.join(","));
+    return ContentService.createTextOutput(logs.join("\n"));
+  }
+
+  // 受信内容からURLだけを取り出す
+  const input = String(params.url || "").trim();
+  const match = input.match(/https?:\/\/[^\s]+/i);
+  const url = match ? match[0] : "";
+
+  if (!url) {
+    return ContentService.createTextOutput("URLなし：保存しませんでした");
+  }
+
+  // YouTube以外は保存しない
+  if (!isYouTubeUrl(url)) {
+    return ContentService.createTextOutput(
+      "YouTube以外のURLです：保存しませんでした"
+    );
+  }
+
+  let channel = String(params.channel || "").trim();
+  let title = String(params.title || "")
+    .replace(/ - YouTube$/, "")
+    .trim();
+
+  // タイトルまたはチャンネル名がなければYouTubeから取得
+  if (!channel || !title) {
+    const info = fetchYouTubeInfo(url);
+    if (!channel) channel = info.channel || "";
+    if (!title) title = info.title || "";
+  }
+
+  // スプレッドシートで数式として処理されるのを防止
+  const safe = text => {
+    const t = String(text || "").trim();
+    return /^[=+\-@]/.test(t) ? "'" + t : t;
+  };
+
+  const stamp = Utilities.formatDate(
+    new Date(),
+    "Asia/Tokyo",
+    "yyyy/MM/dd HH:mm:ss"
+  );
+
+  sheet.appendRow([
+    stamp,
+    safe(channel),
+    safe(title),
+    url
+  ]);
+
+  return ContentService.createTextOutput(
+    "OK：" + (title || url)
+  );
+}
+
+// YouTube URL判定
+function isYouTubeUrl(url) {
+  try {
+    const text = String(url || "").trim().toLowerCase();
+    return text.includes("youtube.com/") || text.includes("youtu.be/");
+  } catch (err) {
+    return false;
+  }
+}
+
+// YouTubeからタイトルとチャンネル名を取得
+function fetchYouTubeInfo(url) {
+  try {
+    const apiUrl =
+      "https://www.youtube.com/oembed?format=json&url=" +
+      encodeURIComponent(url);
+
+    const response = UrlFetchApp.fetch(apiUrl, {
+      method: "get",
+      muteHttpExceptions: true,
+      followRedirects: true
+    });
+
+    const statusCode = response.getResponseCode();
+    Logger.log("oEmbed status: " + statusCode);
+    Logger.log("oEmbed response: " + response.getContentText());
+
+    if (statusCode !== 200) {
+      return { channel: "", title: "" };
+    }
+
+    const data = JSON.parse(response.getContentText());
+
+    return {
+      channel: data.author_name || "",
+      title: data.title || ""
+    };
+  } catch (err) {
+    Logger.log("fetchYouTubeInfo error: " + err.toString());
+    return { channel: "", title: "" };
+  }
+}
+
+// 初回権限承認用
+function authorize() {
+  const result = fetchYouTubeInfo(
+    "https://youtu.be/4PnEKYbyGEY"
+  );
+  Logger.log(result);
+}
+
+// YouTube情報取得テスト用
+function testYouTubeInfo() {
+  const testUrl =
+    "https://www.youtube.com/watch?v=4PnEKYbyGEY";
+  const result = fetchYouTubeInfo(testUrl);
+  Logger.log("Channel: " + result.channel);
+  Logger.log("Title: " + result.title);
+}
+
+============================================================
+5. appsscript.jsonを設定する
+============================================================
+YouTube oEmbedへ接続するため、外部サービス接続権限を設定します。
+
+1. Apps Script画面左側の歯車アイコン「プロジェクトの設定」を開きます。
+2. 「appsscript.json マニフェスト ファイルをエディタで表示する」をオンにします。
+3. 左側のファイル一覧から「appsscript.json」を開きます。
+4. 中身をすべて削除し、次の内容へ置き換えます。
+
+{
+  "timeZone": "Asia/Tokyo",
+  "dependencies": {},
+  "exceptionLogging": "STACKDRIVER",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/spreadsheets",
+    "https://www.googleapis.com/auth/script.external_request"
+  ],
+  "webapp": {
+    "executeAs": "USER_DEPLOYING",
+    "access": "ANYONE_ANONYMOUS"
+  }
+}
+
+5. 保存します。
+
+必要な権限：
+・Googleスプレッドシートへのアクセス
+・外部サービスへの接続
+
+============================================================
+6. YouTube情報取得をテストする
+============================================================
+1. 「コード.gs」を開きます。
+2. 関数選択欄で「testYouTubeInfo」を選択します。
+3. 「実行」をクリックします。
+4. Googleのアクセス許可画面が表示されたら、必要な権限を許可します。
+5. 実行ログを確認します。
+
+成功の目安：
+oEmbed status: 200
+Channel: チャンネル名
+Title: 動画タイトル
+
+権限エラーの例：
+You do not have permission to call UrlFetchApp.fetch.
+Required permissions:
+https://www.googleapis.com/auth/script.external_request
+
+対処：
+1. appsscript.jsonにscript.external_requestがあることを確認します。
+2. Googleアカウントの「セキュリティ」から対象Apps Scriptプロジェクトの既存アクセス権を削除します。
+3. testYouTubeInfoを再実行します。
+4. スプレッドシートと外部サービスへの接続を再承認します。
+5. 実行ログで「oEmbed status: 200」を確認します。
+
+注意：対象プロジェクト以外の権限は削除しないでください。
+
+============================================================
+7. Webアプリとしてデプロイする
+============================================================
+1. Apps Script画面右上の「デプロイ」をクリックします。
+2. 「新しいデプロイ」をクリックします。
+3. 「種類の選択」の歯車アイコンから「ウェブアプリ」を選択します。
+4. 次のように設定します。
+
+次のユーザーとして実行：自分
+アクセスできるユーザー：全員
+
+5. 「デプロイ」をクリックします。
+6. 表示されたWebアプリURLをコピーします。
+7. URLの末尾が「/exec」であることを確認します。
+
+コードまたはappsscript.jsonを変更した場合：
+1. 「デプロイ」をクリックします。
+2. 「デプロイを管理」をクリックします。
+3. 使用中のデプロイの鉛筆アイコンをクリックします。
+4. バージョンで「新バージョン」を選択します。
+5. 「デプロイ」をクリックします。
+
+通常、既存デプロイを更新した場合はWebアプリURLを変更する必要はありません。
+
+============================================================
+8. Webアプリ単体の動作確認
+============================================================
+ブラウザで次を確認します。
+
+A. Webアプリ本体
+【WebアプリURL】
+
+表示例：
+URLなし：保存しませんでした
+
+B. URL保存
+【WebアプリURL】?url=https://youtu.be/4PnEKYbyGEY
+
+表示例：
+OK：動画タイトル
+
+C. 保存件数
+【WebアプリURL】?count=1
+
+D. 最新10件
+【WebアプリURL】?list=1
+
+E. 全ログ削除
+【WebアプリURL】?clear=1
+
+注意：全ログ削除では、見出し行を残して2行目以降のA列からD列を消去します。元には戻せません。
+
+============================================================
+9. iPhoneショートカットを作成する
+============================================================
+1. iPhoneで「ショートカット」アプリを開きます。
+2. 新しいショートカットを作成します。
+3. 名前を設定します。
+   例：YouTube URL保存
+4. 共有シートから受け取る項目を「URL」にします。
+5. 「テキスト」アクションを追加します。
+6. テキスト欄へ次の内容を設定します。
+
+【WebアプリURL】?url=［ショートカットの入力］
+
+実際の形式：
+https://script.google.com/macros/s/AKfycbx8FPFD0Dgm8hiT0gqrS3ITwpm46dJp7QOzB_6qXQnf1GauIlpZzGXCfO3Ihr3ChmOp/exec?url=［ショートカットの入力］
+
+「ショートカットの入力」は文字として手入力せず、青い変数を挿入します。
+
+7. 「URLの内容を取得」アクションを追加します。
+8. 入力には直前の「テキスト」を指定します。
+9. 「クイックルック」アクションを追加します。
+10. クイックルックには「URLの内容」を指定します。
+
+完成形：
+共有シートからURLを受け取る
+  ↓
+テキスト
+WebアプリURL?url=［ショートカットの入力］
+  ↓
+URLの内容を取得
+  ↓
+URLの内容をQuick Lookで表示
+
+重要：編集画面の再生ボタンではなく、YouTubeアプリの共有画面から実行します。
+
+============================================================
+10. iPhoneから保存する
+============================================================
+1. iPhoneでYouTubeアプリを開きます。
+2. 保存したい動画を開きます。
+3. 「共有」をタップします。
+4. 「その他」をタップします。
+5. 作成したショートカットをタップします。
+6. Quick Lookに「OK：動画タイトル」と表示されることを確認します。
+7. スプレッドシートの「ログ」シートを確認します。
+
+============================================================
+11. PC版Chromeブックマークレットを作成する
+============================================================
+このブックマークレットは、現在開いているYouTube動画ページから、URL、チャンネル名、タイトルを取得してWebアプリへ送ります。
+
+1. PC版Chromeで任意のページを開きます。
+2. アドレスバー右側の星印からブックマークを作成します。
+3. 作成したブックマークを右クリックし、「編集」をクリックします。
+4. 次の内容を設定します。
+
+名前：
+YouTube URL保存
+
+URL（1行で入力）：
+javascript:(()=>{const q=s=>{const e=document.querySelector(s);return e?e.textContent.trim():''};const ch=q('#owner #channel-name a')||q('ytd-video-owner-renderer ytd-channel-name a');const t=q('h1.ytd-watch-metadata')||document.title;location.href='https://script.google.com/macros/s/AKfycbx8FPFD0Dgm8hiT0gqrS3ITwpm46dJp7QOzB_6qXQnf1GauIlpZzGXCfO3Ihr3ChmOp/exec?url='+encodeURIComponent(location.href)+'&channel='+encodeURIComponent(ch)+'&title='+encodeURIComponent(t);})()
+
+使い方：
+1. PC版Chromeで保存したいYouTube動画を開きます。
+2. ブックマークバーの「YouTube URL保存」をクリックします。
+3. 「OK：動画タイトル」と表示されれば成功です。
+4. 必要に応じてブラウザの戻るボタンで動画ページへ戻ります。
+
+============================================================
+12. 管理用ブックマーク
+============================================================
+必要に応じて次のブックマークを作成します。
+
+A. 保存件数
+名前：YouTube 保存件数
+URL：
+https://script.google.com/macros/s/AKfycbx8FPFD0Dgm8hiT0gqrS3ITwpm46dJp7QOzB_6qXQnf1GauIlpZzGXCfO3Ihr3ChmOp/exec?count=1
+
+B. 最新10件
+名前：YouTube 最新10件
+URL：
+https://script.google.com/macros/s/AKfycbx8FPFD0Dgm8hiT0gqrS3ITwpm46dJp7QOzB_6qXQnf1GauIlpZzGXCfO3Ihr3ChmOp/exec?list=1
+
+C. 全ログ削除
+名前：YouTube ログ全削除
+URL（1行で入力）：
+javascript:if(confirm('YouTubeの保存ログをすべて削除しますか？'))location.href='https://script.google.com/macros/s/AKfycbx8FPFD0Dgm8hiT0gqrS3ITwpm46dJp7QOzB_6qXQnf1GauIlpZzGXCfO3Ihr3ChmOp/exec?clear=1'
+
+============================================================
+13. 主なエラーと対処
+============================================================
+A. 「リクエストされたファイルは存在しません」
+原因：
+・WebアプリURLが間違っている
+・ライブラリURLを使っている
+・文字が1文字でも異なる
+
+対処：
+・「デプロイを管理」からURLを再コピーする
+・末尾が「/exec」のURLを使う
+・「/macros/library/d/」で始まるURLは使わない
+
+B. 「URLなし：保存しませんでした」
+原因：
+・WebアプリURLだけを開いている
+・ショートカットからURLが渡っていない
+
+対処：
+・テキストが「WebアプリURL?url=［ショートカットの入力］」になっているか確認する
+・共有シートの入力種類を「URL」にする
+・YouTubeアプリの共有画面から実行する
+
+C. 「YouTube以外のURLです」
+原因：YouTube以外のURLが渡されています。
+対処：YouTubeアプリまたはYouTube動画ページから実行します。
+
+D. 日付とURLだけ保存され、タイトルとチャンネル名が空欄
+原因：
+・UrlFetchApp.fetchの外部接続権限がない
+・古い権限だけが承認されている
+
+対処：
+・appsscript.jsonへscript.external_requestを設定する
+・testYouTubeInfoを実行する
+・必要なら対象プロジェクトの権限を削除して再承認する
+
+E. 「Unexpected end of input」
+原因：コードが途中で切れている、または閉じかっこが不足しています。
+対処：コード.gsを全部削除し、完成コードを最初から最後まで貼り直します。
+
+F. 「Illegal return statement」
+原因：古い関数の一部が残り、returnが関数の外へ出ています。
+対処：コード.gsを全部削除し、完成コードを丸ごと貼り直します。
+
+G. Googleログイン画面が表示される
+個人アカウント構成での主な確認事項：
+・Webアプリのアクセス設定を「全員」にする
+・実行ユーザーを「自分」にする
+・新バージョンで再デプロイする
+
+会社アカウント構成の場合：
+会社ドメイン限定のWebアプリでは、iPhoneショートカットの「URLの内容を取得」が会社Googleアカウントの認証を完了できず、doGet(e)へ到達しない場合があります。Quick LookにサインインHTMLが表示され、Apps Scriptの実行履歴が増えない場合は、この認証問題が疑われます。
+
+推奨対応：
+1. ショートカットの「URLの内容を取得」と「Quick Look」を外します。
+2. 作成したURLを「URLを開く」でSafariに開きます。
+3. Safari上で会社Googleアカウントの認証を行います。
+4. それでも止まる場合はGoogle Workspace管理者へ相談します。
+
+禁止・注意事項：
+・会社スプレッドシートを個人Googleアカウントへ共有しない
+・会社の外部共有制限を回避しない
+・Apps Scriptを無断で「全員」公開しない
+・会社データを個人スプレッドシートへ複製しない
+・パスワード、確認コード、認証情報をコードへ埋め込まない
+
+============================================================
+14. 最終確認チェックリスト
+============================================================
+□ スプレッドシートのシート名が「ログ」になっている
+□ A1からD1にDate、Channel Name、Title、URLがある
+□ コード.gsを完成コードへ置き換えた
+□ appsscript.jsonへ2つのOAuthスコープを設定した
+□ testYouTubeInfoでoEmbed status: 200を確認した
+□ Webアプリを「自分として実行」でデプロイした
+□ 個人運用ではアクセス範囲を「全員」にした
+□ コード変更後に新バージョンで再デプロイした
+□ Webアプリ単体のURL保存テストに成功した
+□ iPhoneの共有画面から保存できた
+□ PC版Chromeのブックマークレットから保存できた
+□ スプレッドシートにDate、Channel Name、Title、URLが記録された
+
+============================================================
+15. 参照元
+============================================================
+・Code bookmark.txt
+・Code,gs.txt
+・Code_appsscript.json.txt
+・YouTube_URLログ保存_001手順書.txt
+・YouTube_URL抽出002_iPhone共有_手順書.txt
+・会社iPhoneから会社アカウントのスプレッドシートへ自動追記できない理由.txt
+・2026 1.docx
+
+以上

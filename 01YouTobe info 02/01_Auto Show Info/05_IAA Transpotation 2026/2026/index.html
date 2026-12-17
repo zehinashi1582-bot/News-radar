@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<base target="_blank">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-27 Auto show info | IAA TRANSPORTATION 2026</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:#222;font-family:Arial,"Yu Gothic",Meiryo,sans-serif;font-size:12px}
+
+/* ===== Header: logo and title ===== */
+.header{
+  height:140px;
+  background:linear-gradient(#171717,#0a0a0a);
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  padding:0 20px;
+  position:relative;
+}
+.site-title{
+  font-size:38px;
+  font-weight:700;
+  color:#fff;
+  margin:0;
+  letter-spacing:1px;
+  justify-self:start;
+  padding-left:20px;
+  align-self:center;
+  white-space:nowrap;
+}
+.logo-box{
+  width:600px;
+  height:100%;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  justify-self:center;
+  align-self:center;
+}
+.logo-box img{width:auto;height:auto;max-width:80%;max-height:80%;object-fit:contain}
+
+/* ===== Main layout: Multi-column ===== */
+.main{padding:20px 20px 0;max-width:100%;width:100%}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(6, 1fr);
+  grid-auto-rows:auto;
+  gap:20px;
+  align-items:start;
+  max-width:100%;
+  width:100%;
+}
+
+.info{
+  width:255px;
+  min-height:155px;
+  padding:2px 6px;
+  line-height:1.35;
+  font-size:12px;
+}
+.info a{color:#0563c1;text-decoration:underline}
+
+/* ===== Preview panes ===== */
+.preview{
+  width:100%;
+  height:500px;
+  border:1px solid #ccc;
+  background:#f4f4f4;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+}
+.preview iframe{width:100%;height:100%;border:0;background:#fff;display:block;flex:1}
+.preview img{width:100%;height:100%;object-fit:contain;background:#f4f4f4;display:block}
+.preview embed{width:100%;height:100%;border:0;flex:1}
+.preview object{width:100%;height:100%;flex:1}
+
+/* Preview controls */
+.preview-controls{
+  display:flex;
+  gap:8px;
+  padding:8px;
+  background:#f8f8f8;
+  border-bottom:1px solid #ccc;
+  align-items:center;
+  flex-shrink:0;
+}
+.preview-btn{
+  background:#fff;
+  border:1px solid #bbb;
+  padding:4px 12px;
+  font-size:11px;
+  cursor:pointer;
+  border-radius:3px;
+  color:#333;
+  transition:all 0.2s;
+}
+.preview-btn:hover{
+  background:#e8e8e8;
+  border-color:#888;
+}
+.preview-title{
+  flex:1;
+  font-size:11px;
+  color:#555;
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.preview-content{
+  flex:1;
+  position:relative;
+  overflow:auto;
+}
+.preview-content iframe,
+.preview-content embed,
+.preview-content object{
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+/* optional scrollbar-like accent to visually match reference */
+.scroll-accent{position:absolute;right:3px;top:8px;width:7px;height:16px;border-radius:5px;background:#8d8d8d;pointer-events:none}
+
+/* ===== YouTube ===== */
+.video{width:100%;height:400px;background:#111;position:relative;overflow:hidden}
+.video iframe{width:100%;height:100%;border:0}
+.video video{width:100%;height:100%;object-fit:contain}
+.video-label{position:absolute;left:7px;top:7px;color:#fff;font-size:12px;z-index:2;text-shadow:0 1px 2px #000;pointer-events:none}
+
+/* ===== YouTube Embed ===== */
+.youtube-embed{
+  width:100%;
+  height:400px;
+  background:#000;
+  border:1px solid #ccc;
+  overflow:hidden;
+}
+.youtube-embed iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+/* ===== Link list preview ===== */
+.url-box{width:255px;height:145px;border:1px solid #bbb;background:#fafafa;padding:12px;font-size:9px;line-height:1.4;overflow:auto}
+.url-box a{display:block;color:#5b62aa;text-decoration:underline;margin-bottom:2px}
+
+/* ===== file links ===== */
+.file-title{font-size:10px;text-decoration:underline;text-decoration-color:#d00000;text-underline-offset:4px;color:#111;margin:50px 12px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-sub{font-size:7px;margin:8px 12px;color:#222}
+
+/* ===== PDF link box ===== */
+.pdf-link{
+  width:255px;
+  height:145px;
+  background:#fff;
+  border:1px solid #ccc;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  transition:all 0.2s;
+}
+.pdf-link:hover{
+  border-color:#0563c1;
+  background:#f9f9f9;
+}
+.pdf-icon{
+  width:48px;
+  height:48px;
+  background:#d13438;
+  border-radius:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+.pdf-name{
+  font-size:11px;
+  color:#222;
+  text-align:center;
+  padding:0 10px;
+  line-height:1.3;
+  word-break:break-all;
+}
+.txt-icon{background:#5b9bd5}
+.doc-icon{background:#2b579a}
+
+@media(max-width:2200px){
+  .grid{grid-template-columns:repeat(5, 1fr)}
+}
+@media(max-width:1800px){
+  .grid{grid-template-columns:repeat(4, 1fr)}
+}
+@media(max-width:1400px){
+  .grid{grid-template-columns:repeat(3, 1fr)}
+}
+@media(max-width:1000px){
+  .grid{grid-template-columns:repeat(2, 1fr)}
+}
+@media(max-width:750px){
+  .header{height:auto;grid-template-columns:1fr;padding:20px;gap:20px}
+  .site-title{font-size:36px;justify-self:center;padding-left:0}
+  .logo-box{width:400px;height:120px}
+  .grid{grid-template-columns:1fr}
+  .preview{height:400px}
+  .video{height:300px}
+  .youtube-embed{height:300px}
+}
+@media(max-width:570px){
+  .header{padding:15px}
+  .site-title{font-size:28px}
+  .logo-box{width:300px;height:90px}
+}
+
+/* ===== Scroll Animation ===== */
+.scroll-item{
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Animation states */
+.scroll-item.scroll-hidden{
+  opacity:0;
+  transform:translateY(30px);
+}
+
+.scroll-item.scroll-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Cascade delay for each item */
+.grid .scroll-item:nth-child(1){transition-delay:0.1s}
+.grid .scroll-item:nth-child(2){transition-delay:0.2s}
+.grid .scroll-item:nth-child(3){transition-delay:0.3s}
+.grid .scroll-item:nth-child(4){transition-delay:0.4s}
+.grid .scroll-item:nth-child(5){transition-delay:0.5s}
+.grid .scroll-item:nth-child(6){transition-delay:0.6s}
+/* ===== Auto Show unified header ===== */
+.header{height:140px;display:grid;grid-template-columns:1fr 520px 1fr;align-items:center;padding:0 20px}
+.site-title,.header-title{font-size:30px!important;font-weight:600!important;justify-self:start;padding-left:10px!important;white-space:nowrap;grid-column:1}
+.logo-box{width:520px;max-width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;justify-self:center;grid-column:2}
+.header-caption{font-size:28px;font-weight:600;justify-self:end;align-self:start;padding:10px 20px 0 0;text-align:right;white-space:nowrap;grid-column:3}
+@media(max-width:1200px){.header{grid-template-columns:minmax(0,1fr) minmax(0,45%) minmax(0,1fr)}.site-title,.header-title{font-size:28px!important}.header-caption{font-size:22px;padding-right:10px}.logo-box{height:140px}}
+@media(max-width:750px){.header{height:auto;grid-template-columns:1fr;padding:20px;gap:14px}.site-title,.header-title,.logo-box,.header-caption{grid-column:1}.site-title,.header-title{justify-self:center;padding:0!important;font-size:26px!important}.logo-box{width:400px;height:120px}.header-caption{font-size:22px;justify-self:center;align-self:center;padding:0;text-align:center;white-space:normal}}
+@media(max-width:570px){.site-title,.header-title{font-size:22px!important}.logo-box{width:300px;height:90px}.header-caption{font-size:18px}}
+/* ===== Unified source footer ===== */
+.footer{width:100%;margin:60px 0 0;background:#fff;border-top:1px solid #ddd;padding:20px 40px;text-align:center;color:#999;font-size:12px}
+.header{position:relative}.header-brand{position:absolute;top:25px;right:40px;font-size:19.6px;font-weight:600;color:#fff;transform:translateY(-9px);z-index:1}</style>
+</head>
+<body>
+
+<!-- ===== Breadcrumb Navigation ===== -->
+<nav style="background:#fff;border-bottom:1px solid #ddd;padding:8px 20px;font-size:11px;color:#666">
+  <a href="../../../index.html" style="color:#0563c1;text-decoration:none">YouToube info.</a> &gt;
+  <a href="../../index.html" style="color:#0563c1;text-decoration:none">Auto Show Info</a> &gt;
+  <a href="../index.html" style="color:#0563c1;text-decoration:none">IAA Transportation</a> &gt; 2026
+</nav>
+
+<header class="header">
+  <div class="site-title">IAA Transportation 2026</div>
+  <div class="logo-box">
+    <img src="Image/IAA TRANSPORTATION 2026.png" alt="IAA TRANSPORTATION">
+  </div>
+  <div style="color:#fff;font-size:28px;font-weight:600;justify-self:end;align-self:start;padding-right:20px;padding-top:10px;text-align:right;white-space:nowrap;">Auto Show Infor.</div>
+<span class="header-brand">YouTobe info.</span></header>
+
+<main class="main">
+  <div class="grid">
+
+    <!-- 開催概要（txtファイル） -->
+    <section class="preview scroll-item">
+      <div class="preview-controls">
+        <span class="preview-title">開催概要</span>
+        <a href="Document/開催概要.txt" target="_blank" class="preview-btn" style="text-decoration:none">全画面表示</a>
+      </div>
+      <div class="preview-content">
+        <iframe src="Document/開催概要.txt" title="開催概要" sandbox="allow-same-origin"></iframe>
+      </div>
+      <div class="scroll-accent"></div>
+    </section>
+
+    <!-- IAA Transportation 2026 Executive Briefing（PDF） -->
+    <section class="preview scroll-item">
+      <div class="preview-controls">
+        <span class="preview-title">IAA Transportation 2026 Executive Briefing</span>
+        <a href="Document/IAA_Transportation_2026_Executive_Briefing.pdf" target="_blank" class="preview-btn" style="text-decoration:none">全画面表示</a>
+      </div>
+      <div class="preview-content">
+        <embed src="Document/IAA_Transportation_2026_Executive_Briefing.pdf#view=FitH&toolbar=0&navpanes=0&scrollbar=1" type="application/pdf">
+      </div>
+      <div class="scroll-accent"></div>
+    </section>
+
+    <!-- The Commercial EV Logistics OS Strategy（PDF） -->
+    <section class="preview scroll-item">
+      <div class="preview-controls">
+        <span class="preview-title">The Commercial EV Logistics OS Strategy</span>
+        <a href="Document/The_Commercial_EV_Logistics_OS_Strategy.pdf" target="_blank" class="preview-btn" style="text-decoration:none">全画面表示</a>
+      </div>
+      <div class="preview-content">
+        <embed src="Document/The_Commercial_EV_Logistics_OS_Strategy.pdf#view=FitH&toolbar=0&navpanes=0&scrollbar=1" type="application/pdf">
+      </div>
+      <div class="scroll-accent"></div>
+    </section>
+
+    <!-- The European EV Reacceleration（PDF） -->
+    <section class="preview scroll-item">
+      <div class="preview-controls">
+        <span class="preview-title">The European EV Reacceleration</span>
+        <a href="Document/The_European_EV_Reacceleration.pdf" target="_blank" class="preview-btn" style="text-decoration:none">全画面表示</a>
+      </div>
+      <div class="preview-content">
+        <embed src="Document/The_European_EV_Reacceleration.pdf#view=FitH&toolbar=0&navpanes=0&scrollbar=1" type="application/pdf">
+      </div>
+      <div class="scroll-accent"></div>
+    </section>
+
+    <!-- リンク集（PDF） -->
+    <section class="preview scroll-item">
+      <div class="preview-controls">
+        <span class="preview-title">リンク集</span>
+        <a href="Document/IAA TRANSPORTATION 2026_リンク集.pdf" target="_blank" class="preview-btn" style="text-decoration:none">全画面表示</a>
+      </div>
+      <div class="preview-content">
+        <embed src="Document/IAA TRANSPORTATION 2026_リンク集.pdf#view=FitH&toolbar=0&navpanes=0&scrollbar=1" type="application/pdf">
+      </div>
+      <div class="scroll-accent"></div>
+    </section>
+
+    <!-- YouTube Embed - IAA TRANSPORTATION 2026 -->
+    <section class="youtube-embed scroll-item">
+      <iframe
+        src="https://www.youtube.com/embed/uJeh5ZWZZzY?start=1038"
+        title="IAA TRANSPORTATION 2026"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </section>
+
+  </div>
+</main>
+
+<script>
+// Scroll animation - Maximum Edge compatibility
+window.addEventListener('load', function() {
+  var items = document.querySelectorAll('.scroll-item');
+
+  // First, hide all items
+  for (var i = 0; i < items.length; i++) {
+    items[i].classList.add('scroll-hidden');
+  }
+
+  // Then show them with animation
+  setTimeout(function() {
+    function checkScroll() {
+      var windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+      for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        var rect = item.getBoundingClientRect();
+
+        // Trigger when item enters viewport
+        if (rect.top < windowHeight * 0.85) {
+          item.classList.remove('scroll-hidden');
+          item.classList.add('scroll-visible');
+        }
+      }
+    }
+
+    // Initial check
+    checkScroll();
+
+    // On scroll
+    var scrollTimer;
+    window.addEventListener('scroll', function() {
+      if (scrollTimer) {
+        clearTimeout(scrollTimer);
+      }
+      scrollTimer = setTimeout(checkScroll, 10);
+    });
+  }, 50);
+});
+
+// Preview zoom functionality
+var zoomLevels = {};
+
+function zoomPreview(button, factor) {
+  var preview = button.closest('.preview');
+  var content = preview.querySelector('.preview-content');
+  var previewId = Array.from(document.querySelectorAll('.preview')).indexOf(preview);
+
+  if (!zoomLevels[previewId]) {
+    zoomLevels[previewId] = 1;
+  }
+
+  zoomLevels[previewId] *= factor;
+
+  // Limit zoom range
+  if (zoomLevels[previewId] < 0.5) zoomLevels[previewId] = 0.5;
+  if (zoomLevels[previewId] > 3) zoomLevels[previewId] = 3;
+
+  content.style.transform = 'scale(' + zoomLevels[previewId] + ')';
+  content.style.transformOrigin = 'top left';
+  content.style.width = (100 / zoomLevels[previewId]) + '%';
+  content.style.height = (100 / zoomLevels[previewId]) + '%';
+}
+
+function resetZoom(button) {
+  var preview = button.closest('.preview');
+  var content = preview.querySelector('.preview-content');
+  var previewId = Array.from(document.querySelectorAll('.preview')).indexOf(preview);
+
+  zoomLevels[previewId] = 1;
+  content.style.transform = '';
+  content.style.width = '';
+  content.style.height = '';
+}
+</script>
+
+
+<footer class="footer">
+  YouTobe info.
+</footer>
+</body>
+</html>

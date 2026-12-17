@@ -1,0 +1,374 @@
+YouTube新着抽出 これまでに実施したことのまとめ
+作成日：2026年11月3日
+
+============================================================
+1. 目的
+============================================================
+指定したYouTube公式チャンネルの最新動画をGoogle Apps Scriptで定期的に確認し、
+新しく公開された動画だけを、メーカー・企業グループ別のYouTubeプレイリストへ
+自動追加する仕組みを構築した。
+
+最初は単一チャンネル・単一プレイリスト向けの構成から開始し、その後、
+多数のチャンネル監視、複数プレイリストへの自動振り分け、重複防止、
+Shorts除外、スプレッドシートへの詳細ログ記録、APIクォータ節約へ段階的に拡張した。
+
+============================================================
+2. 初期環境の構築
+============================================================
+・Google Drive上にGoogle Apps Scriptプロジェクトを作成した。
+・Apps Scriptの「サービス」からYouTube Data API v3を追加した。
+・Google CloudプロジェクトをApps Scriptと連携した。
+・YouTube Data API v3を有効化した。
+・OAuth同意画面とテストユーザーを設定し、初回実行時のGoogle認証を行った。
+・checkLatestVideoなどの監視関数を手動実行し、認可と動作を確認した。
+・時間主導型トリガーを設定し、PCを起動していなくてもGoogle側で自動実行される構成にした。
+
+============================================================
+3. 001版で構築した基本機能
+============================================================
+001版では、指定した1つのYouTubeチャンネルを監視し、最新動画を指定した
+1つのプレイリストへ追加する基本構成を作成した。
+
+主な設定項目：
+・監視対象チャンネル：CHANNEL_HANDLE
+・追加先プレイリスト：PLAYLIST_ID
+
+基本的な処理：
+1. 定期的に監視関数を実行する。
+2. 対象チャンネルの最新動画を取得する。
+3. 以前に処理した動画か確認する。
+4. 未登録の動画だけをプレイリストへ追加する。
+5. 実行ログで追加完了または新着なしを確認する。
+
+この段階で、新着動画の自動取得、プレイリスト追加、重複登録防止、
+時間主導型トリガーによる自動運転の基礎を確立した。
+
+============================================================
+4. 002版で行った大量チャンネル対応とクォータ節約
+============================================================
+002版では、多数の自動車・二輪メーカー公式チャンネルを監視できるように拡張した。
+
+主な変更点：
+・複数チャンネルを配列で管理した。
+・チャンネルをA、B、C、Honda、S、Otherなどのグループに分けた。
+・各グループをCHANNEL_HANDLESへ統合した。
+・YouTube.Search.list()の使用をやめた。
+・各チャンネルのアップロード再生リスト経由で最新動画を取得する方式に変更した。
+・BATCH_SIZE単位で処理し、1回の実行負荷を抑える構成にした。
+・処理位置をカーソルとして保存し、次回実行時に続きから巡回するようにした。
+・アップロード再生リストIDをキャッシュして再利用した。
+・監視履歴、処理カーソル、キャッシュの初期化用にresetAllDataを用意した。
+・新規チャンネル追加時の初回投入用にaddLatestOneFromEachChannelを用意した。
+・通常監視用のcheckLatestVideoと、初回投入・リセットの役割を分離した。
+
+運用時の役割：
+・checkLatestVideo：通常の新着監視
+・addLatestOneFromEachChannel：新規チャンネル追加直後の初回確認
+・resetAllData：保存状態に不整合がある場合などの手動初期化
+
+============================================================
+5. 003版で整理した基本構造
+============================================================
+003版では、Apps ScriptとGoogle Cloudの設定条件を整理し、複数チャンネル監視を
+安定して運用するための構造を明確にした。
+
+・CHANNEL_HANDLESに@ハンドルを登録する方式を採用した。
+・ハンドルで取得できない場合に備えてCHANNEL_IDSも使用可能にした。
+・CHANNEL_IDSは空配列でもエラーにならないよう必ず定義した。
+・スクリプトプロパティを利用して追加済み動画や最終処理状態を保存した。
+・チャンネル未検出、認証エラー、API未有効化などの確認項目を整理した。
+・時間主導型トリガーでcheckLatestVideoを定期実行する運用を継続した。
+
+============================================================
+6. 004版で実装した複数プレイリスト自動振り分け
+============================================================
+004版では、チャンネルの所属グループに応じて、追加先プレイリストを自動的に
+切り替える仕組みを実装した。
+
+主な仕組み：
+・プレイリストごとにLIST_001、LIST_002などのチャンネルリストを作成した。
+・各LISTを展開してCHANNEL_HANDLESを自動生成した。
+・LISTとプレイリストIDの関係からPLAYLIST_MAPを自動生成した。
+・checkChannelからチャンネル識別用のkeyを渡し、PLAYLIST_MAP[key]で追加先を決定した。
+
+効果：
+・チャンネル追加時は、対象LISTへハンドルを追加するだけでよくなった。
+・長い対応表を手作業で記述する必要がなくなった。
+・プレイリスト追加や分類変更が容易になった。
+・記述漏れやプレイリスト指定ミスを減らせる構造になった。
+
+============================================================
+7. shi003および派生版で行った検証
+============================================================
+用途に応じて、複数プレイリスト方式だけでなく、単一プレイリストへ統合する構成も検証した。
+
+shi003では次の変更を行った：
+・複数プレイリスト方式をやめ、単一プレイリスト方式へ統一した。
+・大型チャンネルリストをA～Z＋OTHERで管理した。
+・PLAYLIST_MAPを削除した。
+・ADDED_VIDEO_IDSで重複動画を管理した。
+・ログをスプレッドシートへ保存する仕組みを導入した。
+・checkLatestVideoを毎日実行するトリガーを設定した。
+・resetAllDataを維持し、必要時に保存情報を初期化できるようにした。
+
+また、pui003ではAI学習系チャンネルを専用プレイリストへ追加する構成を作り、
+既存のPLAYLIST_MAPへリストを追加するだけで別用途にも展開できることを確認した。
+
+============================================================
+8. APIキーとOAuth認証の整理
+============================================================
+Google CloudのAPIキーについて、公開制限の設定手順も整理した。
+
+APIキーを使用する場合の制限例：
+・アプリケーションの制限：HTTPリファラー
+・許可対象：script.google.comおよびscript.googleusercontent.com
+・APIの制限：YouTube Data API v3
+・APIキーをスクリプトプロパティのAPI_KEYへ保存
+
+一方、現在の主なコードは以下の高度なGoogleサービスを使用している：
+・YouTube.Channels.list()
+・YouTube.PlaylistItems.list()
+・YouTube.PlaylistItems.insert()
+・YouTube.Videos.list()
+
+この構成はGoogleアカウントのOAuth認証で動作するため、コード内にAPIキーを
+直接記載する必要はない。API_KEYやURLパラメータのkey=がコードに存在しなければ、
+基本的にはAPIキーを使わない構成である。
+
+============================================================
+9. YouTube Data APIクォータ対策
+============================================================
+Search APIは1回の呼び出しで大きなクォータを消費するため、大量チャンネル監視には
+不向きであることを確認した。
+
+そのため、現在は次の低負荷方式を採用している：
+1. YouTube.Channels.list()でチャンネル情報を取得する。
+2. contentDetails.relatedPlaylists.uploadsからアップロード再生リストIDを取得する。
+3. YouTube.PlaylistItems.list()で最新動画を1件取得する。
+
+この方式により、Search APIを使用する場合よりもクォータ消費を大幅に抑えられる。
+ただし、多数のチャンネルを短時間に何度も手動実行すると、低負荷方式でも日次クォータを
+使い切る可能性があるため、連続テストを避け、トリガー間隔を適切に設定する運用とした。
+
+============================================================
+10. 現在の完全版で実装している内容
+============================================================
+現在の完全版では、Code.gs.txtに記載された構成を基準として、監視対象を次の4系統に分けて管理している。
+
+・二輪（ni_shi）：14分類
+・中国四輪（tyuyon_shi）：15分類
+・四輪・トラック（yon_shi）：16分類
+・Tech（Tech_shi）：4分類
+
+合計49分類のプレイリストとチャンネルリストを、共通の自動仕分けロジックで運用する構成である。
+各系統では、PLAYLIST_xxx、LIST_xxx、CHANNEL_HANDLES、CHANNEL_IDS、PLAYLIST_MAPを使用し、
+チャンネルの最新動画を対応するプレイリストへ自動的に振り分けている。
+
+------------------------------------------------------------
+10-1. 二輪プレイリスト分類（ni_shi：14分類）
+------------------------------------------------------------
+001 KOVE
+002 ZX MOTO
+003 浙江系：CFMOTO、BENDA
+004 Zongshen／Cyclone
+005 QJ Motor、Benelli
+006 Loncin、VOGE
+007 中国二輪01：Moto Morini、Zero Motorcycles、Italika、LIFAN、SYM、NIU、Ola Electric、YADEA、OMOWAY
+008 中国二輪02：Vmoto Soco、Segway-Ninebot、Gogoro、Haojue、KYMCO
+009 TVS Group、Norton
+010 Bajaj、KTM、Husqvarna、GASGAS
+011 アジア二輪：Hero、Royal Enfield、Yamaha、Kawasaki、Suzukiなど
+012 Piaggio
+013 Honda関連：Honda二輪、Honda Racing、Honda Global、Acuraなど
+014 その他二輪：BMW Motorrad、Ducati、Triumph、Aprilia、Harley-Davidson、Peugeot Motocyclesなど
+
+対応する定数・リスト：
+・PLAYLIST_ni_shi001～PLAYLIST_ni_shi014
+・LIST_ni_shi001～LIST_ni_shi014
+
+------------------------------------------------------------
+10-2. 中国四輪プレイリスト分類（tyuyon_shi：15分類）
+------------------------------------------------------------
+001 Huawei
+002 Xiaomi（小米）
+003 Li Auto
+004 NIO（蔚来汽車）
+005 VOYAH
+006 XPENG（小鵬汽車）
+007 Volvo、Geely、Proton、Lotus、Polestar、Zeekr
+008 BYD（比亜迪）
+009 GWM／Great Wall Motor（長城汽車）
+010 SAIC Group、MG、IM Motors、Wuling、Maxus
+011 Chery系、OMODA、JAECOO
+012 Changan（長安汽車）
+013 GAC Group、AION
+014 JAC（江淮汽車）
+015 Dongfeng Forthing（東風風行）
+
+対応する定数・リスト：
+・PLAYLIST_tyuyon_shi001～PLAYLIST_tyuyon_shi015
+・LIST_tyuyon_shi001～LIST_tyuyon_shi015
+
+------------------------------------------------------------
+10-3. 四輪・トラックプレイリスト分類（yon_shi：16分類）
+------------------------------------------------------------
+001 Tesla
+002 Stellantis Group：Ram、Dodge、Jeep、Chrysler
+003 Stellantis Group：Abarth、Fiat、Alfa Romeo、Maserati
+004 Stellantis Group：DS、Opel、Peugeot、Citroën、Stellantis
+005 GM Group：General Motors、Cadillac、Chevrolet、GMC、Buick
+006 Tata Motors系：Tata Motors、Defender、Range Rover、Jaguar
+007 Hyundai Motor Group：Hyundai、Genesis、Kia
+008 Ford Group：Ford、Lincoln
+009 TRATON・商用車：TRATON、Scania、International、Volkswagen Caminhões e Ônibus、MAN
+010 Volkswagen Group：Volkswagen、Škoda、Lamborghini、Audi、Porsche、Bentley、Scout
+011 BMW Group：BMW、BMW M、MINI
+012 Mercedes-Benz Group：Mercedes-Benz、smart
+013 Renault Group
+014 アジア四輪：Toyota、Nissan、Lexus、Mazda、Subaru、Suzuki、Daihatsu、Mitsubishi
+015 その他四輪：Mahindra、Rolls-Royce、Ferrari、Morgan、McLaren
+016 トラック：UD Trucks、FUSO、HINO、Isuzu、Daimler Truck、DeepWay、Skyworth、Mercedes-Benz Trucks、Electreon
+
+対応する定数・リスト：
+・PLAYLIST_yon_shi001～PLAYLIST_yon_shi016
+・LIST_yon_shi001～LIST_yon_shi016
+
+------------------------------------------------------------
+10-4. Techプレイリスト分類（Tech_shi：4分類）
+------------------------------------------------------------
+001 AIエディタ：GitHub、Claude、OpenAI、Visual Studio Code、Google Antigravity、Cursor
+002 DRAM・NAND・半導体：Micron、Samsung、KIOXIA、SK hynix、TSMC
+003 メジャーテック：Microsoft、Apple Support、Intel、AMD、NVIDIA、NVIDIA Developer
+004 製造装置：ASML、Tokyo Electron、SCREEN
+
+対応する定数・リスト：
+・PLAYLIST_Tech_shi001～PLAYLIST_Tech_shi004
+・LIST_Tech_shi001～LIST_Tech_shi004
+
+------------------------------------------------------------
+10-5. 全系統で共通して実装している機能
+------------------------------------------------------------
+・各分類に対応するPLAYLIST_xxxとLIST_xxxを定義した。
+・各系統のすべてのLISTをCHANNEL_HANDLESへ統合した。
+・CHANNEL_IDSを空配列で定義し、未定義エラーを防止した。
+・PLAYLIST_MAPを各LISTから自動生成した。
+・各ハンドルからチャンネルIDを取得した。
+・チャンネルのアップロード再生リストから最新動画を1件取得した。
+・動画ID、タイトル、URL、実際のチャンネル名を取得した。
+・動画のdurationを取得し、ISO 8601形式から秒数へ変換した。
+・60秒以下の動画をShortsとして除外した。
+・ADDED_VIDEO_IDSで追加済み動画を管理した。
+・追加済み動画は[SKIP]として処理した。
+・新規動画をPLAYLIST_MAPで特定したプレイリストへ追加した。
+・処理結果を各系統のGoogleスプレッドシートのLogsシートへ記録した。
+・YouTube.Search.list()ではなく、Uploads Playlist方式を使用した。
+・Apps ScriptのYouTube高度なサービスとOAuth認証を使用した。
+
+ログ項目：
+A列：実行日時
+B列：ログ内容
+C列：YouTube上のチャンネル名
+D列：動画タイトル
+E列：動画URL
+
+ログ種別：
+・[INFO] 実行開始／実行完了
+・[ADD] 新規動画追加完了
+・[SKIP] Shortsまたは重複動画
+・[WARN] チャンネルや動画が取得できない場合
+・[ERROR] API取得またはプレイリスト追加に失敗した場合
+
+============================================================
+11. 処理フロー
+============================================================
+1. 各系統のcheckLatestVideoを開始し、開始ログを記録する。
+2. 対象系統のCHANNEL_HANDLESを順番に処理する。
+3. YouTube.Channels.list("id", { forHandle: handle })で各ハンドルからチャンネルIDを取得する。
+4. YouTube.Channels.list("contentDetails", { id: channelId })でアップロード再生リストIDを取得する。
+5. YouTube.PlaylistItems.list("snippet", { playlistId, maxResults: 1 })で最新動画を1件取得する。
+6. 動画ID、タイトル、動画URLを取得する。
+7. YouTube.Videos.list("snippet", { id: videoId })でYouTube上のチャンネル名を取得する。
+8. YouTube.Videos.list("contentDetails", { id: videoId })で動画時間を取得する。
+9. convertDurationToSecondsでISO 8601形式のdurationを秒数へ変換する。
+10. 60秒以下の場合はShortsとして[SKIP]を記録する。
+11. ADDED_VIDEO_IDSに動画IDが存在する場合は重複として[SKIP]を記録する。
+12. PLAYLIST_MAP[key]から追加先プレイリストIDを特定する。
+13. YouTube.PlaylistItems.insert()で動画をプレイリストへ追加する。
+14. 追加した動画IDをADDED_VIDEO_IDSへ保存する。
+15. チャンネル名、タイトル、URLを含む[ADD]ログをLogsシートへ記録する。
+16. 全チャンネルの処理終了後、[INFO]実行完了を記録する。
+
+============================================================
+12. 運用上の注意点と今後の確認事項
+============================================================
+・同じチャンネルハンドルを同一LIST内または複数LISTへ重複登録しない。
+  現在のLIST_yon_shi010では@bentleymotorsが2回記載されているため、1件へ整理する。
+
+・YouTubeハンドルは、先頭の@、大文字・小文字、ハイフン、ピリオド、アンダースコアを正確に確認する。
+  LIST_yon_shi014のDaihatsuOfficialは他の値と異なり先頭に@がないため、実際のハンドル形式を確認する。
+
+・002版ではハンドルを@なしで管理していたが、現在のCode.gs.txtはforHandleへ渡す値を@付きで管理している。
+  コードを統合・移植する際は、使用中の形式を混在させない。
+
+・addToPlaylist内で例外をログ記録した後、その例外を再送出していない。
+  このため、追加に失敗しても呼び出し元が後続処理を継続し、ADDED_VIDEO_IDSへ動画IDを保存する可能性がある。
+  catch内でthrow eを実行するか、addToPlaylistがtrue／falseを返す構成への変更を検討する。
+
+・動画URLは次の単純な文字列で設定する。
+  const url = "https://www.youtube.com/watch?v=" + videoId;
+  HTMLのaタグや画面コピー由来の属性をコードへ混入させない。
+
+・videoDetail.items[0]を参照する前に、videoDetail.itemsの存在と件数を確認すると安全である。
+
+・Shorts判定は現状「60秒以下」であるため、YouTube上のShorts分類と完全には一致しない可能性がある。
+  運用目的に応じて、秒数、縦横比、動画URLなどを組み合わせた判定を検討する。
+
+・ADDED_VIDEO_IDSは追加のたびに増加する。
+  長期運用ではスクリプトプロパティの容量を考慮し、一定件数のみ保持する、古いIDを削除する、
+  またはスプレッドシートへ履歴を移す仕組みを検討する。
+
+・現在の各完全版はCHANNEL_HANDLESをforEachで全件処理する構成である。
+  チャンネル数の増加により実行時間やAPIクォータが問題になる場合は、002版のBATCH_SIZE、
+  処理カーソル、Uploads Playlist IDキャッシュを再導入する。
+
+・Search APIは1回100ポイントを消費するのに対し、Uploads Playlist方式は基本的な取得部分では
+  Channels.listとPlaylistItems.listを組み合わせた低負荷方式である。ただし、現在の完全版はさらに
+  Videos.listをsnippet用とcontentDetails用に呼び出しているため、実際の消費量は基本2ポイントより増える。
+
+・手動で連続実行すると、Uploads Playlist方式でも日次クォータを消費する。
+  基本的には時間主導型トリガーに任せ、テスト実行を短時間に繰り返さない。
+
+・Code.gs.txtには二輪、中国四輪、四輪、Techで同じ名前のCHANNEL_HANDLES、CHANNEL_IDS、
+  PLAYLIST_MAP、checkLatestVideo、checkChannel、logToSheet、convertDurationToSeconds、addToPlaylistが記載されている。
+  これらを同一Apps Scriptプロジェクトへそのまま貼り付けると、定数の再宣言や関数名の上書きが発生する。
+  系統ごとにプロジェクトを分けるか、NI_CHANNEL_HANDLES、YON_CHANNEL_HANDLES、checkLatestVideoYonなど、
+  系統別の固有名へ変更する。
+
+・二輪、中国四輪、四輪、Techではログ保存先スプレッドシートIDが異なる。
+  系統別にプロジェクトを分ける場合は現在の構成を維持できるが、統合する場合はログ関数にsheetIdを渡すか、
+  系統別のlogToSheet関数へ分割する。
+
+・PLAYLIST_MAP[key]が未定義の場合、playlistIdが空のまま追加処理へ進む可能性がある。
+  addToPlaylistを呼ぶ前に、追加先プレイリストIDが存在するか確認し、未定義なら[ERROR]または[WARN]で停止する。
+
+============================================================
+13. 最終的に実現したこと
+============================================================
+単一チャンネル向けの簡単な自動追加処理から始め、現在は二輪14分類、中国四輪15分類、
+四輪・トラック16分類、Tech4分類の合計49分類を管理する自動仕分け基盤へ発展した。
+
+監視対象は、自動車・二輪メーカーだけでなく、トラック、EV、中国系自動車グループ、
+AIエディタ、半導体、メジャーテック、半導体製造装置まで拡張されている。
+
+各系統では、CHANNEL_HANDLES、PLAYLIST_MAP、Uploads Playlist方式、Shorts除外、
+ADDED_VIDEO_IDSによる重複防止、Googleスプレッドシートへの5項目ログを共通利用し、
+新しい通常動画を分類別プレイリストへ自動追加できるようになった。
+
+さらに、OAuth認証、YouTube高度なサービス、APIクォータ節約、重複防止、詳細ログ、例外処理、
+時間主導型トリガーを組み合わせ、用途別に横展開しやすい構造を構築した。
+
+今後は、重複・不正ハンドルの整理、追加失敗時の保存処理改善、PLAYLIST_MAP未定義時の停止、
+プロパティ容量対策、系統別関数名への変更、BATCH_SIZE・カーソル・キャッシュ方式の再導入により、
+長期運用時の安定性と保守性をさらに高められる。
+
+以上

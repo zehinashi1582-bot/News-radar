@@ -1,0 +1,200 @@
+============================================================
+SharePoint AI-Generated Alternative Text Behavior Analysis
+============================================================
+
+Purpose
+------------------------------------------------------------
+
+This investigation was conducted to understand:
+
+• The purpose of the accessibility icon displayed on images
+• How AI-generated alternative text (Alt Text) works in SharePoint
+• Whether SharePoint can detect edited images
+
+------------------------------------------------------------
+1. Initial State After Image Upload
+------------------------------------------------------------
+
+When an image is added to a SharePoint page, an accessibility icon
+appears in the upper-left corner of the image.
+
+At this stage, SharePoint analyzes the image and automatically
+generates a suggested alternative text.
+
+Examples:
+
+• Solid black screen with no visible content.
+• Red circular outline centered on a black background.
+• Centered red rectangular outline on black background.
+
+------------------------------------------------------------
+2. Meaning of the Accessibility Icon
+------------------------------------------------------------
+
+The icon displayed in the upper-left corner indicates:
+
+"AI-generated alternative text is awaiting review."
+
+The icon is not part of the image itself.
+
+It is a temporary SharePoint editing overlay shown only during
+the review process.
+
+------------------------------------------------------------
+3. Behavior After Selecting "Change" or "Keep"
+------------------------------------------------------------
+
+Once the user selects:
+
+• Change
+or
+• Keep
+
+the alternative text becomes confirmed.
+
+After confirmation:
+
+• The accessibility icon disappears.
+• SharePoint no longer requests review for that image.
+
+------------------------------------------------------------
+4. Test 1 – Solid Black Image
+------------------------------------------------------------
+
+Image Content:
+
+• Completely black image
+
+Generated Alternative Text:
+
+• Solid black screen with no visible content.
+
+Result:
+
+The AI correctly recognized the image as a black screen without
+visible objects or text.
+
+------------------------------------------------------------
+5. Test 2 – Black Background with Red Circle
+------------------------------------------------------------
+
+Image Content:
+
+• Black background
+• Red circular outline
+
+Generated Alternative Text:
+
+• Red circular outline centered on a black background.
+
+Result:
+
+The AI recognized the circle as a visible graphical object.
+
+------------------------------------------------------------
+6. Test 3 – Black Background with Red Rectangle
+------------------------------------------------------------
+
+Image Content:
+
+• Black background
+• Red rectangular outline
+
+Generated Alternative Text:
+
+• Centered red rectangular outline on black background.
+
+Result:
+
+The AI recognized the rectangle as a distinct graphical object.
+
+------------------------------------------------------------
+7. Does SharePoint Detect Image Editing?
+------------------------------------------------------------
+
+Initial Hypothesis:
+
+SharePoint may detect whether an image has been edited.
+
+Test Result:
+
+No evidence was found to support this hypothesis.
+
+Reasoning:
+
+• Alternative text was generated for a simple red circle.
+• Alternative text was generated for a simple red rectangle.
+• No comparison with an original image appears to occur.
+
+Therefore, SharePoint does not appear to determine whether an image
+has been edited.
+
+Instead, it analyzes only the image currently displayed.
+
+------------------------------------------------------------
+8. What the AI Appears to Analyze
+------------------------------------------------------------
+
+The AI appears to use the following information:
+
+• OCR (text recognition)
+• Shape recognition
+• Object detection
+• Layout analysis
+
+For example, if an image contains:
+
+• A download icon
+• A red circle
+• Instructional text
+
+The AI may interpret the image as:
+
+"A download icon highlighted by a red annotation."
+
+------------------------------------------------------------
+9. Estimated Processing Flow
+------------------------------------------------------------
+
+Image Upload
+      ↓
+AI Image Analysis
+      ↓
+OCR Processing
+      ↓
+Object Detection
+      ↓
+Alternative Text Generation
+      ↓
+Review Pending
+(Accessibility Icon Visible)
+      ↓
+User Selects Change or Keep
+      ↓
+Confirmation Complete
+(Accessibility Icon Hidden)
+
+------------------------------------------------------------
+10. Conclusion
+------------------------------------------------------------
+
+SharePoint does not appear to detect image editing itself.
+
+Instead, SharePoint analyzes the current image content using AI,
+including:
+
+• Text
+• Shapes
+• Icons
+• Overall layout
+
+The accessibility icon indicates that AI-generated alternative text
+is awaiting user review.
+
+Once the user confirms the generated text by selecting "Change" or
+"Keep", the icon disappears and the alternative text is considered
+approved.
+
+============================================================
+End of Report
+============================================================

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<base target="_blank">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q2 2026 Financial Results | Financial Results Info for each year</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:#222;font-family:Arial,"Yu Gothic",Meiryo,sans-serif;font-size:12px}
+
+/* ===== Header ===== */
+.header{
+  background:linear-gradient(#171717,#0a0a0a);
+  color:#fff;
+  padding:25px 40px;
+  box-shadow:0 2px 4px rgba(0,0,0,0.1);
+  position:relative;
+}
+.site-title{
+  font-size:28px;
+  font-weight:600;
+  margin:0;
+  letter-spacing:0.5px;
+}
+.header-right{
+  position:absolute;
+  top:25px;
+  right:40px;
+  color:#fff;
+  font-size:20px;
+  font-weight:600;
+  text-align:right;
+}
+
+/* ===== Main layout: Multi-column ===== */
+.main{padding:20px 20px 0;max-width:100%;width:100%}
+.year-label{margin:0 0 12px;font-size:16px;line-height:20px;color:#333}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  grid-auto-rows:auto;
+  gap:20px;
+  align-items:start;
+  max-width:100%;
+  width:100%;
+}
+
+.info{
+  width:255px;
+  min-height:155px;
+  padding:2px 6px;
+  line-height:1.35;
+  font-size:12px;
+}
+.info a{color:#0563c1;text-decoration:underline}
+
+/* ===== Preview panes ===== */
+.preview{
+  width:100%;
+  height:500px;
+  border:1px solid #ccc;
+  background:#f4f4f4;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+}
+.preview iframe{width:100%;height:100%;border:0;background:#fff;display:block;flex:1}
+.preview img{width:100%;height:100%;object-fit:contain;background:#f4f4f4;display:block}
+.preview embed{width:100%;height:100%;border:0;flex:1}
+.preview object{width:100%;height:100%;flex:1}
+
+/* Preview controls */
+.preview-controls{
+  display:flex;
+  gap:8px;
+  padding:8px;
+  background:#f8f8f8;
+  border-bottom:1px solid #ccc;
+  align-items:center;
+  flex-shrink:0;
+}
+.preview-btn{
+  background:#fff;
+  border:1px solid #bbb;
+  padding:4px 12px;
+  font-size:11px;
+  cursor:pointer;
+  border-radius:3px;
+  color:#333;
+  transition:all 0.2s;
+}
+.preview-btn:hover{
+  background:#e8e8e8;
+  border-color:#888;
+}
+.preview-title{
+  flex:1;
+  font-size:11px;
+  color:#555;
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.preview-content{
+  flex:1;
+  position:relative;
+  overflow:auto;
+}
+.preview-content iframe,
+.preview-content embed,
+.preview-content object{
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+/* optional scrollbar-like accent to visually match reference */
+.scroll-accent{position:absolute;right:3px;top:8px;width:7px;height:16px;border-radius:5px;background:#8d8d8d;pointer-events:none}
+
+/* ===== YouTube ===== */
+.video{width:100%;height:400px;background:#111;position:relative;overflow:hidden}
+.video iframe{width:100%;height:100%;border:0}
+.video video{width:100%;height:100%;object-fit:contain}
+.video-label{position:absolute;left:7px;top:7px;color:#fff;font-size:12px;z-index:2;text-shadow:0 1px 2px #000;pointer-events:none}
+
+/* ===== YouTube Embed ===== */
+.youtube-embed{
+  width:100%;
+  height:400px;
+  background:#000;
+  border:1px solid #ccc;
+  overflow:hidden;
+}
+.youtube-embed iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+/* ===== Link list preview ===== */
+.url-box{width:255px;height:145px;border:1px solid #bbb;background:#fafafa;padding:12px;font-size:9px;line-height:1.4;overflow:auto}
+.url-box a{display:block;color:#5b62aa;text-decoration:underline;margin-bottom:2px}
+
+/* ===== file links ===== */
+.file-title{font-size:10px;text-decoration:underline;text-decoration-color:#d00000;text-underline-offset:4px;color:#111;margin:50px 12px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-sub{font-size:7px;margin:8px 12px;color:#222}
+
+/* ===== PDF link box ===== */
+.pdf-link{
+  width:255px;
+  height:145px;
+  background:#fff;
+  border:1px solid #ccc;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  transition:all 0.2s;
+}
+.pdf-link:hover{
+  border-color:#0563c1;
+  background:#f9f9f9;
+}
+.pdf-icon{
+  width:48px;
+  height:48px;
+  background:#d13438;
+  border-radius:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+.pdf-name{
+  font-size:11px;
+  color:#222;
+  text-align:center;
+  padding:0 10px;
+  line-height:1.3;
+  word-break:break-all;
+}
+.txt-icon{background:#5b9bd5}
+.doc-icon{background:#2b579a}
+
+@media(max-width:2000px){
+  .grid{grid-template-columns:repeat(4, 1fr)}
+}
+@media(max-width:1600px){
+  .grid{grid-template-columns:repeat(3, 1fr)}
+}
+@media(max-width:1200px){
+  .grid{grid-template-columns:repeat(2, 1fr)}
+}
+@media(max-width:750px){
+  .header{padding:20px}
+  .site-title{font-size:24px}
+  .header-right{font-size:16px;top:20px;right:20px}
+  .grid{grid-template-columns:1fr}
+  .preview{height:400px}
+  .video{height:300px}
+}
+@media(max-width:570px){
+  .header{padding:15px}
+  .site-title{font-size:20px}
+  .header-right{font-size:14px;top:15px;right:15px}
+}
+
+/* ===== Document Grid (txt preview) ===== */
+.document-grid{
+  display:grid;
+  width:100%;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:24px;
+}
+.document-preview{
+  height:500px;
+  border:1px solid #ccc;
+  background:#f4f4f4;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.document-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px;
+  background:#f8f8f8;
+  border-bottom:1px solid #ccc;
+}
+.document-title{
+  flex:1;
+  min-width:0;
+  color:#555;
+  font-size:11px;
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.document-content{flex:1;min-height:0}
+.document-content iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+
+@media(max-width:1000px){.document-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){.document-grid{grid-template-columns:1fr}}
+
+/* ===== YouTube section (matches Auto Show style) ===== */
+.video-heading{margin:24px 0 12px;color:#333;font-size:18px;font-weight:600}
+.video-group-toggle{
+  display:block;margin:0 0 12px;padding:0;border:0;background:transparent;
+  color:#00e;font-family:inherit;font-size:14px;font-weight:600;
+  text-decoration:underline;cursor:pointer;
+}
+.video-group-toggle::before{content:"▶";display:inline-block;margin-right:6px;font-size:10px}
+.video-group-toggle[aria-expanded="true"]::before{content:"▼"}
+.video-grid{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:0 0 16px}
+.video-card{overflow:hidden;border:1px solid #ccc;background:#fff}
+.video-title{display:block;padding:8px;color:#333;font-size:11px;font-weight:600;line-height:1.35;text-decoration:none}
+.video-title:hover{text-decoration:underline}
+.video-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+@media(max-width:768px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.video-grid{grid-template-columns:1fr}}
+
+/* ===== Scroll Animation ===== */
+.scroll-item{
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Animation states */
+.scroll-item.scroll-hidden{
+  opacity:0;
+  transform:translateY(30px);
+}
+
+.scroll-item.scroll-visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Cascade delay for each item */
+.grid .scroll-item:nth-child(1){transition-delay:0.1s}
+.grid .scroll-item:nth-child(2){transition-delay:0.2s}
+.grid .scroll-item:nth-child(3){transition-delay:0.3s}
+.grid .scroll-item:nth-child(4){transition-delay:0.4s}
+.grid .scroll-item:nth-child(5){transition-delay:0.5s}
+.grid .scroll-item:nth-child(6){transition-delay:0.6s}
+/* ===== Unified source footer ===== */
+.footer{width:100%;margin:60px 0 0;background:#fff;border-top:1px solid #ddd;padding:20px 40px;text-align:center;color:#999;font-size:12px}
+.header{position:relative}.header-brand{position:absolute;top:25px;right:40px;font-size:19.6px;font-weight:600;color:#fff;transform:translateY(-9px);z-index:1}</style>
+</head>
+<body>
+
+<!-- ===== Breadcrumb Navigation ===== -->
+<nav style="background:#fff;border-bottom:1px solid #ddd;padding:12px 40px;font-size:13px;color:#666">
+  <a href="../../../index.html" style="color:#0563c1;text-decoration:none">YouToube info.</a> /
+  <a href="../../index.html" style="color:#0563c1;text-decoration:none">決算info.</a> /
+  <a href="../index.html" style="color:#0563c1;text-decoration:none">2026決算</a> /
+  Q2
+</nav>
+
+<header class="header">
+  <h1 class="site-title">Q2</h1>
+  <div class="header-right"></div>
+<span class="header-brand">YouTobe info.</span></header>
+
+<main class="main">
+  <div class="year-label">2026</div>
+
+  <!-- Document Grid: txt files -->
+  <div class="document-grid">
+    <section class="document-preview">
+      <div class="document-controls">
+        <span class="document-title">自動車二輪各社 決算説明会動画要約</span>
+      </div>
+      <div class="document-content">
+        <iframe src="Document/01_自動車二輪各社_決算説明会動画要約_20216年Q2.txt?v=202612101504" title="自動車二輪各社 決算説明会動画要約" sandbox="allow-same-origin"></iframe>
+      </div>
+    </section>
+
+    <section class="document-preview">
+      <div class="document-controls">
+        <span class="document-title">日米中メーカー 決算要約</span>
+      </div>
+      <div class="document-content">
+        <iframe src="Document/02_日米中メーカー 決算要約_2026年Q2.txt?v=202612101504" title="日米中メーカー 決算要約" sandbox="allow-same-origin"></iframe>
+      </div>
+    </section>
+
+    <section class="document-preview">
+      <div class="document-controls">
+        <span class="document-title">China EV Sales Report 2026年10月</span>
+      </div>
+      <div class="document-content">
+        <iframe src="Document/03_china_ev_sales_report_202610.txt?v=202612101505" title="China EV Sales Report 2026年10月" sandbox="allow-same-origin"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <h2 class="video-heading">◆Youtubeリンク</h2>
+  <div id="honda-videos">
+    <div class="video-grid">
+      <div class="video-card">
+        <a class="video-title" href="https://www.youtube.com/watch?v=t8noHsiOBVM" target="_blank">2027年3月期 第2四半期 決算説明会（本田技研工業株式会社）</a>
+        <iframe src="https://www.youtube.com/embed/t8noHsiOBVM" title="2027年3月期 第2四半期 決算説明会" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="video-card">
+        <a class="video-title" href="https://www.youtube.com/watch?v=tFezqXBF-gw&list=PLkQZg5GGRNMLRFCvf18m5_pu48o5_7hml&index=2" target="_blank">Tesla Q3 2026 Financial Results and Q&amp;A Webcast</a>
+        <iframe src="https://www.youtube.com/embed/tFezqXBF-gw" title="Tesla Q3 2026 Financial Results and Q&amp;A Webcast" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="video-card">
+        <a class="video-title" href="https://www.youtube.com/watch?v=k0IbIngBp9Q&list=PLkQZg5GGRNMLRFCvf18m5_pu48o5_7hml&index=2&t=833s" target="_blank">2027年3月期トヨタ自動車 第2四半期決算説明会</a>
+        <iframe src="https://www.youtube.com/embed/k0IbIngBp9Q?start=833" title="2027年3月期トヨタ自動車 第2四半期決算説明会" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="video-card">
+        <a class="video-title" href="https://www.youtube.com/watch?v=EZN9vSV0Zvg&list=PLkQZg5GGRNMLRFCvf18m5_pu48o5_7hml&index=4" target="_blank">ヤマハ発動機2026年12月期 第3四半期決算説明会</a>
+        <iframe src="https://www.youtube.com/embed/EZN9vSV0Zvg" title="ヤマハ発動機2026年12月期 第3四半期決算説明会" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="video-card">
+        <a class="video-title" href="https://www.youtube.com/watch?v=l7veEwzI2e4&list=PLkQZg5GGRNMLRFCvf18m5_pu48o5_7hml&index=4" target="_blank">マツダ株式会社 2027年3月期 第2四半期決算説明会</a>
+        <iframe src="https://www.youtube.com/embed/l7veEwzI2e4" title="マツダ株式会社 2027年3月期 第2四半期決算説明会" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="video-card">
+        <a class="video-title" href="https://www.youtube.com/watch?v=_LJmJzy0ze4&list=PLkQZg5GGRNMLRFCvf18m5_pu48o5_7hml&index=6&t=4s" target="_blank">「中継」日産自動車 2026年度 上期決算発表【無断再配信禁止】</a>
+        <iframe src="https://www.youtube.com/embed/_LJmJzy0ze4?start=4" title="「中継」日産自動車 2026年度 上期決算発表【無断再配信禁止】" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// Scroll animation - Maximum Edge compatibility
+window.addEventListener('load', function() {
+  var items = document.querySelectorAll('.scroll-item');
+
+  // First, hide all items
+  for (var i = 0; i < items.length; i++) {
+    items[i].classList.add('scroll-hidden');
+  }
+
+  // Then show them with animation
+  setTimeout(function() {
+    function checkScroll() {
+      var windowHeight = window.innerHeight || document.documentElement.clientHeight;
+
+      for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        var rect = item.getBoundingClientRect();
+
+        // Trigger when item enters viewport
+        if (rect.top < windowHeight * 0.85) {
+          item.classList.remove('scroll-hidden');
+          item.classList.add('scroll-visible');
+        }
+      }
+    }
+
+    // Initial check
+    checkScroll();
+
+    // On scroll
+    var scrollTimer;
+    window.addEventListener('scroll', function() {
+      if (scrollTimer) {
+        clearTimeout(scrollTimer);
+      }
+      scrollTimer = setTimeout(checkScroll, 10);
+    });
+  }, 50);
+});
+
+// Preview zoom functionality
+var zoomLevels = {};
+
+function zoomPreview(button, factor) {
+  var preview = button.closest('.preview');
+  var content = preview.querySelector('.preview-content');
+  var previewId = Array.from(document.querySelectorAll('.preview')).indexOf(preview);
+
+  if (!zoomLevels[previewId]) {
+    zoomLevels[previewId] = 1;
+  }
+
+  zoomLevels[previewId] *= factor;
+
+  // Limit zoom range
+  if (zoomLevels[previewId] < 0.5) zoomLevels[previewId] = 0.5;
+  if (zoomLevels[previewId] > 3) zoomLevels[previewId] = 3;
+
+  content.style.transform = 'scale(' + zoomLevels[previewId] + ')';
+  content.style.transformOrigin = 'top left';
+  content.style.width = (100 / zoomLevels[previewId]) + '%';
+  content.style.height = (100 / zoomLevels[previewId]) + '%';
+}
+
+function resetZoom(button) {
+  var preview = button.closest('.preview');
+  var content = preview.querySelector('.preview-content');
+  var previewId = Array.from(document.querySelectorAll('.preview')).indexOf(preview);
+
+  zoomLevels[previewId] = 1;
+  content.style.transform = '';
+  content.style.width = '';
+  content.style.height = '';
+}
+
+</script>
+
+
+<footer class="footer">
+  YouTobe info.
+</footer>
+</body>
+</html>

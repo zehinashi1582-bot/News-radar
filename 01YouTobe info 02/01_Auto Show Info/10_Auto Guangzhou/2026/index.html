@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<base target="_blank">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Guangzhou 2026 | Information on the Auto Show</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f5f5f5;color:#222;font-family:Arial,"Yu Gothic",Meiryo,sans-serif;font-size:14px}
+
+/* ===== Header ===== */
+.header{
+  background:linear-gradient(#171717,#0a0a0a);
+  color:#fff;
+  padding:25px 40px;
+  box-shadow:0 2px 4px rgba(0,0,0,0.1);
+}
+.site-title{
+  font-size:30px;
+  font-weight:600;
+  margin:0;
+  white-space:nowrap;
+  letter-spacing:0.5px;
+}
+
+/* ===== Navigation ===== */
+.nav{
+  background:#fff;
+  border-bottom:1px solid #ddd;
+  padding:12px 40px;
+  font-size:13px;
+}
+.breadcrumb{
+  color:#666;
+  margin:0;
+}
+
+/* ===== Main Content ===== */
+.main{
+  max-width:none;
+  width:100%;
+  margin:0;
+  padding:20px 20px 0;
+}
+.document-grid{
+  display:grid;
+  width:100%;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.document-preview{
+  height:500px;
+  border:1px solid #ccc;
+  background:#f4f4f4;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.document-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px;
+  background:#f8f8f8;
+  border-bottom:1px solid #ccc;
+}
+.document-title{
+  flex:1;
+  min-width:0;
+  color:#555;
+  font-size:11px;
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.document-content{flex:1;min-height:0}
+.document-content iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.video-heading{margin:24px 0 12px;color:#333;font-size:18px;font-weight:600}
+.video-subheading{margin:0 0 12px;color:#555;font-size:14px;font-weight:600}
+.video-group-toggle{
+  display:block;
+  margin:0 0 12px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#00e;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:underline;
+  cursor:pointer;
+}
+.video-group-toggle::before{content:"▶";display:inline-block;margin-right:6px;font-size:10px}
+.video-group-toggle[aria-expanded="true"]::before{content:"▼"}
+.official-release-heading{margin-top:32px}
+.video-grid{display:grid;width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:24px}
+.video-card{overflow:hidden;border:1px solid #ccc;background:#fff}
+.video-title{display:block;padding:8px;color:#333;font-size:11px;font-weight:600;line-height:1.35;text-decoration:none}
+.video-title:hover{text-decoration:underline}
+.video-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+
+/* ===== Cards Grid ===== */
+.tiles{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
+  gap:20px;
+  margin-top:20px;
+}
+
+.tile{
+  background:#fff;
+  border:1px solid #e0e0e0;
+  border-radius:4px;
+  overflow:hidden;
+  text-decoration:none;
+  color:#333;
+  transition:all 0.2s ease;
+  box-shadow:0 1px 3px rgba(0,0,0,0.08);
+}
+.tile:hover{
+  border-color:#4a90e2;
+  box-shadow:0 4px 12px rgba(74,144,226,0.15);
+  transform:translateY(-2px);
+}
+
+.tile-icon{
+  width:100%;
+  height:180px;
+  background:linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:64px;
+  font-weight:700;
+  position:relative;
+  padding:20px;
+  text-align:center;
+}
+.card-label{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:rgba(0,0,0,0.7);
+  color:#fff;
+  padding:4px 10px;
+  border-radius:3px;
+  font-size:11px;
+  font-weight:600;
+}
+.card-content{
+  padding:20px;
+}
+.tile-title{
+  font-size:16px;
+  font-weight:600;
+  color:#222;
+  margin:0 0 8px;
+}
+.tile-desc{
+  font-size:13px;
+  color:#666;
+  line-height:1.5;
+  margin:0;
+}
+
+/* ===== Footer ===== */
+.footer{
+  background:#fff;
+  border-top:1px solid #ddd;
+  padding:20px 40px;
+  text-align:center;
+  color:#999;
+  font-size:12px;
+  margin-top:60px;
+}
+
+@media(max-width:768px){
+  .header{padding:20px}
+  .nav{padding:10px 20px}
+  .main{padding:30px 15px}
+  .tiles{grid-template-columns:1fr}
+  .document-grid{grid-template-columns:1fr}
+  .video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:769px) and (max-width:1000px){.document-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.video-grid{grid-template-columns:1fr}}
+/* ===== Header band (MotoGP style) ===== */
+.header{height:140px;display:grid;grid-template-columns:1fr 520px 1fr;align-items:center;padding:0 20px}
+.logo-box{width:520px;max-width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;justify-self:center;grid-column:2}
+.logo-box img{width:auto;height:auto;max-width:80%;max-height:80%;object-fit:contain}
+.header-caption{color:#fff;font-size:28px;font-weight:600;justify-self:end;align-self:start;padding:10px 20px 0 0;text-align:right;white-space:nowrap;grid-column:3}
+@media(max-width:1200px){.header{grid-template-columns:minmax(0,1fr) minmax(0,45%) minmax(0,1fr)}.site-title{font-size:28px}.header-caption{font-size:22px;padding-right:10px}.logo-box{height:140px}}
+@media(max-width:750px){.header{height:auto;grid-template-columns:1fr;padding:20px;gap:14px}.site-title{font-size:26px}.logo-box,.header-caption{grid-column:1}.logo-box{width:400px;height:120px}.header-caption{font-size:22px;justify-self:center;align-self:center;padding:0;text-align:center;white-space:normal}}
+@media(max-width:570px){.site-title{font-size:22px}.logo-box{width:300px;height:90px}.header-caption{font-size:18px}}
+/* ===== Auto Show unified header ===== */
+.header{height:140px;display:grid;grid-template-columns:1fr 520px 1fr;align-items:center;padding:0 20px}
+.site-title,.header-title{font-size:30px!important;font-weight:600!important;justify-self:start;padding-left:10px!important;white-space:nowrap;grid-column:1}
+.logo-box{width:520px;max-width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;justify-self:center;grid-column:2}
+.header-caption{font-size:28px;font-weight:600;justify-self:end;align-self:start;padding:10px 20px 0 0;text-align:right;white-space:nowrap;grid-column:3}
+@media(max-width:1200px){.header{grid-template-columns:minmax(0,1fr) minmax(0,45%) minmax(0,1fr)}.site-title,.header-title{font-size:28px!important}.header-caption{font-size:22px;padding-right:10px}.logo-box{height:140px}}
+@media(max-width:750px){.header{height:auto;grid-template-columns:1fr;padding:20px;gap:14px}.site-title,.header-title,.logo-box,.header-caption{grid-column:1}.site-title,.header-title{justify-self:center;padding:0!important;font-size:26px!important}.logo-box{width:400px;height:120px}.header-caption{font-size:22px;justify-self:center;align-self:center;padding:0;text-align:center;white-space:normal}}
+@media(max-width:570px){.site-title,.header-title{font-size:22px!important}.logo-box{width:300px;height:90px}.header-caption{font-size:18px}}
+/* ===== Unified source footer ===== */
+.footer{width:100%;margin:60px 0 0;background:#fff;border-top:1px solid #ddd;padding:20px 40px;text-align:center;color:#999;font-size:12px}
+.header{position:relative}.header-brand{position:absolute;top:25px;right:40px;font-size:19.6px;font-weight:600;color:#fff;transform:translateY(-9px);z-index:1}</style>
+</head>
+<body>
+
+<nav class="nav">
+  <p class="breadcrumb"><a href="../../../index.html" style="color:#4a90e2;text-decoration:none;">YouToube info.</a> &gt; <a href="../../index.html" style="color:#4a90e2;text-decoration:none;">Auto Show Info</a> &gt; <a href="../index.html" style="color:#4a90e2;text-decoration:none;">Auto Guangzhou</a> &gt; 2026</p>
+</nav>
+
+<header class="header">
+  <div class="site-title" style="grid-column:1;justify-self:start;padding-left:10px;color:#fff">Auto Guangzhou 2026</div>
+  <div class="logo-box"><img style="height:80%;width:auto" src="Image/Logo.png" alt="Auto Guangzhou"></div>
+  <div class="header-caption"></div>
+<span class="header-brand">YouTobe info.</span></header>
+
+<main class="main">
+  <div class="document-grid">
+    <section class="document-preview">
+      <div class="document-controls">
+        <span class="document-title">開催概要</span>
+      </div>
+      <div class="document-content">
+        <iframe src="Document/01_開催概要_Auto Guangzhou 2026.txt?v=202612101326" title="開催概要" sandbox="allow-same-origin"></iframe>
+      </div>
+    </section>
+
+    <section class="document-preview">
+      <div class="document-controls">
+        <span class="document-title">中国社プレカン内容要約</span>
+      </div>
+      <div class="document-content">
+        <iframe src="Document/02_中国社プレカン内容要約_Auto guangzhou2026.txt?v=202612101327" title="中国社プレカン内容要約" sandbox="allow-same-origin"></iframe>
+      </div>
+    </section>
+
+    <section class="document-preview">
+      <div class="document-controls">
+        <span class="document-title">中国以外社比較</span>
+      </div>
+      <div class="document-content">
+        <iframe src="Document/03_中国以外社比較_Auto_guangzhou_2026.txt?v=202612101328" title="中国以外社比較" sandbox="allow-same-origin"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <h2 class="video-heading">◆Youtubeリンク</h2>
+  <button class="video-group-toggle" type="button" aria-expanded="false" aria-controls="press-conference-videos">1_プレカン</button>
+  <div id="press-conference-videos" hidden>
+  <div class="video-grid" aria-label="Auto Guangzhou videos">
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=ob2b91LDVMs&amp;list=PLYQmePacppaM&amp;index=1" target="_blank">GWM TANK Global One-Million-Customer Milestone &amp; the New 2027 GWM TANK 400</a>
+      <iframe data-src="https://www.youtube.com/embed/ob2b91LDVMs" title="GWM TANK Global One-Million-Customer Milestone &amp; the New 2027 GWM TANK 400" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=UGSjXkJyQ24&amp;list=PLYQmePacppaM&amp;index=2&amp;t=1664s" target="_blank">GWM PICKUP 3 Million Global Users Summit &amp; 2027 GWM PICKUP China Launch</a>
+      <iframe data-src="https://www.youtube.com/embed/UGSjXkJyQ24?start=1664" title="GWM PICKUP 3 Million Global Users Summit &amp; 2027 GWM PICKUP China Launch" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=N68n0ti_raM&amp;list=PLYQmePacppaM&amp;index=3&amp;t=1202s" target="_blank">GWM Hi-HEV World Premiere</a>
+      <iframe data-src="https://www.youtube.com/embed/N68n0ti_raM?start=1202" title="GWM Hi-HEV World Premiere" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=cOIabRKo4kU&amp;list=PLYQmePacppaM&amp;index=4" target="_blank">XPENG AI Day 2026: ORIGIN</a>
+      <iframe data-src="https://www.youtube.com/embed/cOIabRKo4kU" title="XPENG AI Day 2026: ORIGIN" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=Zz-tIzQtx4k&amp;list=PLSz3ief17H0Q&amp;index=1&amp;t=4s" target="_blank">Hongqi Tiangong Family at the 2026 Guangzhou Auto Show! Smart Technology, Safety &amp; Premium Comfort</a>
+      <iframe data-src="https://www.youtube.com/embed/Zz-tIzQtx4k?start=4" title="Hongqi Tiangong Family at the 2026 Guangzhou Auto Show! Smart Technology, Safety &amp; Premium Comfort" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <div class="video-grid" aria-label="Auto Guangzhou official release videos">
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=Uf6r8kzFPVk&amp;list=PLSz3ief17H0Q&amp;index=2&amp;t=83s" target="_blank">2026 NIO IN 蔚来创新科技日 李斌开场演讲</a>
+      <iframe data-src="https://www.youtube.com/embed/Uf6r8kzFPVk?start=83" title="2026 NIO IN 蔚来创新科技日 李斌开场演讲" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=7C8V5aXZmLk&amp;list=PLSz3ief17H0Q&amp;index=3&amp;t=6s" target="_blank">2026广州车展：比亚迪海洋旗舰MPV全球首秀 | 2026 Guangzhou Motor Show: Global debut of BYD’s Ocean flagship MPV</a>
+      <iframe data-src="https://www.youtube.com/embed/7C8V5aXZmLk?start=6" title="2026广州车展：比亚迪海洋旗舰MPV全球首秀 | 2026 Guangzhou Motor Show: Global debut of BYD’s Ocean flagship MPV" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=1t4tLs-NUPw&amp;list=PLSz3ief17H0Q&amp;index=4&amp;t=5s" target="_blank">2026广州车展：比亚迪仰望汽车发布会 | 2026 Guangzhou Motor Show: BYD Yangwang Auto Launch</a>
+      <iframe data-src="https://www.youtube.com/embed/1t4tLs-NUPw?start=5" title="2026广州车展：比亚迪仰望汽车发布会 | 2026 Guangzhou Motor Show: BYD Yangwang Auto Launch" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=Jtp5P8PjOUQ&amp;list=PLSz3ief17H0Q&amp;index=5" target="_blank">$74K Avatr T09 Production Model Just Debuted at 2026 Guangzhou Auto Show</a>
+      <iframe data-src="https://www.youtube.com/embed/Jtp5P8PjOUQ" title="$74K Avatr T09 Production Model Just Debuted at 2026 Guangzhou Auto Show" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=p3pnTJSWIdY&amp;list=PLSz3ief17H0Q&amp;index=6" target="_blank">New Hyundai Mercury – Forget Waiting at Charging Stations!</a>
+      <iframe data-src="https://www.youtube.com/embed/p3pnTJSWIdY" title="New Hyundai Mercury – Forget Waiting at Charging Stations!" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=DAZ3c9P4wWs&amp;list=PLSz3ief17H0Q&amp;index=7&amp;t=9s" target="_blank">2026广州车展：奇瑞纵横R700全球首秀 | 2026 Guangzhou Motor Show: Chery Zongheng R700 Makes Its Global Debut</a>
+      <iframe data-src="https://www.youtube.com/embed/DAZ3c9P4wWs?start=9" title="2026广州车展：奇瑞纵横R700全球首秀 | 2026 Guangzhou Motor Show: Chery Zongheng R700 Makes Its Global Debut" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=qaYD3QotsnU&amp;list=PLSz3ief17H0Q&amp;index=8&amp;t=43s" target="_blank">2026广州车展：小米汽车发布会 | 2026 Guangzhou Motor Show: Xiaomi Auto Launch Event</a>
+      <iframe data-src="https://www.youtube.com/embed/qaYD3QotsnU?start=43" title="2026广州车展：小米汽车发布会 | 2026 Guangzhou Motor Show: Xiaomi Auto Launch Event" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=NoV0YJP1WR8&amp;list=PLSz3ief17H0Q&amp;index=9&amp;t=162s" target="_blank">New Lynk &amp; Co 900L Revealed – Incredible Power and Luxury</a>
+      <iframe data-src="https://www.youtube.com/embed/NoV0YJP1WR8?start=162" title="New Lynk &amp; Co 900L Revealed – Incredible Power and Luxury" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=CT0KbiRe0jo&amp;list=PLSz3ief17H0Q&amp;index=10" target="_blank">Chery Fengyun AURA Revealed With Solid State Battery!</a>
+      <iframe data-src="https://www.youtube.com/embed/CT0KbiRe0jo" title="Chery Fengyun AURA Revealed With Solid State Battery!" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=UkSKk9zh13Y&amp;list=PLSz3ief17H0Q&amp;index=11&amp;t=288s" target="_blank">2026广州车展：蔚来公司发布会 | 2026 Guangzhou Motor Show: NIO Press Conference</a>
+      <iframe data-src="https://www.youtube.com/embed/UkSKk9zh13Y?start=288" title="2026广州车展：蔚来公司发布会 | 2026 Guangzhou Motor Show: NIO Press Conference" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=L6jy_c9GoF4&amp;list=PLSz3ief17H0Q&amp;index=12&amp;t=563s" target="_blank">小米澎程 2026 广州国际车展发布会</a>
+      <iframe data-src="https://www.youtube.com/embed/L6jy_c9GoF4?start=563" title="小米澎程 2026 广州国际车展发布会" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=ZT3_bGLlvtU&amp;list=PLSz3ief17H0Q&amp;index=13&amp;t=8s" target="_blank">2026广州车展：奇瑞捷途汽车发布会 | 2026 Guangzhou Motor Show: Chery Jetour Vehicle Launch</a>
+      <iframe data-src="https://www.youtube.com/embed/ZT3_bGLlvtU?start=8" title="2026广州车展：奇瑞捷途汽车发布会 | 2026 Guangzhou Motor Show: Chery Jetour Vehicle Launch" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=zdNHZENbYjg&amp;list=PLSz3ief17H0Q&amp;index=14" target="_blank">2027 Zeekr 7X at Auto Show Guangzhou 1st Look</a>
+      <iframe data-src="https://www.youtube.com/embed/zdNHZENbYjg" title="2027 Zeekr 7X at Auto Show Guangzhou 1st Look" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=s6EZ8kQd278&amp;list=PLSz3ief17H0Q&amp;index=15&amp;t=234s" target="_blank">广汽传祺发布星源超级双擎技术</a>
+      <iframe data-src="https://www.youtube.com/embed/s6EZ8kQd278?start=234" title="广汽传祺发布星源超级双擎技术" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=XaRzMNoMfIM&amp;list=PLSz3ief17H0Q&amp;index=16&amp;t=639s" target="_blank">2026广州车展 | 深蓝汽车发布会</a>
+      <iframe data-src="https://www.youtube.com/embed/XaRzMNoMfIM?start=639" title="2026广州车展 | 深蓝汽车发布会" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=lEO_GsLVx3M&amp;list=PLSz3ief17H0Q&amp;index=17" target="_blank">2026广州车展 大众汽车品牌新闻发布会</a>
+      <iframe data-src="https://www.youtube.com/embed/lEO_GsLVx3M" title="2026广州车展 大众汽车品牌新闻发布会" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+  </div>
+  <button class="video-group-toggle official-release-heading" type="button" aria-expanded="false" aria-controls="official-release-videos">2_公式リリース</button>
+  <div id="official-release-videos" hidden>
+  <div class="video-grid" aria-label="Additional official release videos">
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=ZWGH58QCALs&amp;list=PLU-LxvdJ_jIU&amp;index=1" target="_blank">Global Partners Journey in Guangzhou | 2026 GAC International Partner Conference</a>
+      <iframe data-src="https://www.youtube.com/embed/ZWGH58QCALs" title="Global Partners Journey in Guangzhou | 2026 GAC International Partner Conference" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=JLrPpKKgUKM&amp;list=PLU-LxvdJ_jIU&amp;index=4" target="_blank">YANGWANG ALTIOR | A new generation of luxury</a>
+      <iframe data-src="https://www.youtube.com/embed/JLrPpKKgUKM" title="YANGWANG ALTIOR | A new generation of luxury" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=qhMAfgy4UPY&amp;list=PLU-LxvdJ_jIU&amp;index=5" target="_blank">Lynk &amp; Co 900L | A Seven-Seat Flagship in Harmony with Light</a>
+      <iframe data-src="https://www.youtube.com/embed/qhMAfgy4UPY" title="Lynk &amp; Co 900L | A Seven-Seat Flagship in Harmony with Light" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=hGA32V-k0ys&amp;list=PLU-LxvdJ_jIU&amp;index=6" target="_blank">All-new ELANTRA: Reveal Highlights | Hyundai News</a>
+      <iframe data-src="https://www.youtube.com/embed/hGA32V-k0ys" title="All-new ELANTRA: Reveal Highlights | Hyundai News" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=8F40ds2TBu0&amp;list=PLU-LxvdJ_jIU&amp;index=7&amp;t=2s" target="_blank">XPENG IRON Takes the Stage and Makes a Speech</a>
+      <iframe data-src="https://www.youtube.com/embed/8F40ds2TBu0?start=2" title="XPENG IRON Takes the Stage and Makes a Speech" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=igA9TGeeS4s&amp;list=PLU-LxvdJ_jIU&amp;index=8" target="_blank">MERCURY Concept | Design Film</a>
+      <iframe data-src="https://www.youtube.com/embed/igA9TGeeS4s" title="MERCURY Concept | Design Film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=yVvy5fr8Nw0&amp;list=PLU-LxvdJ_jIU&amp;index=9" target="_blank">MERCURY Concept | Design Film</a>
+      <iframe data-src="https://www.youtube.com/embed/yVvy5fr8Nw0" title="MERCURY Concept | Design Film" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=zEK6OQZE78Y&amp;list=PLU-LxvdJ_jIU&amp;index=10" target="_blank">XPENG IRON Face-to-Face Interaction Winning Global Fans</a>
+      <iframe data-src="https://www.youtube.com/embed/zEK6OQZE78Y" title="XPENG IRON Face-to-Face Interaction Winning Global Fans" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=ZYjs_5lYEq0&amp;list=PLU-LxvdJ_jIU&amp;index=11" target="_blank">Global Owners’ Honest Reactions to XPENG AI Day 2026</a>
+      <iframe data-src="https://www.youtube.com/embed/ZYjs_5lYEq0" title="Global Owners’ Honest Reactions to XPENG AI Day 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=bOMupvCFyuo&amp;list=PLU-LxvdJ_jIU&amp;index=12" target="_blank">GWM H7 | How Do We Like The Practical, Efficient SUV? Auto Guangzhou 2026</a>
+      <iframe data-src="https://www.youtube.com/embed/bOMupvCFyuo" title="GWM H7 | How Do We Like The Practical, Efficient SUV? Auto Guangzhou 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=5s52XvWhCw4&amp;list=PLU-LxvdJ_jIU&amp;index=13" target="_blank">New Luxury, in full view. ✨AITO at Auto Guangzhou 2026.</a>
+      <iframe data-src="https://www.youtube.com/embed/5s52XvWhCw4" title="New Luxury, in full view. ✨AITO at Auto Guangzhou 2026." allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=fjjI9lYj26Q&amp;list=PLU-LxvdJ_jIU&amp;index=14&amp;t=52s" target="_blank">IRON’s First Day on the Job: AUTO GUANGZHOU 2026 with He Xiaopeng</a>
+      <iframe data-src="https://www.youtube.com/embed/fjjI9lYj26Q?start=52" title="IRON’s First Day on the Job: AUTO GUANGZHOU 2026 with He Xiaopeng" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=FzbeagsDrZM&amp;list=PLU-LxvdJ_jIU&amp;index=15" target="_blank">🌍 Global Perspectives on GAC From factory tours to auto show showcases</a>
+      <iframe data-src="https://www.youtube.com/embed/FzbeagsDrZM" title="🌍 Global Perspectives on GAC From factory tours to auto show showcases" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=sA8LJGGxm2Y&amp;list=PLU-LxvdJ_jIU&amp;index=16" target="_blank">The 24th Guangzhou International Automobile Exhibition is on 🌍</a>
+      <iframe data-src="https://www.youtube.com/embed/sA8LJGGxm2Y" title="The 24th Guangzhou International Automobile Exhibition is on 🌍" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=QY9gKVliquY&amp;list=PLU-LxvdJ_jIU&amp;index=17" target="_blank">Lynk &amp; Co 900L | The Story Behind the Design</a>
+      <iframe data-src="https://www.youtube.com/embed/QY9gKVliquY" title="Lynk &amp; Co 900L | The Story Behind the Design" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=gbQCU9q4wVA&amp;list=PLU-LxvdJ_jIU&amp;index=18" target="_blank">Ask Me Anything! XPENG’s IRON Meets Fans Worldwide at Auto Guangzhou 2026</a>
+      <iframe data-src="https://www.youtube.com/embed/gbQCU9q4wVA" title="Ask Me Anything! XPENG’s IRON Meets Fans Worldwide at Auto Guangzhou 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=_H5iBYtAHPg&amp;list=PLU-LxvdJ_jIU&amp;index=19" target="_blank">XPENG G9L Global Market Reception | Partner Voices</a>
+      <iframe data-src="https://www.youtube.com/embed/_H5iBYtAHPg" title="XPENG G9L Global Market Reception | Partner Voices" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=RfxcX3_LgwA&amp;list=PLU-LxvdJ_jIU&amp;index=20" target="_blank">GWM WEY V9X | AI-Powered Luxury You Deserve</a>
+      <iframe data-src="https://www.youtube.com/embed/RfxcX3_LgwA" title="GWM WEY V9X | AI-Powered Luxury You Deserve" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=8T6mEOKrQls&amp;list=PLU-LxvdJ_jIU&amp;index=21" target="_blank">XPENG AI Day 2026: Intelligence Meets Reality</a>
+      <iframe data-src="https://www.youtube.com/embed/8T6mEOKrQls" title="XPENG AI Day 2026: Intelligence Meets Reality" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=K_4G3YRElZM&amp;list=PLU-LxvdJ_jIU&amp;index=22" target="_blank">GWM TANK | Loved Globally, 1 Million Strong</a>
+      <iframe data-src="https://www.youtube.com/embed/K_4G3YRElZM" title="GWM TANK | Loved Globally, 1 Million Strong" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=faUB9UTlupY&amp;list=PLU-LxvdJ_jIU&amp;index=23" target="_blank">XPENG AI DAY 2026: The Next Era of Physical AI</a>
+      <iframe data-src="https://www.youtube.com/embed/faUB9UTlupY" title="XPENG AI DAY 2026: The Next Era of Physical AI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=3eBUueT58qI&amp;list=PLU-LxvdJ_jIU&amp;index=24" target="_blank">GWM POER | 3 Million Global Milestone! What Makes Our Pickup So Capable?</a>
+      <iframe data-src="https://www.youtube.com/embed/3eBUueT58qI" title="GWM POER | 3 Million Global Milestone! What Makes Our Pickup So Capable?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+  </div>
+  <button class="video-group-toggle official-release-heading" type="button" aria-expanded="false" aria-controls="media-videos">3_メディア</button>
+  <div id="media-videos" hidden>
+  <div class="video-grid" aria-label="Media videos">
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=zJ7j_ALzwTU&amp;list=PLJBFKlveALx3UeOji_BYj3NKijV8QB-YP&amp;index=3&amp;t=1482s" target="_blank">云逛2026广州车展比亚迪集团专馆</a>
+      <iframe data-src="https://www.youtube.com/embed/zJ7j_ALzwTU?start=1482" title="云逛2026广州车展比亚迪集团专馆" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=u2KpD689kZI&amp;list=PLJBFKlveALx3UeOji_BYj3NKijV8QB-YP&amp;index=4&amp;t=93s" target="_blank">Mercedes And BMW Went To The Guangzhou Auto Show — China's New Cars Humiliated Them!</a>
+      <iframe data-src="https://www.youtube.com/embed/u2KpD689kZI?start=93" title="Mercedes And BMW Went To The Guangzhou Auto Show — China's New Cars Humiliated Them!" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=MUWDqRo1eJk&amp;list=PLJBFKlveALx3UeOji_BYj3NKijV8QB-YP&amp;index=5&amp;t=1195s" target="_blank">2026 广州车展 IRON 和何小鹏逛小鹏物理 AI 科技馆&amp;答记者提问</a>
+      <iframe data-src="https://www.youtube.com/embed/MUWDqRo1eJk?start=1195" title="2026 广州车展 IRON 和何小鹏逛小鹏物理 AI 科技馆&amp;答记者提问" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+  </div>
+  <button class="video-group-toggle official-release-heading" type="button" aria-expanded="false" aria-controls="youtuber-videos">4_Youtuber</button>
+  <div id="youtuber-videos" hidden>
+  <div class="video-grid" aria-label="YouTuber videos">
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=rCEMYUHItDc&amp;list=PLJBFKlveALx1COVqpQz5rAwCvu5ava9bP&amp;index=1" target="_blank">Guangzhou Auto Show 2026 Full Walkthrough - Part 3 (Nissan, Lynk &amp; Co, XPeng, Li Auto, NIO)</a>
+      <iframe data-src="https://www.youtube.com/embed/rCEMYUHItDc" title="Guangzhou Auto Show 2026 Full Walkthrough - Part 3 (Nissan, Lynk &amp; Co, XPeng, Li Auto, NIO)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=EboR8g2ytXU&amp;list=PLJBFKlveALx1COVqpQz5rAwCvu5ava9bP&amp;index=2" target="_blank">Guangzhou Auto Show 2026 Full Walkthrough - Part 2 (AVATR, MG, GAC, Toyota, Changan)</a>
+      <iframe data-src="https://www.youtube.com/embed/EboR8g2ytXU" title="Guangzhou Auto Show 2026 Full Walkthrough - Part 2 (AVATR, MG, GAC, Toyota, Changan)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=rrmbj0X6pgc&amp;list=PLJBFKlveALx1COVqpQz5rAwCvu5ava9bP&amp;index=3" target="_blank">Guangzhou Auto Show 2026 Full Walkthrough - Part 1 (BYD, Jetour, Yangwang, BAIC, Hyundai)</a>
+      <iframe data-src="https://www.youtube.com/embed/rrmbj0X6pgc" title="Guangzhou Auto Show 2026 Full Walkthrough - Part 1 (BYD, Jetour, Yangwang, BAIC, Hyundai)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+  </div>
+</main>
+
+<footer class="footer">
+  YouTobe info.
+</footer>
+
+<script>
+document.querySelectorAll(".video-group-toggle").forEach(function (toggle) {
+  const videos = document.getElementById(toggle.getAttribute("aria-controls"));
+  toggle.addEventListener("click", function () {
+    const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isExpanded));
+    videos.hidden = isExpanded;
+    if (!isExpanded) {
+      videos.querySelectorAll("iframe[data-src]").forEach(function (iframe) {
+        iframe.src = iframe.getAttribute("data-src");
+        iframe.removeAttribute("data-src");
+      });
+    }
+  });
+});
+</script>
+
+</body>
+</html>

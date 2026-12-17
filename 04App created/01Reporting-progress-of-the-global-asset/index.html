@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Reporting progress of the global asset">
+    <title>Reporting progress of the global asset</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Meiryo", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .firebase-status {
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .firebase-status.connected {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .firebase-status.disconnected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .firebase-status.local {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .add-project {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .add-project input {
+            padding: 10px;
+            font-size: 14px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .add-project input[type="date"]::-webkit-datetime-edit-text,
+        .add-project input[type="date"]::-webkit-datetime-edit-month-field,
+        .add-project input[type="date"]::-webkit-datetime-edit-day-field,
+        .add-project input[type="date"]::-webkit-datetime-edit-year-field {
+            color: #999;
+        }
+
+        .add-project input[type="date"]:focus::-webkit-datetime-edit-text,
+        .add-project input[type="date"]:focus::-webkit-datetime-edit-month-field,
+        .add-project input[type="date"]:focus::-webkit-datetime-edit-day-field,
+        .add-project input[type="date"]:focus::-webkit-datetime-edit-year-field {
+            color: #333;
+        }
+
+        .add-project input[type="date"]::before {
+            content: 'リリース日: ';
+            color: #999;
+            margin-right: 5px;
+        }
+
+        .add-project input[type="date"]:focus::before {
+            content: '';
+        }
+
+        .add-project button {
+            padding: 10px 20px;
+            font-size: 14px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-project button:hover {
+            background: #5568d3;
+        }
+
+        .board {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .column {
+            background: white;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 0;
+            padding: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .column {
+                min-width: 200px;
+                flex: 0 0 200px;
+            }
+        }
+
+        .column-header {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 5px;
+            text-align: center;
+            color: white;
+        }
+
+        .column-企画中 { background: #9ca3af; }
+        .column-撮影中 { background: #3b82f6; }
+        .column-編集中 { background: #8b5cf6; }
+        .column-承認取得済 { background: #10b981; }
+        .column-リリース準備中 { background: #f59e0b; }
+        .column-リリース済 { background: #6b7280; }
+
+        .cards {
+            min-height: 80px;
+        }
+
+        .card {
+            background: #f9fafb;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 8px;
+            cursor: move;
+            transition: all 0.2s;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .card:active {
+            opacity: 0.8;
+        }
+
+        .card.dragging {
+            opacity: 0.5;
+        }
+
+        .card-title {
+            font-weight: bold;
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 6px;
+            word-wrap: break-word;
+        }
+
+        .card-date {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .report-date {
+            font-size: 11px;
+            color: #991b1b;
+            margin-bottom: 8px;
+            padding: 6px;
+            border: 2px solid #ef4444;
+            border-radius: 5px;
+            background: #fef2f2;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .report-date:hover {
+            background: #fee2e2;
+        }
+
+        .card-delete {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            margin-top: 6px;
+            width: 100%;
+        }
+
+        .card-delete:active {
+            background: #dc2626;
+        }
+
+        .approval-check {
+            margin-top: 8px;
+            padding: 8px;
+            background: #fef3c7;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .approval-check input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .approval-check label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #92400e;
+            cursor: pointer;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .modal-field {
+            margin-bottom: 15px;
+        }
+
+        .modal-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .modal-field input {
+            width: 100%;
+            padding: 8px;
+            font-size: 14px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 10px;
+            font-size: 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .modal-save {
+            background: #10b981;
+            color: white;
+        }
+
+        .modal-cancel {
+            background: #6b7280;
+            color: white;
+        }
+
+        .approval-list {
+            display: block;
+            margin-top: 4px;
+            font-size: 12px;
+            line-height: 1.5;
+            white-space: pre-line;
+            color: #333;
+        }
+
+        .column.drag-over {
+            background: #f3f4f6;
+        }
+
+        .warning {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            padding: 8px;
+            border-radius: 5px;
+            margin-top: 8px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #92400e;
+            text-align: center;
+        }
+
+        .stats {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: #f3f4f6;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .stat-number {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .setup-instruction {
+            background: #fef3c7;
+            border: 2px solid #f59e0b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .setup-instruction h3 {
+            color: #92400e;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .setup-instruction ol {
+            margin-left: 20px;
+            color: #78350f;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .setup-instruction code {
+            background: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .hide {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="setup-instruction" id="setupInstruction">
+        <h3>🔧 Firebase設定が必要です</h3>
+        <ol>
+            <li>Firebase Console (<code>console.firebase.google.com</code>) でプロジェクト作成</li>
+            <li>Realtime Database を作成（テストモードで開始）</li>
+            <li>プロジェクト設定 → ウェブアプリを追加</li>
+            <li>表示される <code>firebaseConfig</code> を下のスクリプト部分にコピー</li>
+            <li>設定完了後、このメッセージは消えます</li>
+        </ol>
+    </div>
+
+    <div class="header">
+        <h1>Reporting progress of the global asset 002</h1>
+        <div class="firebase-status local" id="firebaseStatus">
+            📡 ローカルモード（同期なし）
+        </div>
+        <div class="stats">
+            <div class="stat-item">
+                総数: <span class="stat-number" id="totalProjects">0</span>
+            </div>
+            <div class="stat-item">
+                部長承認済: <span class="stat-number" id="directorApproval">0</span>
+                <span class="approval-list" id="directorApprovalList"></span>
+            </div>
+            <div class="stat-item">
+                課長承認済: <span class="stat-number" id="managerApproval">0</span>
+                <span class="approval-list" id="managerApprovalList"></span>
+            </div>
+        </div>
+        <div class="add-project">
+            <input type="text" id="projectName" placeholder="プロジェクト名...">
+            <input type="date" id="projectReleaseDate" style="color: #999;">
+            <button onclick="addProject()">➕ 追加</button>
+        </div>
+    </div>
+
+    <div class="board" id="board">
+        <div class="column" data-status="企画中">
+            <div class="column-header column-企画中">📋 企画中</div>
+            <div class="cards" data-status="企画中"></div>
+        </div>
+
+        <div class="column" data-status="企画内容部長報告✓">
+            <div class="column-header column-撮影中">📷 企画内容部長報告✓</div>
+            <div class="cards" data-status="企画内容部長報告✓"></div>
+        </div>
+
+        <div class="column" data-status="制作中">
+            <div class="column-header column-編集中">✏️ 制作中</div>
+            <div class="cards" data-status="制作中"></div>
+        </div>
+
+        <div class="column" data-status="払い出し課長報告✓">
+            <div class="column-header column-承認取得済">✅ 払い出し課長報告✓</div>
+            <div class="cards" data-status="払い出し課長報告✓"></div>
+        </div>
+
+        <div class="column" data-status="リリース準備中">
+            <div class="column-header column-リリース準備中">🚀 リリース準備中</div>
+            <div class="cards" data-status="リリース準備中"></div>
+        </div>
+
+        <div class="column" data-status="リリース済">
+            <div class="column-header column-リリース済">🎉 リリース済</div>
+            <div class="cards" data-status="リリース済"></div>
+        </div>
+    </div>
+
+    <!-- 編集モーダル -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">プロジェクト編集</div>
+            <div class="modal-field">
+                <label>プロジェクト名</label>
+                <input type="text" id="editName" readonly style="background: #f3f4f6;">
+            </div>
+            <div class="modal-field">
+                <label>報告予定日</label>
+                <input type="date" id="editNextReport">
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-save" onclick="saveEdit()">保存</button>
+                <button class="modal-cancel" onclick="closeModal()">キャンセル</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
+    <script>
+        let projects = [];
+        let database = null;
+        let useFirebase = false;
+
+        // Firebase設定
+        const firebaseConfig = {
+            apiKey: "AIzaSyCbHKrzy4CfKViCSgCF6rOuidqLuJbfldA",
+            authDomain: "my-work-app-001-29318.firebaseapp.com",
+            databaseURL: "https://my-work-app-001-29318-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "my-work-app-001-29318",
+            storageBucket: "my-work-app-001-29318.firebasestorage.app",
+            messagingSenderId: "1019862097993",
+            appId: "1:1019862097993:web:c333908d944b0cb4ebdf98"
+        };
+
+        // Firebase初期化
+        function initFirebase() {
+            if (firebaseConfig.apiKey) {
+                try {
+                    firebase.initializeApp(firebaseConfig);
+                    database = firebase.database();
+                    useFirebase = true;
+                    updateFirebaseStatus('connected');
+                    document.getElementById('setupInstruction').classList.add('hide');
+                    loadFromFirebase();
+                } catch (error) {
+                    console.error('Firebase初期化エラー:', error);
+                    useFirebase = false;
+                    updateFirebaseStatus('disconnected');
+                    loadFromLocal();
+                }
+            } else {
+                // Firebase未設定の場合はローカルストレージ使用
+                useFirebase = false;
+                updateFirebaseStatus('local');
+                loadFromLocal();
+            }
+        }
+
+        function updateFirebaseStatus(status) {
+            const statusEl = document.getElementById('firebaseStatus');
+            statusEl.className = 'firebase-status ' + status;
+
+            if (status === 'connected') {
+                statusEl.textContent = '🟢 同期中';
+            } else if (status === 'disconnected') {
+                statusEl.textContent = '🔴 接続エラー';
+            } else {
+                statusEl.textContent = '📡 ローカルモード';
+            }
+        }
+
+        // Firebaseからデータ読み込み
+        function loadFromFirebase() {
+            database.ref('projects').on('value', (snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    projects = Object.values(data);
+                } else {
+                    projects = [];
+                }
+                checkReleaseDate(); // リリース日チェック
+                renderProjects();
+            });
+        }
+
+        // ローカルストレージから読み込み
+        function loadFromLocal() {
+            const saved = localStorage.getItem('promotionProjects');
+            if (saved) {
+                projects = JSON.parse(saved);
+            }
+            checkReleaseDate(); // リリース日チェック
+            renderProjects();
+        }
+
+        // データ保存
+        function saveProjects() {
+            if (useFirebase && database) {
+                // Firebaseに保存
+                const projectsObj = {};
+                projects.forEach(p => {
+                    projectsObj[p.id] = p;
+                });
+                database.ref('projects').set(projectsObj);
+            } else {
+                // ローカルストレージに保存
+                localStorage.setItem('promotionProjects', JSON.stringify(projects));
+            }
+            updateStats();
+        }
+
+        // プロジェクト追加
+        function addProject() {
+            const nameInput = document.getElementById('projectName');
+            const releaseDateInput = document.getElementById('projectReleaseDate');
+            const name = nameInput.value.trim();
+            const releaseDate = releaseDateInput.value;
+
+            if (name) {
+                const project = {
+                    id: Date.now(),
+                    name: name,
+                    releaseDate: releaseDate || '未設定',
+                    nextReportDate: '未設定',
+                    status: '企画中',
+                    createdDate: new Date().toLocaleDateString('ja-JP'),
+                    movedDate: new Date().toLocaleDateString('ja-JP'),
+                    directorApproved: false,
+                    managerApproved: false
+                };
+
+                projects.push(project);
+                saveProjects();
+
+                if (!useFirebase) {
+                    renderProjects();
+                }
+
+                nameInput.value = '';
+                releaseDateInput.value = '';
+            }
+        }
+
+        // Enterキー対応
+        document.getElementById('projectName').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addProject();
+            }
+        });
+
+        document.getElementById('projectReleaseDate').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addProject();
+            }
+        });
+
+        // プロジェクト削除
+        function deleteProject(id) {
+            if (confirm('削除しますか？')) {
+                projects = projects.filter(p => p.id !== id);
+                saveProjects();
+
+                if (!useFirebase) {
+                    renderProjects();
+                }
+            }
+        }
+
+        // プロジェクト表示
+        function renderProjects() {
+            document.querySelectorAll('.cards').forEach(area => {
+                area.innerHTML = '';
+            });
+
+            projects.forEach(project => {
+                const card = createCard(project);
+                const area = document.querySelector(`.cards[data-status="${project.status}"]`);
+                if (area) {
+                    area.appendChild(card);
+                }
+            });
+
+            updateStats();
+        }
+
+        // リリース日チェック（当日になったらリリース済に自動移動）
+        function checkReleaseDate() {
+            const today = new Date().toISOString().split('T')[0]; // yyyy-mm-dd形式
+            let hasChanges = false;
+
+            projects.forEach(project => {
+                if (project.status === 'リリース準備中' &&
+                    project.releaseDate &&
+                    project.releaseDate !== '未設定') {
+
+                    // リリース日をyyyy-mm-dd形式に正規化
+                    const releaseDate = project.releaseDate.replace(/\//g, '-');
+
+                    // リリース日が今日以前の場合、リリース済に移動
+                    if (releaseDate <= today) {
+                        project.status = 'リリース済';
+                        project.movedDate = new Date().toLocaleDateString('ja-JP');
+                        hasChanges = true;
+                    }
+                }
+            });
+
+            if (hasChanges) {
+                saveProjects();
+                if (!useFirebase) {
+                    renderProjects();
+                }
+            }
+        }
+
+        // カード作成
+        function createCard(project) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.draggable = true;
+            card.dataset.id = project.id;
+
+            let approvalCheckbox = '';
+            if (project.status === '企画内容部長報告✓') {
+                approvalCheckbox = `
+                    <div class="approval-check">
+                        <input type="checkbox" id="director-${project.id}" ${project.directorApproved ? 'checked' : ''}
+                               onchange="toggleDirectorApproval(${project.id})">
+                        <label for="director-${project.id}">部長報告完了</label>
+                    </div>
+                `;
+            } else if (project.status === '払い出し課長報告✓') {
+                approvalCheckbox = `
+                    <div class="approval-check">
+                        <input type="checkbox" id="manager-${project.id}" ${project.managerApproved ? 'checked' : ''}
+                               onchange="toggleManagerApproval(${project.id})">
+                        <label for="manager-${project.id}">課長報告完了</label>
+                    </div>
+                `;
+            }
+
+            const formattedReleaseDate = project.releaseDate && project.releaseDate !== '未設定'
+                ? project.releaseDate.replace(/-/g, '/')
+                : '未設定';
+
+            let formattedReportDate = '未設定';
+            if (project.nextReportDate) {
+                if (project.nextReportDate === 'なし') {
+                    formattedReportDate = 'なし';
+                } else if (project.nextReportDate !== '未設定') {
+                    formattedReportDate = project.nextReportDate.replace(/-/g, '/');
+                }
+            }
+
+            card.innerHTML = `
+                <div class="card-title">${project.name}</div>
+                <div class="card-date">リリース日: ${formattedReleaseDate}</div>
+                <div class="card-date">作成日: ${project.createdDate}</div>
+                <div class="card-date">移動日: ${project.movedDate}</div>
+                <div class="report-date" onclick="openEditModal(${project.id})">
+                    報告予定日: ${formattedReportDate}
+                </div>
+                ${approvalCheckbox}
+                <button class="card-delete" onclick="deleteProject(${project.id})">削除</button>
+            `;
+
+            card.addEventListener('dragstart', handleDragStart);
+            card.addEventListener('dragend', handleDragEnd);
+
+            // タッチ対応
+            card.addEventListener('touchstart', handleTouchStart, {passive: false});
+            card.addEventListener('touchmove', handleTouchMove, {passive: false});
+            card.addEventListener('touchend', handleTouchEnd, {passive: false});
+
+            return card;
+        }
+
+        // ドラッグイベント
+        function handleDragStart(e) {
+            e.target.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('projectId', e.target.dataset.id);
+        }
+
+        function handleDragEnd(e) {
+            e.target.classList.remove('dragging');
+        }
+
+        // タッチイベント（スマホ対応）
+        let touchedCard = null;
+        let touchStartY = 0;
+        let touchStartX = 0;
+
+        function handleTouchStart(e) {
+            touchedCard = e.currentTarget;
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        }
+
+        function handleTouchMove(e) {
+            if (!touchedCard) return;
+            e.preventDefault();
+        }
+
+        function handleTouchEnd(e) {
+            if (!touchedCard) return;
+
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            const element = document.elementFromPoint(touchEndX, touchEndY);
+            const column = element?.closest('.column');
+
+            if (column) {
+                const newStatus = column.dataset.status;
+                const projectId = parseInt(touchedCard.dataset.id);
+                const project = projects.find(p => p.id === projectId);
+
+                if (project && project.status !== newStatus) {
+                    project.status = newStatus;
+                    project.movedDate = new Date().toLocaleDateString('ja-JP');
+
+                    // 制作中に移動したら報告予定日をクリア
+                    if (newStatus === '制作中') {
+                        project.nextReportDate = '未設定';
+                    }
+
+                    saveProjects();
+
+                    if (!useFirebase) {
+                        renderProjects();
+                    }
+                }
+            }
+
+            touchedCard = null;
+        }
+
+        // ドロップエリア設定
+        document.querySelectorAll('.cards').forEach(area => {
+            area.addEventListener('dragover', handleDragOver);
+            area.addEventListener('drop', handleDrop);
+            area.addEventListener('dragenter', handleDragEnter);
+            area.addEventListener('dragleave', handleDragLeave);
+        });
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+            return false;
+        }
+
+        function handleDragEnter(e) {
+            e.target.closest('.column')?.classList.add('drag-over');
+        }
+
+        function handleDragLeave(e) {
+            e.target.closest('.column')?.classList.remove('drag-over');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            const column = e.target.closest('.column');
+            if (column) {
+                column.classList.remove('drag-over');
+            }
+
+            const projectId = parseInt(e.dataTransfer.getData('projectId'));
+            const newStatus = e.target.dataset.status;
+            const project = projects.find(p => p.id === projectId);
+
+            if (project) {
+                project.status = newStatus;
+                project.movedDate = new Date().toLocaleDateString('ja-JP');
+
+                // 制作中に移動したら報告予定日をクリア
+                if (newStatus === '制作中') {
+                    project.nextReportDate = '未設定';
+                }
+
+                saveProjects();
+
+                if (!useFirebase) {
+                    renderProjects();
+                }
+            }
+
+            return false;
+        }
+
+        // 統計更新
+        function updateStats() {
+            document.getElementById('totalProjects').textContent = projects.length;
+
+            const directorApproved = projects.filter(p => p.directorApproved);
+            const managerApproved = projects.filter(p => p.managerApproved);
+
+            document.getElementById('directorApproval').textContent = directorApproved.length;
+            document.getElementById('managerApproval').textContent = managerApproved.length;
+
+            document.getElementById('directorApprovalList').textContent =
+                directorApproved.length > 0 ? directorApproved.map(p => p.name).join('\n') : '';
+            document.getElementById('managerApprovalList').textContent =
+                managerApproved.length > 0 ? managerApproved.map(p => p.name).join('\n') : '';
+        }
+
+        // 編集モーダルを開く
+        let editingProjectId = null;
+        function openEditModal(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            editingProjectId = projectId;
+            document.getElementById('editName').value = project.name;
+
+            // 日付を yyyy-mm-dd 形式に変換（/区切りの場合）
+            let dateValue = '';
+            if (project.nextReportDate && project.nextReportDate !== '未設定' && project.nextReportDate !== 'なし') {
+                dateValue = project.nextReportDate.replace(/\//g, '-');
+            }
+            document.getElementById('editNextReport').value = dateValue;
+            document.getElementById('editModal').style.display = 'block';
+        }
+
+        // モーダルを閉じる
+        function closeModal() {
+            document.getElementById('editModal').style.display = 'none';
+            editingProjectId = null;
+        }
+
+        // 編集を保存
+        function saveEdit() {
+            if (!editingProjectId) return;
+
+            const project = projects.find(p => p.id === editingProjectId);
+            if (!project) return;
+
+            const nextReport = document.getElementById('editNextReport').value;
+            const oldNextReportDate = project.nextReportDate;
+            project.nextReportDate = nextReport || '未設定';
+
+            // 報告予定日を入力したら、自動的に次のステータスに移動
+            if (nextReport && oldNextReportDate === '未設定') {
+                const statusFlow = {
+                    '企画中': '企画内容部長報告✓',
+                    '制作中': '払い出し課長報告✓',
+                    'リリース準備中': 'リリース済'
+                };
+
+                if (statusFlow[project.status]) {
+                    project.status = statusFlow[project.status];
+                    project.movedDate = new Date().toLocaleDateString('ja-JP');
+                }
+            }
+
+            saveProjects();
+            if (!useFirebase) {
+                renderProjects();
+            }
+            closeModal();
+        }
+
+        // 部長承認トグル
+        function toggleDirectorApproval(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            project.directorApproved = !project.directorApproved;
+
+            // チェックを入れたら自動的に次のステータス（制作中）に移動
+            if (project.directorApproved && project.status === '企画内容部長報告✓') {
+                project.status = '制作中';
+                project.movedDate = new Date().toLocaleDateString('ja-JP');
+                project.nextReportDate = '未設定'; // 報告予定日をクリア
+            }
+
+            saveProjects();
+            if (!useFirebase) {
+                renderProjects();
+            }
+        }
+
+        // 課長承認トグル
+        function toggleManagerApproval(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            project.managerApproved = !project.managerApproved;
+
+            // チェックを入れたら自動的に次のステータス（リリース準備中）に移動
+            if (project.managerApproved && project.status === '払い出し課長報告✓') {
+                project.status = 'リリース準備中';
+                project.movedDate = new Date().toLocaleDateString('ja-JP');
+                project.nextReportDate = 'なし'; // 報告予定日を「なし」に設定
+            }
+
+            saveProjects();
+            if (!useFirebase) {
+                renderProjects();
+            }
+        }
+
+        // モーダル外クリックで閉じる
+        window.onclick = function(event) {
+            const modal = document.getElementById('editModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // 初期化
+        initFirebase();
+
+        // 1分ごとにリリース日をチェック
+        setInterval(checkReleaseDate, 60000);
+    </script>
+</body>
+</html>

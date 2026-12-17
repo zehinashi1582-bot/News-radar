@@ -1,0 +1,8 @@
+名称：Huawei Connect 2026
+開催日：2026年9月17日～9月19日 [huawei.com], [www-file.huawei.com]
+開催地：中国・上海 Shanghai World Expo Exhibition & Convention Center Shanghai Expo Center [huawei.com], [www-file.huawei.com]
+主催：Huawei（華為技術） [www-file.huawei.com]
+テーマ： Advancing the Agentic World, Building a Solid Silicon Foundation （エージェント型AI時代を前進させるための強固な計算基盤の構築） [huawei.com], [huawei.com]
+主な内容： AIインフラ AIデータセンター（AI DC） クラウド ストレージ ネットワーク AIエージェント オープンソース 業界向けAIソリューション デジタルインテリジェンス化 [huawei.com], [huawei.com]
+規模： 300以上の基調講演・サミット・セッション 22,000㎡の展示エリア 世界中の業界リーダー・技術者・パートナーが参加 [www-file.huawei.com]
+注目キーワード： Agentic AI Ascend AIチップ SuperPod SuperCluster Huawei Cloud AI Campus AI Data Center F5G-A光ネットワーク 産業向けAI活用（AI for Industries） [huawei.com], [huawei.com], [telecoms.com]

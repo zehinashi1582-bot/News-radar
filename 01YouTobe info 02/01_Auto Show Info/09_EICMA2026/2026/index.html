@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<base target="_blank">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-27 Auto show info | EICMA 2026</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f5f5f5;color:#222;font-family:Arial,"Yu Gothic",Meiryo,sans-serif;font-size:14px}
+
+/* ===== Header ===== */
+.header{
+  background:linear-gradient(#171717,#0a0a0a);
+  color:#fff;
+  padding:25px 40px;
+  box-shadow:0 2px 4px rgba(0,0,0,0.1);
+}
+.site-title{
+  font-size:28px;
+  font-weight:600;
+  margin:0;
+  letter-spacing:0.5px;
+}
+
+/* ===== Navigation ===== */
+.nav{
+  background:#fff;
+  border-bottom:1px solid #ddd;
+  padding:12px 40px;
+  font-size:13px;
+}
+.breadcrumb{
+  color:#666;
+  margin:0;
+}
+
+/* ===== Main Content ===== */
+.main{
+  max-width:none;
+  width:100%;
+  margin:0;
+  padding:20px 20px 0;
+}
+.document-grid{
+  display:grid;
+  width:100%;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.document-preview{
+  height:500px;
+  border:1px solid #ccc;
+  background:#f4f4f4;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.document-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px;
+  background:#f8f8f8;
+  border-bottom:1px solid #ccc;
+}
+.document-title{
+  flex:1;
+  min-width:0;
+  color:#555;
+  font-size:11px;
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.document-content{flex:1;min-height:0}
+.document-content iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.video-heading{margin:24px 0 12px;color:#333;font-size:18px;font-weight:600}
+.video-subheading{margin:0 0 12px;color:#555;font-size:14px;font-weight:600}
+.video-group-toggle{
+  display:block;
+  margin:0 0 12px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#00e;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:underline;
+  cursor:pointer;
+}
+.video-group-toggle::before{content:"▶";display:inline-block;margin-right:6px;font-size:10px}
+.video-group-toggle[aria-expanded="true"]::before{content:"▼"}
+.official-release-heading{margin-top:32px}
+.video-grid{display:grid;width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:24px}
+.video-card{overflow:hidden;border:1px solid #ccc;background:#fff}
+.video-title{display:block;padding:8px;color:#333;font-size:11px;font-weight:600;line-height:1.35;text-decoration:none}
+.video-title:hover{text-decoration:underline}
+.video-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.video-open-link{display:flex;width:100%;aspect-ratio:16/9;align-items:center;justify-content:center;box-sizing:border-box;padding:1rem;background:#111;color:#fff;text-align:center;text-decoration:none;font-weight:700}
+.video-open-link:hover,.video-open-link:focus{background:#292929;text-decoration:underline}
+
+/* ===== Cards Grid ===== */
+.tiles{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
+  gap:20px;
+  margin-top:20px;
+}
+
+.tile{
+  background:#fff;
+  border:1px solid #e0e0e0;
+  border-radius:4px;
+  overflow:hidden;
+  text-decoration:none;
+  color:#333;
+  transition:all 0.2s ease;
+  box-shadow:0 1px 3px rgba(0,0,0,0.08);
+}
+.tile:hover{
+  border-color:#4a90e2;
+  box-shadow:0 4px 12px rgba(74,144,226,0.15);
+  transform:translateY(-2px);
+}
+
+.tile-icon{
+  width:100%;
+  height:180px;
+  background:linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:64px;
+  font-weight:700;
+  position:relative;
+  padding:20px;
+  text-align:center;
+}
+.card-label{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:rgba(0,0,0,0.7);
+  color:#fff;
+  padding:4px 10px;
+  border-radius:3px;
+  font-size:11px;
+  font-weight:600;
+}
+.card-content{
+  padding:20px;
+}
+.tile-title{
+  font-size:16px;
+  font-weight:600;
+  color:#222;
+  margin:0 0 8px;
+}
+.tile-desc{
+  font-size:13px;
+  color:#666;
+  line-height:1.5;
+  margin:0;
+}
+
+/* ===== Footer ===== */
+.footer{
+  background:#fff;
+  border-top:1px solid #ddd;
+  padding:20px 40px;
+  text-align:center;
+  color:#999;
+  font-size:12px;
+  margin-top:60px;
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+}
+
+@media(max-width:768px){
+  .header{padding:20px}
+  .nav{padding:10px 20px}
+  .main{padding:30px 15px}
+  .tiles{grid-template-columns:1fr}
+  .document-grid{grid-template-columns:1fr}
+  .video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:769px) and (max-width:1000px){.document-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.video-grid{grid-template-columns:1fr}}
+/* ===== Header band (MotoGP style) ===== */
+.header{height:140px;display:grid;grid-template-columns:1fr 600px 1fr;align-items:center;padding:0 20px}
+.logo-box{width:600px;max-width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;justify-self:center;grid-column:2}
+.logo-box img{width:auto;height:auto;max-width:80%;max-height:80%;object-fit:contain}
+.header-caption{color:#fff;font-size:28px;font-weight:600;justify-self:end;align-self:start;padding:10px 20px 0 0;text-align:right;white-space:nowrap;grid-column:3}
+@media(max-width:1200px){.header{grid-template-columns:minmax(0,1fr) minmax(0,45%) minmax(0,1fr)}.header-caption{font-size:22px;padding-right:10px}.logo-box{height:140px}}
+@media(max-width:750px){.header{height:auto;grid-template-columns:1fr;padding:20px;gap:14px}.logo-box,.header-caption{grid-column:1}.logo-box{width:400px;height:120px}.header-caption{font-size:22px;justify-self:center;align-self:center;padding:0;text-align:center;white-space:normal}}
+@media(max-width:570px){.logo-box{width:300px;height:90px}.header-caption{font-size:18px}}
+/* ===== Auto Show unified header ===== */
+.header{height:140px;display:grid;grid-template-columns:1fr 520px 1fr;align-items:center;padding:0 20px}
+.site-title,.header-title{font-size:36px!important;font-weight:600!important;justify-self:start;padding-left:10px!important;white-space:nowrap;grid-column:1}
+.logo-box{width:520px;max-width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;justify-self:center;grid-column:2}
+.header-caption{font-size:28px;font-weight:600;justify-self:end;align-self:start;padding:10px 20px 0 0;text-align:right;white-space:nowrap;grid-column:3}
+@media(max-width:1200px){.header{grid-template-columns:minmax(0,1fr) minmax(0,45%) minmax(0,1fr)}.site-title,.header-title{font-size:36px!important}.header-caption{font-size:22px;padding-right:10px}.logo-box{height:140px}}
+@media(max-width:750px){.header{height:auto;grid-template-columns:1fr;padding:20px;gap:14px}.site-title,.header-title,.logo-box,.header-caption{grid-column:1}.site-title,.header-title{justify-self:center;padding:0!important;font-size:26px!important}.logo-box{width:400px;height:120px}.header-caption{font-size:22px;justify-self:center;align-self:center;padding:0;text-align:center;white-space:normal}}
+@media(max-width:570px){.site-title,.header-title{font-size:22px!important}.logo-box{width:300px;height:90px}.header-caption{font-size:18px}}
+/* ===== Unified source footer ===== */
+.footer{width:100%;margin:60px 0 0;background:#fff;border-top:1px solid #ddd;padding:20px 40px;text-align:center;color:#999;font-size:12px}
+.header{position:relative}.header-brand{position:absolute;top:25px;right:40px;font-size:19.6px;font-weight:600;color:#fff;transform:translateY(-9px);z-index:1}</style>
+</head>
+<body>
+
+<nav class="nav">
+  <p class="breadcrumb"><a href="../../../index.html" style="color:#4a90e2;text-decoration:none;">YouToube info.</a> &gt; <a href="../../index.html" style="color:#4a90e2;text-decoration:none;">Auto Show Info</a> &gt; <a href="../index.html" style="color:#4a90e2;text-decoration:none;">EICMA</a> &gt; 2026</p>
+</nav>
+
+<header class="header">
+  <div class="site-title" style="grid-column:1;justify-self:start;padding-left:20px;font-size:28px;font-weight:600;color:#fff">EICMA 2026</div>
+  <div class="logo-box"><img src="Image/EICMA2026.png" alt="EICMA"></div>
+  <div class="header-caption"></div>
+<span class="header-brand">YouTobe info.</span></header>
+
+<main class="main">
+<main class="main">
+  <div class="document-grid">
+    <section class="document-preview">
+      <div class="document-controls">
+        <span class="document-title">開催概要</span>
+      </div>
+      <div class="document-content">
+        <iframe src="Document/01_開催概要_EICMA2026.txt?v=202612101414" title="開催概要" sandbox="allow-same-origin"></iframe>
+      </div>
+    </section>
+
+    <section class="document-preview">
+      <div class="document-controls">
+        <span class="document-title">HONDAプレカンレポート</span>
+      </div>
+      <div class="document-content">
+        <iframe src="Document/02_Hondaプレカン要約_EICMA2026%20.txt?v=202612101415" title="HONDAプレカンレポート" sandbox="allow-same-origin"></iframe>
+      </div>
+    </section>
+
+    <section class="document-preview">
+      <div class="document-controls">
+        <span class="document-title">各社プレカンレポート</span>
+      </div>
+      <div class="document-content">
+        <iframe src="Document/03_各社プレカン要約_EICMA2026.txt?v=202612101415" title="各社プレカンレポート" sandbox="allow-same-origin"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <h2 class="video-heading">◆Youtubeリンク</h2>
+  <button class="video-group-toggle" type="button" aria-expanded="false" aria-controls="press-conference-videos">1_プレカン</button>
+  <div id="press-conference-videos" hidden>
+  <div class="video-grid" aria-label="EICMA videos">
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=gsKhHNwgOFk" target="_blank">HONDA EICMA PRESS CONFERENCE 2026</a>
+      <iframe data-src="https://www.youtube.com/embed/gsKhHNwgOFk" title="HONDA EICMA PRESS CONFERENCE 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=n-Jxcav70vY&amp;list=PLYQmePacppaM&amp;index=2" target="_blank">SAFE RIDE, FEEL FUN!⚡</a>
+      <iframe data-src="https://www.youtube.com/embed/n-Jxcav70vY" title="SAFE RIDE, FEEL FUN!⚡" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=s2TEdMMMqjc&amp;list=PLYQmePacppaM&amp;index=3&amp;t=4310s" target="_blank">2026 Yamaha Motor Europe Press Première - Redefine the Standard</a>
+      <iframe data-src="https://www.youtube.com/embed/s2TEdMMMqjc?start=4310" title="2026 Yamaha Motor Europe Press Première - Redefine the Standard" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=plrLLJDpeoY&amp;list=PLYQmePacppaM&amp;index=4" target="_blank">LIVE ITA – La Gamma Ducati 2027 svelata ad EICMA | Ducati World Première</a>
+      <iframe data-src="https://www.youtube.com/embed/plrLLJDpeoY" title="LIVE ITA – La Gamma Ducati 2027 svelata ad EICMA | Ducati World Première" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=Y4x8qTHoF-E&amp;list=PLYQmePacppaM&amp;index=5&amp;t=13s" target="_blank">LIVE ENG - EICMA 2026 | Ducati World Première</a>
+      <iframe data-src="https://www.youtube.com/embed/Y4x8qTHoF-E?start=13" title="LIVE ENG - EICMA 2026 | Ducati World Première" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=v-wdyoBlR7o&amp;list=PLYQmePacppaM&amp;index=6" target="_blank">Benelli Live from EICMA 2026 | Official Press Conference</a>
+      <iframe data-src="https://www.youtube.com/embed/v-wdyoBlR7o" title="Benelli Live from EICMA 2026 | Official Press Conference" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=42nNxgUC5OM&amp;list=PLYQmePacppaM&amp;index=6&amp;t=1507s" target="_blank">Norton Motorcycles | Live Press Conference from EICMA 2026</a>
+      <iframe data-src="https://www.youtube.com/embed/42nNxgUC5OM?start=1507" title="Norton Motorcycles | Live Press Conference from EICMA 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=elpNkPnlNhE&amp;list=PLYQmePacppaM&amp;index=8" target="_blank">Witness the global premiere from EICMA 2026!</a>
+      <iframe data-src="https://www.youtube.com/embed/elpNkPnlNhE" title="Witness the global premiere from EICMA 2026!" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=nNMGO5sXgeg&amp;list=PLYQmePacppaM&amp;index=8&amp;t=1390s" target="_blank">Suzuki Press Conference | EICMA 2026 | Suzuki</a>
+      <iframe data-src="https://www.youtube.com/embed/nNMGO5sXgeg?start=1390" title="Suzuki Press Conference | EICMA 2026 | Suzuki" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=Thsmx3phVWw&amp;list=PLYQmePacppaM&amp;index=10&amp;t=272s" target="_blank">EICMA 2026 - The Next Chapter Begins</a>
+      <iframe data-src="https://www.youtube.com/embed/Thsmx3phVWw?start=272" title="EICMA 2026 - The Next Chapter Begins" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=fr3IkuzEv2o&amp;list=PLYQmePacppaM&amp;index=11" target="_blank">CFMOTO - EICMA 2026: 二輪車プレスコンファレンス | NEXT IS NOW</a>
+      <iframe data-src="https://www.youtube.com/embed/fr3IkuzEv2o" title="CFMOTO - EICMA 2026: 二輪車プレスコンファレンス | NEXT IS NOW" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=iZSu1S8VPtg&amp;list=PLYQmePacppaM&amp;index=12&amp;t=159s" target="_blank">Moto Morini at EICMA 2026: Camel, Coguaro and X-Cape Anniversary | Full Press Conference</a>
+      <iframe data-src="https://www.youtube.com/embed/iZSu1S8VPtg?start=159" title="Moto Morini at EICMA 2026: Camel, Coguaro and X-Cape Anniversary | Full Press Conference" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=LQ6bZdSTPb4&amp;list=PLYQmePacppaM&amp;index=13&amp;t=1195s" target="_blank">TVS Motor Company at EICMA 2026 | SHIFT TO PASS - Growing Stronger. Going Further.</a>
+      <iframe data-src="https://www.youtube.com/embed/LQ6bZdSTPb4?start=1195" title="TVS Motor Company at EICMA 2026 | SHIFT TO PASS - Growing Stronger. Going Further." allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=r4aRVtmaF5c&amp;list=PLYQmePacppaM&amp;index=14&amp;t=1111s" target="_blank">CFMOTO - EICMA 2026: 4輪プレス向け記者会見 | NEXT IS NOW</a>
+      <iframe data-src="https://www.youtube.com/embed/r4aRVtmaF5c?start=1111" title="CFMOTO - EICMA 2026: 4輪プレス向け記者会見 | NEXT IS NOW" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=C3SspGKJAT0&amp;list=PLYQmePacppaM&amp;index=15&amp;t=15s" target="_blank">Everything KTM Revealed at EICMA 2026 | KTM</a>
+      <iframe data-src="https://www.youtube.com/embed/C3SspGKJAT0?start=15" title="Everything KTM Revealed at EICMA 2026 | KTM" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=rLKZ_6zk1SU&amp;list=PLYQmePacppaM&amp;index=16" target="_blank">Moto Morini at EICMA 2026 | New Motorbikes &amp; Event Highlights</a>
+      <iframe data-src="https://www.youtube.com/embed/rLKZ_6zk1SU" title="Moto Morini at EICMA 2026 | New Motorbikes &amp; Event Highlights" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+  </div>
+  <button class="video-group-toggle official-release-heading" type="button" aria-expanded="false" aria-controls="official-release-videos">2_公式リリース01</button>
+  <div id="official-release-videos" hidden>
+  <div class="video-grid" aria-label="EICMA official release videos">
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=yCbm2pU60KI&amp;list=PLU-LxvdJ_jIU&amp;index=2" target="_blank">Introducing the NEW Tiger 1200 Range</a>
+      <iframe data-src="https://www.youtube.com/embed/yCbm2pU60KI" title="Introducing the NEW Tiger 1200 Range" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=xqVhvVB32hg&amp;list=PLU-LxvdJ_jIU&amp;index=3&amp;t=17s" target="_blank">Tiger 1200 | Features and Benefits</a>
+      <iframe data-src="https://www.youtube.com/embed/xqVhvVB32hg?start=17" title="Tiger 1200 | Features and Benefits" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=M-XSzvANJMU&amp;list=PLU-LxvdJ_jIU&amp;index=4" target="_blank">New Kawasaki KLE650</a>
+      <iframe data-src="https://www.youtube.com/embed/M-XSzvANJMU" title="New Kawasaki KLE650" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=7qNvGhBfXDI&amp;list=PLU-LxvdJ_jIU&amp;index=5&amp;t=16s" target="_blank">Norton Motorcycles Presents: Held in Trust | Nicholas Biebuyck</a>
+      <iframe data-src="https://www.youtube.com/embed/7qNvGhBfXDI?start=16" title="Norton Motorcycles Presents: Held in Trust | Nicholas Biebuyck" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=I9h0fQ9xnpA&amp;list=PLU-LxvdJ_jIU&amp;index=5" target="_blank">Suzuki e-ACCESS | Tested for Water and Dust Durability</a>
+      <iframe data-src="https://www.youtube.com/embed/I9h0fQ9xnpA" title="Suzuki e-ACCESS | Tested for Water and Dust Durability" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=7KG-IIibDnk&amp;list=PLU-LxvdJ_jIU&amp;index=6&amp;t=22s" target="_blank">2027 V3R900 E-Compressor Prototype | Episode 2: Choosing the Impossible</a>
+      <iframe data-src="https://www.youtube.com/embed/7KG-IIibDnk?start=22" title="2027 V3R900 E-Compressor Prototype | Episode 2: Choosing the Impossible" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=HqL5AqS-xRU&amp;list=PLU-LxvdJ_jIU&amp;index=8&amp;t=9s" target="_blank">System 8 Carbon Helmet | Designed For Flexibility</a>
+      <iframe data-src="https://www.youtube.com/embed/HqL5AqS-xRU?start=9" title="System 8 Carbon Helmet | Designed For Flexibility" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=KQoDCYaf3a4&amp;list=PLU-LxvdJ_jIU&amp;index=9" target="_blank">Triumph Coast2Coast 2026</a>
+      <iframe data-src="https://www.youtube.com/embed/KQoDCYaf3a4" title="Triumph Coast2Coast 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=KPQ-eSVE8Mw&amp;list=PLU-LxvdJ_jIU&amp;index=9" target="_blank">The All-New 2027 Harley-Davidson Sprint 440</a>
+      <iframe data-src="https://www.youtube.com/embed/KPQ-eSVE8Mw" title="The All-New 2027 Harley-Davidson Sprint 440" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=B4ZaI5VE8Jk&amp;list=PLU-LxvdJ_jIU&amp;index=11" target="_blank">LIGHT UP INDONESIA - BANDUNG</a>
+      <iframe data-src="https://www.youtube.com/embed/B4ZaI5VE8Jk" title="LIGHT UP INDONESIA - BANDUNG" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=BsVTRWKdBgY&amp;list=PLU-LxvdJ_jIU&amp;index=11&amp;t=12s" target="_blank">2027 Harley-Davidson Sprint 440 | Walkaround</a>
+      <iframe data-src="https://www.youtube.com/embed/BsVTRWKdBgY?start=12" title="2027 Harley-Davidson Sprint 440 | Walkaround" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=uSx-08TnSCM&amp;list=PLU-LxvdJ_jIU&amp;index=12" target="_blank">2027 Honda RN0 | Electric Mountain Bike | Honda</a>
+      <iframe data-src="https://www.youtube.com/embed/uSx-08TnSCM" title="2027 Honda RN0 | Electric Mountain Bike | Honda" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=HdmrWBuE-3I&amp;list=PLU-LxvdJ_jIU&amp;index=13" target="_blank">2027 V3R900 E-Compressor | Design Reveal</a>
+      <iframe data-src="https://www.youtube.com/embed/HdmrWBuE-3I" title="2027 V3R900 E-Compressor | Design Reveal" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=kfHT3gUMD5g&amp;list=PLU-LxvdJ_jIU&amp;index=14&amp;t=35s" target="_blank">【Honda Technology】Honda SENSING RIDE × Honda DCT</a>
+      <iframe data-src="https://www.youtube.com/embed/kfHT3gUMD5g?start=35" title="【Honda Technology】Honda SENSING RIDE × Honda DCT" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=zgBYKjDf7gE&amp;list=PLU-LxvdJ_jIU&amp;index=15" target="_blank">2027 CBR1000RR-R Fireblade | Supersport | Honda Motorcycles</a>
+      <iframe data-src="https://www.youtube.com/embed/zgBYKjDf7gE" title="2027 CBR1000RR-R Fireblade | Supersport | Honda Motorcycles" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=srGdnSLu_HA&amp;list=PLU-LxvdJ_jIU&amp;index=16" target="_blank">2027 CBR1000RR-R Fireblade Works Edition | Supersport | Honda Motorcycles</a>
+      <iframe data-src="https://www.youtube.com/embed/srGdnSLu_HA" title="2027 CBR1000RR-R Fireblade Works Edition | Supersport | Honda Motorcycles" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=RJpYnXXpsvE&amp;list=PLU-LxvdJ_jIU&amp;index=18" target="_blank">2027 Honda SENSING RIDE | Africa Twin | Honda Motorcycles</a>
+      <iframe data-src="https://www.youtube.com/embed/RJpYnXXpsvE" title="2027 Honda SENSING RIDE | Africa Twin | Honda Motorcycles" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=9h4E_4SS0KU&amp;list=PLU-LxvdJ_jIU&amp;index=18" target="_blank">2027 CRF1150L Africa Twin Adventure Sports | Adventure | Honda Motorcycles</a>
+      <iframe data-src="https://www.youtube.com/embed/9h4E_4SS0KU" title="2027 CRF1150L Africa Twin Adventure Sports | Adventure | Honda Motorcycles" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=f8NVpjRLR4g&amp;list=PLU-LxvdJ_jIU&amp;index=19" target="_blank">2027 CRF1150L Africa Twin: The All-Rounder | Adventure | Honda Motorcycles</a>
+      <iframe data-src="https://www.youtube.com/embed/f8NVpjRLR4g" title="2027 CRF1150L Africa Twin: The All-Rounder | Adventure | Honda Motorcycles" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=_X_Uyby8Qk8&amp;list=PLU-LxvdJ_jIU&amp;index=20" target="_blank">2027 CRF1150L Africa Twin Enduro Sports | Adventure | Honda Motorcycles</a>
+      <iframe data-src="https://www.youtube.com/embed/_X_Uyby8Qk8" title="2027 CRF1150L Africa Twin Enduro Sports | Adventure | Honda Motorcycles" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=jnET2IT6LQA&amp;list=PLU-LxvdJ_jIU&amp;index=22&amp;t=452s" target="_blank">Closer Look: 2027 CRF1150L Africa Twin | Adventure | Honda Motorcycles</a>
+      <iframe data-src="https://www.youtube.com/embed/jnET2IT6LQA?start=452" title="Closer Look: 2027 CRF1150L Africa Twin | Adventure | Honda Motorcycles" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=kGOeu69Jrn8&amp;list=PLU-LxvdJ_jIU&amp;index=22&amp;pp=iAQBsAgC" target="_blank">2027 CRF1150L Africa Twin Range | Adventure | Honda Motorcycles</a>
+      <iframe data-src="https://www.youtube.com/embed/kGOeu69Jrn8" title="2027 CRF1150L Africa Twin Range | Adventure | Honda Motorcycles" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=L17qKnawFD8&amp;list=PLU-LxvdJ_jIU&amp;index=23&amp;pp=iAQBsAgC" target="_blank">DREAM FURTHER | Honda Motorcycles</a>
+      <iframe data-src="https://www.youtube.com/embed/L17qKnawFD8" title="DREAM FURTHER | Honda Motorcycles" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=VrRxlLtbr0s&amp;list=PLU-LxvdJ_jIU&amp;index=25" target="_blank">First Look: The New Norton 450 Urban | As Presented By Sudarshan Venu, Chairman, TVS Motor Company</a>
+      <iframe data-src="https://www.youtube.com/embed/VrRxlLtbr0s" title="First Look: The New Norton 450 Urban | As Presented By Sudarshan Venu, Chairman, TVS Motor Company" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=RiufnLL4AuU&amp;list=PLU-LxvdJ_jIU&amp;index=25&amp;pp=iAQBsAgC" target="_blank">2027 Yamaha RW700: Real-World Performance</a>
+      <iframe data-src="https://www.youtube.com/embed/RiufnLL4AuU" title="2027 Yamaha RW700: Real-World Performance" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+  </div>
+  <button class="video-group-toggle official-release-heading" type="button" aria-expanded="false" aria-controls="official-release-videos-02">2_公式リリース02</button>
+  <div id="official-release-videos-02" hidden>
+  <div class="video-grid" aria-label="EICMA official release videos 02">
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=NCg1f-gJxhI&amp;list=PLU-LxvdJ_jIU&amp;index=42" target="_blank">TRK 602 X | The final version is here | EICMA 2026</a>
+      <iframe data-src="https://www.youtube.com/embed/NCg1f-gJxhI" title="TRK 602 X | The final version is here | EICMA 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=to0lQ8QjMDQ&amp;list=PLU-LxvdJ_jIU&amp;index=43" target="_blank">Benelli Tornado Naked Twin 700 | Sporty performance meets technology | EICMA 2026</a>
+      <iframe data-src="https://www.youtube.com/embed/to0lQ8QjMDQ" title="Benelli Tornado Naked Twin 700 | Sporty performance meets technology | EICMA 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=BbEpWO8EVBU&amp;list=PLU-LxvdJ_jIU&amp;index=43&amp;pp=iAQBsAgC" target="_blank">Tornado Naked 125 | 125cc sport naked motorcycle | EICMA 2026</a>
+      <iframe data-src="https://www.youtube.com/embed/BbEpWO8EVBU" title="Tornado Naked 125 | 125cc sport naked motorcycle | EICMA 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=IFrdKs2-QH8&amp;list=PLU-LxvdJ_jIU&amp;index=44&amp;pp=iAQBsAgC" target="_blank">CFMOTO 675SR-R World Champion Edition | Inspired by Victory</a>
+      <iframe data-src="https://www.youtube.com/embed/IFrdKs2-QH8" title="CFMOTO 675SR-R World Champion Edition | Inspired by Victory" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=BwLNo83Jvbg&amp;list=PLU-LxvdJ_jIU&amp;index=45&amp;pp=iAQBsAgC" target="_blank">Himalayan 750 | All Roads. No Roads.</a>
+      <iframe data-src="https://www.youtube.com/embed/BwLNo83Jvbg" title="Himalayan 750 | All Roads. No Roads." allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=HvMJqFNzyu0&amp;list=PLU-LxvdJ_jIU&amp;index=47" target="_blank">The Urban Explorer Has Arrived | UBX 06</a>
+      <iframe data-src="https://www.youtube.com/embed/HvMJqFNzyu0" title="The Urban Explorer Has Arrived | UBX 06" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=rjL4x9yDedA&amp;list=PLU-LxvdJ_jIU&amp;index=49" target="_blank">CFMOTO V4SR-RR | The Fastest CFMOTO Ever</a>
+      <iframe data-src="https://www.youtube.com/embed/rjL4x9yDedA" title="CFMOTO V4SR-RR | The Fastest CFMOTO Ever" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=2RREymyD_eQ&amp;list=PLU-LxvdJ_jIU&amp;index=49&amp;pp=iAQBsAgC" target="_blank">CFMOTO 550MT-X | Built for Real Adventure</a>
+      <iframe data-src="https://www.youtube.com/embed/2RREymyD_eQ" title="CFMOTO 550MT-X | Built for Real Adventure" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=mw51wNxTj4k&amp;list=PLU-LxvdJ_jIU&amp;index=50&amp;pp=iAQBsAgC" target="_blank">JOYRIDE | 2027 Harley-Davidson Sprint 440</a>
+      <iframe data-src="https://www.youtube.com/embed/mw51wNxTj4k" title="JOYRIDE | 2027 Harley-Davidson Sprint 440" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=UTioJnRJyVQ&amp;list=PLU-LxvdJ_jIU&amp;index=52&amp;t=11s" target="_blank">Racing with the Elements - Red Bull KTM Factory Racing Rally Team 2027 | KTM</a>
+      <iframe data-src="https://www.youtube.com/embed/UTioJnRJyVQ?start=11" title="Racing with the Elements - Red Bull KTM Factory Racing Rally Team 2027 | KTM" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=Ep3Cf75Kp_E&amp;list=PLU-LxvdJ_jIU&amp;index=53" target="_blank">Honda SENSING RIDE x DCT | Mr. Accidental Expert | Official Trailer</a>
+      <iframe data-src="https://www.youtube.com/embed/Ep3Cf75Kp_E" title="Honda SENSING RIDE x DCT | Mr. Accidental Expert | Official Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=YPsxLhwDtsA&amp;list=PLU-LxvdJ_jIU&amp;index=53&amp;pp=iAQBsAgC" target="_blank">Meet Project Ventura | Zero Motorcycles</a>
+      <iframe data-src="https://www.youtube.com/embed/YPsxLhwDtsA" title="Meet Project Ventura | Zero Motorcycles" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=dOy5TqkaJBc&amp;list=PLU-LxvdJ_jIU&amp;index=55" target="_blank">Introducing the NEW 2027 TF 450-X</a>
+      <iframe data-src="https://www.youtube.com/embed/dOy5TqkaJBc" title="Introducing the NEW 2027 TF 450-X" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=W_snUXeNaHM&amp;list=PLU-LxvdJ_jIU&amp;index=55&amp;pp=iAQBsAgC" target="_blank">Royal Enfield × Deus Ex Machina</a>
+      <iframe data-src="https://www.youtube.com/embed/W_snUXeNaHM" title="Royal Enfield × Deus Ex Machina" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=Du7yzLA3JvQ&amp;list=PLU-LxvdJ_jIU&amp;index=56&amp;pp=iAQBsAgC" target="_blank">CFMOTO CFORCE C7 PRO | A New Era of GEN4 Performance</a>
+      <iframe data-src="https://www.youtube.com/embed/Du7yzLA3JvQ" title="CFMOTO CFORCE C7 PRO | A New Era of GEN4 Performance" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=0qE-APVe2iM&amp;list=PLU-LxvdJ_jIU&amp;index=58" target="_blank">2027 Honda Motorcycles Range</a>
+      <iframe data-src="https://www.youtube.com/embed/0qE-APVe2iM" title="2027 Honda Motorcycles Range" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=bnjYfaT6IRY&amp;list=PLU-LxvdJ_jIU&amp;index=58&amp;pp=iAQBsAgC" target="_blank">EICMA 2026 | GSX-10R | SUZUKI</a>
+      <iframe data-src="https://www.youtube.com/embed/bnjYfaT6IRY" title="EICMA 2026 | GSX-10R | SUZUKI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=9rO0RfXP4fo&amp;list=PLU-LxvdJ_jIU&amp;index=59&amp;pp=iAQBsAgC" target="_blank">EICMA 2026 | SV-7S | SUZUKI</a>
+      <iframe data-src="https://www.youtube.com/embed/9rO0RfXP4fo" title="EICMA 2026 | SV-7S | SUZUKI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=kuJ5qyfA7vg&amp;list=PLU-LxvdJ_jIU&amp;index=60&amp;pp=iAQBsAgC" target="_blank">First Look at EICMA: BMW M 1000 RS | 218 hp of pure M Power</a>
+      <iframe data-src="https://www.youtube.com/embed/kuJ5qyfA7vg" title="First Look at EICMA: BMW M 1000 RS | 218 hp of pure M Power" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=h1_tGH_d1eE&amp;list=PLU-LxvdJ_jIU&amp;index=61&amp;pp=iAQBsAgC" target="_blank">Developed in collaboration with HRC, every detail is designed with racing DNA at its core.</a>
+      <iframe data-src="https://www.youtube.com/embed/h1_tGH_d1eE" title="Developed in collaboration with HRC, every detail is designed with racing DNA at its core." allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=Frcc-_zpjo0&amp;list=PLU-LxvdJ_jIU&amp;index=63&amp;t=18s" target="_blank">EICMA 2026: Meet the 2027 FC 250 &amp; FC 450 Factory Edition | Husqvarna Motorcycles</a>
+      <iframe data-src="https://www.youtube.com/embed/Frcc-_zpjo0?start=18" title="EICMA 2026: Meet the 2027 FC 250 &amp; FC 450 Factory Edition | Husqvarna Motorcycles" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=WkADyH32D6E&amp;list=PLU-LxvdJ_jIU&amp;index=64" target="_blank">EICMA 2026丨There's plenty to get excited about on the VOGE stand this year!</a>
+      <iframe data-src="https://www.youtube.com/embed/WkADyH32D6E" title="EICMA 2026丨There's plenty to get excited about on the VOGE stand this year!" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=xlLrmw1NzPs&amp;list=PLU-LxvdJ_jIU&amp;index=65" target="_blank">Royal Enfield at EICMA 2026 | Four Expressions of Pure Motorcycling</a>
+      <iframe data-src="https://www.youtube.com/embed/xlLrmw1NzPs" title="Royal Enfield at EICMA 2026 | Four Expressions of Pure Motorcycling" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=DM1amry-vRE&amp;list=PLU-LxvdJ_jIU&amp;index=65&amp;pp=iAQB0gcJCSkMAYcqIYzvsAgC" target="_blank">ZXMOTO 820X: Measure It On Your Own Terms</a>
+      <iframe data-src="https://www.youtube.com/embed/DM1amry-vRE" title="ZXMOTO 820X: Measure It On Your Own Terms" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=8gJRsvHgkC4&amp;list=PLU-LxvdJ_jIU&amp;index=66&amp;t=260s&amp;pp=iAQBsAgC" target="_blank">GSX-10R | Features &amp; Benefits | Suzuki</a>
+      <iframe data-src="https://www.youtube.com/embed/8gJRsvHgkC4?start=260" title="GSX-10R | Features &amp; Benefits | Suzuki" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+  </div>
+  <button class="video-group-toggle official-release-heading" type="button" aria-expanded="false" aria-controls="official-release-videos-03">2_公式リリース03</button>
+  <div id="official-release-videos-03" hidden>
+  <div class="video-grid" aria-label="EICMA official release videos 03">
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=Ho-JyAgQIa0&amp;list=PLU-LxvdJ_jIU&amp;index=68" target="_blank">SAFE RIDE, FEEL FUN!⚡</a>
+      <iframe data-src="https://www.youtube.com/embed/Ho-JyAgQIa0" title="SAFE RIDE, FEEL FUN!⚡" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=sdzyF6lx7eY&amp;list=PLU-LxvdJ_jIU&amp;index=68&amp;pp=iAQBsAgC" target="_blank">CFMOTO 550MT | A New Way to Explore</a>
+      <iframe data-src="https://www.youtube.com/embed/sdzyF6lx7eY" title="CFMOTO 550MT | A New Way to Explore" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=EdhI2t5M0EE&amp;list=PLU-LxvdJ_jIU&amp;index=70" target="_blank">CFMOTO V4SR-RR Carbon Black | Pure Track Expression</a>
+      <iframe data-src="https://www.youtube.com/embed/EdhI2t5M0EE" title="CFMOTO V4SR-RR Carbon Black | Pure Track Expression" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=TsKZV2OsySE&amp;list=PLU-LxvdJ_jIU&amp;index=71" target="_blank">Now you see what makes the Works Edition so special!!</a>
+      <iframe data-src="https://www.youtube.com/embed/TsKZV2OsySE" title="Now you see what makes the Works Edition so special!!" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=3vlX_7EmkCU&amp;list=PLU-LxvdJ_jIU&amp;index=71&amp;pp=iAQBsAgC" target="_blank">EICMA 2026 | Adventure | Dual Purpose | Motocross | SUZUKI</a>
+      <iframe data-src="https://www.youtube.com/embed/3vlX_7EmkCU" title="EICMA 2026 | Adventure | Dual Purpose | Motocross | SUZUKI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=JZicaSSeBhg&amp;list=PLU-LxvdJ_jIU&amp;index=27" target="_blank">2027 Yamaha RW Adventure Scooters: Reimagine Your World</a>
+      <iframe data-src="https://www.youtube.com/embed/JZicaSSeBhg" title="2027 Yamaha RW Adventure Scooters: Reimagine Your World" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=S273bGkV4dA&amp;list=PLU-LxvdJ_jIU&amp;index=27&amp;pp=iAQBsAgC" target="_blank">2027 Yamaha RW700 Explore: Beyond the Everyday</a>
+      <iframe data-src="https://www.youtube.com/embed/S273bGkV4dA" title="2027 Yamaha RW700 Explore: Beyond the Everyday" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=UmE4O89QUYE&amp;list=PLU-LxvdJ_jIU&amp;index=29" target="_blank">2027 Yamaha RW350: Everyday Freedom</a>
+      <iframe data-src="https://www.youtube.com/embed/UmE4O89QUYE" title="2027 Yamaha RW350: Everyday Freedom" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=QNzNTnTgjpw&amp;list=PLU-LxvdJ_jIU&amp;index=30" target="_blank">2027 Yamaha NMAX E: Plug Into the MAX</a>
+      <iframe data-src="https://www.youtube.com/embed/QNzNTnTgjpw" title="2027 Yamaha NMAX E: Plug Into the MAX" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=p5NwWiS08y0&amp;list=PLU-LxvdJ_jIU&amp;index=31" target="_blank">2027 Yamaha XENTER E: Plugged for the city</a>
+      <iframe data-src="https://www.youtube.com/embed/p5NwWiS08y0" title="2027 Yamaha XENTER E: Plugged for the city" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=M6mOURY3pxw&amp;list=PLU-LxvdJ_jIU&amp;index=73" target="_blank">BENDA Vinster 700 &amp; Vinster X 700 - CHARACTER TAKES SHAPE.</a>
+      <iframe data-src="https://www.youtube.com/embed/M6mOURY3pxw" title="BENDA Vinster 700 &amp; Vinster X 700 - CHARACTER TAKES SHAPE." allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=g879HKiriwY&amp;list=PLU-LxvdJ_jIU&amp;index=73&amp;pp=iAQBsAgC" target="_blank">BENDA Capra 700 - GO FAR. GO WILD.</a>
+      <iframe data-src="https://www.youtube.com/embed/g879HKiriwY" title="BENDA Capra 700 - GO FAR. GO WILD." allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=MSdlQLVtasM&amp;list=PLU-LxvdJ_jIU&amp;index=75" target="_blank">2027 #Yamaha XSR900 | Legendary Heritage Meets Modern Performance</a>
+      <iframe data-src="https://www.youtube.com/embed/MSdlQLVtasM" title="2027 #Yamaha XSR900 | Legendary Heritage Meets Modern Performance" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=pDNVI-1xKSQ&amp;list=PLU-LxvdJ_jIU&amp;index=76" target="_blank">Meet the all-new F 450 R &amp; F 450 RR l Everything You Need to Know</a>
+      <iframe data-src="https://www.youtube.com/embed/pDNVI-1xKSQ" title="Meet the all-new F 450 R &amp; F 450 RR l Everything You Need to Know" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=iXdRwN8T5hY&amp;list=PLU-LxvdJ_jIU&amp;index=32" target="_blank">2027 Yamaha R1 RACE: Race Developed Legacy</a>
+      <iframe data-src="https://www.youtube.com/embed/iXdRwN8T5hY" title="2027 Yamaha R1 RACE: Race Developed Legacy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=-u-jotfoTb4&amp;list=PLU-LxvdJ_jIU&amp;index=33" target="_blank">SV-7S | Genuine Accessories | Suzuki</a>
+      <iframe data-src="https://www.youtube.com/embed/-u-jotfoTb4" title="SV-7S | Genuine Accessories | Suzuki" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=_OCO-bG6-9g&amp;list=PLU-LxvdJ_jIU&amp;index=33&amp;t=12s&amp;pp=iAQBsAgC" target="_blank">SV-7S | Official Promotional Video | Suzuki</a>
+      <iframe data-src="https://www.youtube.com/embed/_OCO-bG6-9g?start=12" title="SV-7S | Official Promotional Video | Suzuki" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=4JPpDwNG5UA&amp;list=PLU-LxvdJ_jIU&amp;index=35" target="_blank">GSX-10R | Genuine Accessories | Suzuki</a>
+      <iframe data-src="https://www.youtube.com/embed/4JPpDwNG5UA" title="GSX-10R | Genuine Accessories | Suzuki" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=7E_1ms0rjm8&amp;list=PLU-LxvdJ_jIU&amp;index=36" target="_blank">The New Norton 450 Urban Motorcycle | Designed for the Urban Explorer</a>
+      <iframe data-src="https://www.youtube.com/embed/7E_1ms0rjm8" title="The New Norton 450 Urban Motorcycle | Designed for the Urban Explorer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=ejFHxUySHg0&amp;list=PLU-LxvdJ_jIU&amp;index=36&amp;pp=iAQBsAgC" target="_blank">Redefined Naked Performance l The all-new BMW M 1000 RS</a>
+      <iframe data-src="https://www.youtube.com/embed/ejFHxUySHg0" title="Redefined Naked Performance l The all-new BMW M 1000 RS" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=3JmyWDxpmx4&amp;list=PLU-LxvdJ_jIU&amp;index=37&amp;pp=iAQBsAgC" target="_blank">A history of challenges that began in 1959.</a>
+      <iframe data-src="https://www.youtube.com/embed/3JmyWDxpmx4" title="A history of challenges that began in 1959." allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=T9er2b3mm64&amp;list=PLU-LxvdJ_jIU&amp;index=39" target="_blank">Welcome to the next chapter.</a>
+      <iframe data-src="https://www.youtube.com/embed/T9er2b3mm64" title="Welcome to the next chapter." allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=8fu5J3R4uN0&amp;list=PLU-LxvdJ_jIU&amp;index=40" target="_blank">Introducing the NEW 2027 Enduro Range</a>
+      <iframe data-src="https://www.youtube.com/embed/8fu5J3R4uN0" title="Introducing the NEW 2027 Enduro Range" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=tyveMMepPvU&amp;list=PLU-LxvdJ_jIU&amp;index=41" target="_blank">Legacy continued SV-7S</a>
+      <iframe data-src="https://www.youtube.com/embed/tyveMMepPvU" title="Legacy continued SV-7S" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+  </div>
+  <button class="video-group-toggle official-release-heading" type="button" aria-expanded="false" aria-controls="media-videos">3_メディア</button>
+  <div id="media-videos" hidden>
+  <div class="video-grid" aria-label="EICMA media videos">
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/shorts/Z1_-Vi_8kRY" target="_blank">GSX-10RがEICMA2026のスズキブースで新登場! #eicma #eicma2026 #gsx10r</a>
+      <iframe data-src="https://www.youtube.com/embed/Z1_-Vi_8kRY" title="GSX-10RがEICMA2026のスズキブースで新登場! #eicma #eicma2026 #gsx10r" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/shorts/i58uEG3aTmE" target="_blank">EICMA2026のBOSCHブースに直撃! #bosch #オートバイ #eicma</a>
+      <iframe data-src="https://www.youtube.com/embed/i58uEG3aTmE" title="EICMA2026のBOSCHブースに直撃! #bosch #オートバイ #eicma" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/shorts/d539FylbBnI" target="_blank">SV-7SがEICMA2026のスズキブースで新登場! #eicma #eicma2026 #sv7s</a>
+      <iframe data-src="https://www.youtube.com/embed/d539FylbBnI" title="SV-7SがEICMA2026のスズキブースで新登場! #eicma #eicma2026 #sv7s" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/shorts/givtaCwT3VE" target="_blank">EICMA 2026: Honda Africa Twin 2027 Variants Explained | autoX</a>
+      <iframe data-src="https://www.youtube.com/embed/givtaCwT3VE" title="EICMA 2026: Honda Africa Twin 2027 Variants Explained | autoX" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+  </div>
+  <button class="video-group-toggle official-release-heading" type="button" aria-expanded="false" aria-controls="youtuber-videos">4_Youtuber</button>
+  <div id="youtuber-videos" hidden>
+  <div class="video-grid" aria-label="EICMA YouTuber videos">
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=sqs0t0wFl-o" target="_blank">15 All New 2027 Adventure Motorcycles Unveiled At EICMA 2026</a>
+      <iframe data-src="https://www.youtube.com/embed/sqs0t0wFl-o" title="15 All New 2027 Adventure Motorcycles Unveiled At EICMA 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=4RKyelmIvGY" target="_blank">15 All New 2027 Honda Motorcycles Unveiled At EICMA 2026</a>
+      <iframe data-src="https://www.youtube.com/embed/4RKyelmIvGY" title="15 All New 2027 Honda Motorcycles Unveiled At EICMA 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=Qgyrjw_jM5E" target="_blank">EICMA 2026: The Biggest New Motorcycles for 2027</a>
+      <iframe data-src="https://www.youtube.com/embed/Qgyrjw_jM5E" title="EICMA 2026: The Biggest New Motorcycles for 2027" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=94Vtc95AHNA" target="_blank">EICMA 2026: ¡todas las novedades, marca por marca!</a>
+      <iframe data-src="https://www.youtube.com/embed/94Vtc95AHNA" title="EICMA 2026: ¡todas las novedades, marca por marca!" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="video-card">
+      <a class="video-title" href="https://www.youtube.com/watch?v=PwAsweeLc_Q" target="_blank">EICMA 2026: Alle Motorradneuheiten 2027</a>
+      <iframe data-src="https://www.youtube.com/embed/PwAsweeLc_Q" title="EICMA 2026: Alle Motorradneuheiten 2027" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </div>
+  </div>
+</main>
+
+<footer class="footer">
+  YouTobe info.</footer>
+
+<script>
+document.querySelectorAll(".video-group-toggle").forEach(function (toggle) {
+  const videos = document.getElementById(toggle.getAttribute("aria-controls"));
+  toggle.addEventListener("click", function () {
+    const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isExpanded));
+    videos.hidden = isExpanded;
+    if (!isExpanded) {
+      videos.querySelectorAll("iframe[data-src]").forEach(function (iframe) {
+        iframe.src = iframe.getAttribute("data-src");
+        iframe.removeAttribute("data-src");
+      });
+    }
+  });
+});
+</script>
+
+</body>
+</html>

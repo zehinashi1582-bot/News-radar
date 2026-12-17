@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<base target="_blank">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dakar 2026</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f5f5f5;color:#222;font-family:Arial,"Yu Gothic",Meiryo,sans-serif;font-size:14px}
+.header{height:140px;background:linear-gradient(#171717,#0a0a0a);color:#fff;display:grid;grid-template-columns:1fr 600px 1fr;align-items:center;padding:0 20px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.site-title{font-size:48px;font-weight:700;color:#fff;margin:0;letter-spacing:2px;justify-self:start;padding-left:20px}
+.logo-box{width:600px;max-width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;justify-self:center;overflow:hidden}
+.logo-box img{width:auto;height:auto;max-width:80%;max-height:80%;object-fit:contain}
+.header-caption{color:#fff;font-size:28px;font-weight:600;justify-self:end;align-self:start;padding:10px 20px 0 0;text-align:right;white-space:nowrap}
+.nav{background:#fff;border-bottom:1px solid #ddd;padding:12px 40px;font-size:13px}
+.breadcrumb{color:#666;margin:0}
+.breadcrumb a{color:#4a90e2;text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+.main{max-width:1400px;margin:0 auto;padding:40px 20px}
+.page-header{margin:0 0 24px}
+.page-header h1{font-size:24px;font-weight:600;color:#333;margin:0 0 8px}
+.page-header p{color:#666;margin:0;font-size:13px}
+.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.video-card{min-width:0;background:#fff;border:1px solid #ccc}
+.video-title{min-height:58px;padding:10px 12px;font-size:14px;line-height:1.45;font-weight:600}
+.video-frame{width:100%;aspect-ratio:16 / 9;background:#111}
+.video-frame iframe{display:block;width:100%;height:100%;border:0}
+.video-thumbnail{position:relative;display:block;aspect-ratio:16 / 9;overflow:hidden;background:#111}
+.video-thumbnail img{display:block;width:100%;height:100%;object-fit:cover}
+.video-thumbnail::after{content:"▶";position:absolute;top:50%;left:50%;width:88px;height:60px;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);border-radius:14px;background:#f03;color:#fff;font-size:30px}
+.video-thumbnail:hover::after{background:#d00}
+.result-section{margin-top:36px}
+.result-scroll{overflow-x:auto;padding-bottom:8px}
+.result-row{display:grid;gap:12px}
+.result-row-rest{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.result-panel{min-width:0}
+.result-panel-rallygp{margin-bottom:12px}
+.result-panel-title{margin:0 0 6px;font-size:14px;font-weight:600;color:#555}
+.result-pair{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;align-items:start}
+.image-panel{margin:0;background:#fff;border:1px solid #ccc}
+.image-controls{display:flex;gap:8px;padding:8px;background:#f8f8f8;border-bottom:1px solid #ccc;align-items:center}
+.image-title{flex:1;min-width:0;font-size:13px;color:#555;font-weight:600}
+.fullscreen-btn{flex-shrink:0;background:#fff;border:1px solid #bbb;padding:4px 12px;font-size:11px;border-radius:3px;color:#333;text-decoration:none}
+.fullscreen-btn:hover{background:#e8e8e8;border-color:#888}
+.result-chart{display:block;width:100%;height:auto}
+.result-photo .result-chart{height:260px;object-fit:contain;background:#fff}
+.result-panel-rallygp .result-pair{grid-template-columns:minmax(0,1.316fr) minmax(0,1fr)}
+.result-panel-rallygp .result-chart{height:auto}
+.footer{background:#fff;border-top:1px solid #ddd;padding:20px 40px;text-align:center;color:#999;font-size:12px;margin-top:60px}
+@media(max-width:900px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1200px){.header{grid-template-columns:minmax(0,1fr) minmax(0,45%) minmax(0,1fr)}.site-title{font-size:38px;padding-left:10px}.header-caption{font-size:22px;padding-right:10px}.logo-box{height:140px}}
+@media(max-width:768px){.nav{padding:10px 20px}.main{padding:30px 15px}}
+@media(max-width:750px){.header{height:auto;grid-template-columns:1fr;padding:20px;gap:14px}.site-title{font-size:36px;justify-self:center;padding-left:0}.logo-box{width:400px;height:120px}.header-caption{font-size:22px;justify-self:center;align-self:center;padding:0;text-align:center;white-space:normal}}
+@media(max-width:650px){.video-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.result-row-rest{grid-template-columns:repeat(2,minmax(420px,1fr))}}
+@media(max-width:570px){.site-title{font-size:28px}.logo-box{width:300px;height:90px}.header-caption{font-size:18px}}
+/* ===== Unified source footer ===== */
+.footer{width:100%;margin:60px 0 0;background:#fff;border-top:1px solid #ddd;padding:20px 40px;text-align:center;color:#999;font-size:12px}
+.header{position:relative}.header-brand{position:absolute;top:25px;right:40px;font-size:19.6px;font-weight:600;color:#fff;transform:translateY(-9px);z-index:1}</style>
+</head>
+<body>
+<nav class="nav">
+  <p class="breadcrumb"><a href="../../../index.html">YouToube info.</a> / <a href="../../index.html">Motorsport info.</a> / <a href="../index.html">Dakar</a> / 2026</p>
+</nav>
+<header class="header">
+  <h1 class="site-title">2026</h1>
+  <div class="logo-box"><img src="Image/rapture_20261117190919.png" alt="Dakar logo"></div>
+  <div class="header-caption"></div>
+<span class="header-brand">YouTobe info.</span></header>
+<main class="main">
+  <div class="page-header">
+    <h1>Dakar 2026</h1>
+    <p>Youtube Link</p>
+  </div>
+  <section class="video-grid" aria-label="Dakar Rally 2026 videos">
+    <article class="video-card">
+      <div class="video-title">Dakar 2026 - Extended Highlights Stage 13</div>
+      <a class="video-thumbnail" href="https://www.youtube.com/watch?v=4OkWITGXJ8Y" target="_blank" rel="noopener noreferrer" aria-label="Dakar 2026 - Extended Highlights Stage 13をYouTubeで見る">
+        <img src="https://i.ytimg.com/vi/4OkWITGXJ8Y/hqdefault.jpg" alt="Dakar 2026 - Extended Highlights Stage 13">
+      </a>
+    </article>
+    <article class="video-card">
+      <div class="video-title">Dakar 2026 - Official podium ceremony</div>
+      <a class="video-thumbnail" href="https://www.youtube.com/watch?v=xwvbf_UB_gs" target="_blank" rel="noopener noreferrer" aria-label="Dakar 2026 - Official podium ceremonyをYouTubeで見る">
+        <img src="https://i.ytimg.com/vi/xwvbf_UB_gs/hqdefault.jpg" alt="Dakar 2026 - Official podium ceremony">
+      </a>
+    </article>
+    <article class="video-card">
+      <div class="video-title">Live opening ceremony of Dakar 2026</div>
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/GZQm_NKJFPU" title="Live opening ceremony of Dakar 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </article>
+  </section>
+  <section class="result-section" aria-label="Dakar 2026 結果推移">
+    <div class="result-scroll">
+      <div class="result-panel result-panel-rallygp">
+        <h3 class="result-panel-title">RallyGP</h3>
+        <div class="result-pair">
+          <figure class="image-panel">
+            <div class="image-controls">
+              <span class="image-title">結果推移</span>
+              <a class="fullscreen-btn" href="Document/RallyGP_結果推移.png" target="_blank" rel="noopener noreferrer">全画面表示</a>
+            </div>
+            <img class="result-chart" src="Document/RallyGP_結果推移.png" alt="Dakar 2026 RallyGP 結果推移">
+          </figure>
+          <figure class="image-panel result-photo">
+            <div class="image-controls">
+              <span class="image-title">総合優勝</span>
+              <a class="fullscreen-btn" href="Document/RallyGP_総合優勝.png" target="_blank" rel="noopener noreferrer">全画面表示</a>
+            </div>
+            <img class="result-chart" src="Document/RallyGP_総合優勝.png" alt="Dakar 2026 RallyGP 総合優勝">
+          </figure>
+        </div>
+      </div>
+      <div class="result-row result-row-rest">
+        <div class="result-panel">
+          <h3 class="result-panel-title">Rally2</h3>
+          <div class="result-pair">
+            <figure class="image-panel">
+              <div class="image-controls">
+                <span class="image-title">結果推移</span>
+                <a class="fullscreen-btn" href="Document/Rally2_結果推移.png" target="_blank" rel="noopener noreferrer">全画面表示</a>
+              </div>
+              <img class="result-chart" src="Document/Rally2_結果推移.png" alt="Dakar 2026 Rally2 結果推移">
+            </figure>
+            <figure class="image-panel result-photo">
+              <div class="image-controls">
+                <span class="image-title">総合優勝</span>
+                <a class="fullscreen-btn" href="Document/Rally2_総合優勝.png" target="_blank" rel="noopener noreferrer">全画面表示</a>
+              </div>
+              <img class="result-chart" src="Document/Rally2_総合優勝.png" alt="Dakar 2026 Rally2 総合優勝">
+            </figure>
+          </div>
+        </div>
+        <div class="result-panel">
+          <h3 class="result-panel-title">T1_T1+</h3>
+          <div class="result-pair">
+            <figure class="image-panel">
+              <div class="image-controls">
+                <span class="image-title">結果推移</span>
+                <a class="fullscreen-btn" href="Document/T1-T1+.png" target="_blank" rel="noopener noreferrer">全画面表示</a>
+              </div>
+              <img class="result-chart" src="Document/T1-T1+.png" alt="Dakar 2026 T1_T1+ 結果推移">
+            </figure>
+            <figure class="image-panel result-photo">
+              <div class="image-controls">
+                <span class="image-title">総合優勝</span>
+                <a class="fullscreen-btn" href="Document/T1_T1+_総合優勝.png" target="_blank" rel="noopener noreferrer">全画面表示</a>
+              </div>
+              <img class="result-chart" src="Document/T1_T1+_総合優勝.png" alt="Dakar 2026 T1_T1+ 総合優勝">
+            </figure>
+          </div>
+        </div>
+        <div class="result-panel">
+          <h3 class="result-panel-title">T2</h3>
+          <div class="result-pair">
+            <figure class="image-panel">
+              <div class="image-controls">
+                <span class="image-title">結果推移</span>
+                <a class="fullscreen-btn" href="Document/T2_結果推移.png" target="_blank" rel="noopener noreferrer">全画面表示</a>
+              </div>
+              <img class="result-chart" src="Document/T2_結果推移.png" alt="Dakar 2026 T2 結果推移">
+            </figure>
+            <figure class="image-panel result-photo">
+              <div class="image-controls">
+                <span class="image-title">総合優勝</span>
+                <a class="fullscreen-btn" href="Document/T2_overall.png" target="_blank" rel="noopener noreferrer">全画面表示</a>
+              </div>
+              <img class="result-chart" src="Document/T2_overall.png" alt="Dakar 2026 T2 総合優勝">
+            </figure>
+          </div>
+        </div>
+        <div class="result-panel">
+          <h3 class="result-panel-title">T5</h3>
+          <div class="result-pair">
+            <figure class="image-panel">
+              <div class="image-controls">
+                <span class="image-title">結果推移</span>
+                <a class="fullscreen-btn" href="Document/T5_結果推移.png" target="_blank" rel="noopener noreferrer">全画面表示</a>
+              </div>
+              <img class="result-chart" src="Document/T5_結果推移.png" alt="Dakar 2026 T5 総合順位推移">
+            </figure>
+            <figure class="image-panel result-photo">
+              <div class="image-controls">
+                <span class="image-title">総合終章</span>
+                <a class="fullscreen-btn" href="Document/T5_overall.png" target="_blank" rel="noopener noreferrer">全画面表示</a>
+              </div>
+              <img class="result-chart" src="Document/T5_overall.png" alt="Dakar 2026 T5 総合優勝">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">YouTobe info.</footer>
+</body>
+</html>

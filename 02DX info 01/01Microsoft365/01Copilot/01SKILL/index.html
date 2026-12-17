@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKILL | Copilot</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f5f5f5;color:#222;font-family:Arial,"Yu Gothic",Meiryo,sans-serif;font-size:12px}
+.header{background:linear-gradient(#171717,#0a0a0a);color:#fff;padding:38px 40px;box-shadow:0 2px 4px rgba(0,0,0,.1);position:relative;display:flex;align-items:center;min-height:120px}
+.site-title{font-size:28px;font-weight:600;margin:0;letter-spacing:.5px}
+.header-logo{position:absolute;left:50%;transform:translateX(-50%);max-height:72px;max-width:48%;object-fit:contain}
+.header-right{position:absolute;top:12px;right:40px;color:#fff;font-size:20px;font-weight:600}
+.main{padding:20px 20px 0;max-width:100%;width:100%}
+.section-title{font-size:13px;font-weight:600;color:#555;margin:20px 0 10px;text-transform:uppercase;letter-spacing:.5px}
+.video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.video-card{border:1px solid #ccc;background:#f4f4f4;overflow:hidden;display:flex;flex-direction:column;border-radius:2px}
+.video-controls{display:flex;align-items:center;gap:8px;padding:8px;background:#f8f8f8;border-bottom:1px solid #ccc;flex-shrink:0}
+.video-label{flex:1;min-width:0;color:#555;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-fs{padding:3px 8px;background:#333;color:#fff;border:none;border-radius:3px;font-size:10px;cursor:pointer;flex-shrink:0}
+.btn-fs:hover{background:#555}
+.video-body{flex:1;min-height:0;background:#000}
+.video-body video{display:block;width:100%;height:100%;object-fit:contain}
+.footer{width:100%;margin:40px 0 0;background:#fff;border-top:1px solid #ddd;padding:20px 40px;text-align:center;color:#999;font-size:12px}
+@media(max-width:900px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.video-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.header{padding:20px}.site-title{font-size:22px}.header-right{font-size:14px;top:20px;right:20px}.main{padding:16px 16px 0}}
+</style>
+</head>
+<body>
+<nav style="background:#fff;border-bottom:1px solid #ddd;padding:12px 40px;font-size:13px;color:#666">
+  <a href="../../../index.html" style="color:#0563c1;text-decoration:none">Home</a> /
+  <a href="../../index.html" style="color:#0563c1;text-decoration:none">Microsoft 365</a> /
+  <a href="../index.html" style="color:#0563c1;text-decoration:none">Copilot</a> / SKILL
+</nav>
+<header class="header">
+  <h1 class="site-title">SKILL</h1>
+  <img src="../../Image/rapture_20261217160122.png" class="header-logo" alt="Microsoft 365">
+  <div class="header-right">Microsoft365</div>
+</header>
+<main class="main">
+  <p class="section-title">デモ動画</p>
+  <div class="video-grid">
+    <section class="video-card">
+      <div class="video-controls">
+        <span class="video-label">PPT 要約</span>
+        <button class="btn-fs" onclick="this.closest('section').querySelector('video').requestFullscreen()">全画面</button>
+      </div>
+      <div class="video-body" style="height:260px">
+        <video controls>
+          <source src="Movie/01_PPT要約Demo.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+    <section class="video-card">
+      <div class="video-controls">
+        <span class="video-label">Excel 要約</span>
+        <button class="btn-fs" onclick="this.closest('section').querySelector('video').requestFullscreen()">全画面</button>
+      </div>
+      <div class="video-body" style="height:260px">
+        <video controls>
+          <source src="Movie/02Excel要約Demo.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+    <section class="video-card">
+      <div class="video-controls">
+        <span class="video-label">Word 要約</span>
+        <button class="btn-fs" onclick="this.closest('section').querySelector('video').requestFullscreen()">全画面</button>
+      </div>
+      <div class="video-body" style="height:260px">
+        <video controls>
+          <source src="Movie/03Word要約Demo.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+    <section class="video-card">
+      <div class="video-controls">
+        <span class="video-label">議事録</span>
+        <button class="btn-fs" onclick="this.closest('section').querySelector('video').requestFullscreen()">全画面</button>
+      </div>
+      <div class="video-body" style="height:260px">
+        <video controls>
+          <source src="Movie/04議事録Demo.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+    <section class="video-card">
+      <div class="video-controls">
+        <span class="video-label">Outlook 新着抽出</span>
+        <button class="btn-fs" onclick="this.closest('section').querySelector('video').requestFullscreen()">全画面</button>
+      </div>
+      <div class="video-body" style="height:260px">
+        <video controls>
+          <source src="Movie/05Outlook新着抽出Demo.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+    <section class="video-card">
+      <div class="video-controls">
+        <span class="video-label">Teams 新着抽出</span>
+        <button class="btn-fs" onclick="this.closest('section').querySelector('video').requestFullscreen()">全画面</button>
+      </div>
+      <div class="video-body" style="height:260px">
+        <video controls>
+          <source src="Movie/06Teams新着抽出Demo.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="footer">DX info.</footer>
+<script>document.querySelectorAll('a.tile, a.doc-link').forEach(a=>{a.target='_blank';a.rel='noopener'})</script>
+</body>
+</html>

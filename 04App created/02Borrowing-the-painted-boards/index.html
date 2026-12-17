@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borrowing the painted boards</title>
+  <style>
+    :root { --ink:#17233d; --muted:#68748b; --line:#e2e6ef; --paper:#6679df; --card:#fff; --green:#287b68; --lime:#d8f8e9; --orange:#f59d0b; --red:#c4515e; --blue:#397ff0; --purple:#8755ed; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:linear-gradient(115deg,#6679df,#7650b3); font-family:"Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif; }
+    header { width:min(1400px,calc(100vw - 24px)); margin:6px auto 0; padding:12px 24px 2px; background:#fff; color:var(--ink); border-radius:12px 12px 0 0; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .eyebrow { margin:0 0 8px; color:#6173d7; font-size:12px; font-weight:700; letter-spacing:.14em; }
+    h1 { margin:0; font-family:"Yu Gothic", "Meiryo", sans-serif; font-size:clamp(18px,2.2vw,24px); font-weight:700; letter-spacing:0; }
+    .header-note { max-width:340px; margin:0; color:var(--muted); font-size:13px; line-height:1.7; }
+    main { width:min(1400px,calc(100vw - 24px)); margin:0 auto 56px; }
+    .summary-panel { padding:0 24px 8px; background:#fff; border-radius:0 0 12px 12px; }
+    .panel { margin-top:18px; }
+    .toolbar { display:flex; justify-content:flex-end; align-items:center; gap:16px; margin-bottom:3px; }
+    .toolbar h2 { margin:0; font-size:20px; }
+    .actions, .filters { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+    button, input, select { font:inherit; }
+    button { border:0; border-radius:4px; padding:11px 15px; cursor:pointer; font-weight:700; box-shadow:0 4px 10px #11182755; transition:transform .18s ease, box-shadow .18s ease, filter .15s ease; }
+    .primary { background:var(--green); color:#fff; }
+    .loan { display:inline-flex; align-items:center; gap:8px; background:#e4f1e8; color:var(--green); border-radius:22px; padding:10px 16px; }
+    .loan::before { content:""; width:10px; height:10px; border-radius:50%; background:currentColor; }
+    .loan-row { display:inline-flex; align-items:center; gap:8px; background:#e4f1e8; color:var(--green); border-radius:22px; padding:9px 14px; }
+    .loan-row::before { content:""; width:8px; height:8px; border-radius:50%; background:currentColor; }
+    .status-row { display:inline-flex; align-items:center; gap:6px; border-radius:20px; padding:8px 12px; }
+    .status-row::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; }
+    .status-row.returned { color:#63716a; background:#edf0ef; }
+    .status-row.company-returned { color:#37658a; background:#e6f0f8; }
+    .status-row.overdue { color:var(--red); background:#fbe7e4; }
+    .secondary { height:35px; background:#6479e8; color:#fff; border-radius:8px; padding:5px 12px; font-size:12px; box-shadow:0 4px 10px #6479e833; }
+    .outline { background:transparent; color:var(--green); border:1px solid #aabdb0; }
+    button:hover { filter:brightness(.96); transform:translateY(-3px); box-shadow:0 9px 18px #11182780; }
+      .secondary:hover, .loan-row:hover, .status-row:hover { transform:translateY(-5px); box-shadow:0 12px 24px #080d18aa; }
+    button:active { transform:translateY(0); box-shadow:0 3px 6px #11182755; }
+    .stats { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px; }
+    .stat { display:flex; align-items:center; gap:4px; height:35px; background:#f1f2f5; border:0; border-radius:8px; padding:5px 12px; }
+    .stat-label { color:#000; font-size:11px; }
+    .stat-value { display:inline; margin:0; color:#5575e8; font-size:18px; font-weight:700; }
+    .stat-value small { font-size:10px; color:#5575e8; font-weight:400; }
+    .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; padding:0 12px 12px; }
+    .filters { padding:8px 0; border-bottom:1px solid var(--line); }
+    .search { flex:1 1 260px; min-width:220px; }
+    input, select { border:1px solid #c8d3ca; border-radius:4px; padding:8px 10px; background:#fff; color:var(--ink); }
+    .table-wrap { overflow:auto; }
+    table { width:100%; border-collapse:separate; border-spacing:0 3px; min-width:900px; }
+    th, td { padding:5px 16px; text-align:left; white-space:nowrap; }
+    th { color:#3f4a60; background:#d4d8e1; font-size:12px; font-weight:700; }
+    th:first-child { border-radius:8px 0 0 8px; }
+    th:last-child { border-radius:0 8px 8px 0; }
+    td { font-size:14px; background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    td:first-child { border-left:1px solid var(--line); border-radius:10px 0 0 10px; }
+    td:last-child { border-right:1px solid var(--line); border-radius:0 10px 10px 0; }
+    tbody tr:hover td { background:#fbfdf8; }
+    .code { color:var(--green); font-weight:700; letter-spacing:.04em; }
+    .badge { display:inline-flex; align-items:center; gap:6px; padding:5px 9px; border-radius:20px; font-size:12px; font-weight:700; }
+    .badge::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+    .available { color:var(--green); background:#d9f5e8; }
+    .borrowed { color:#a85f16; background:#fff0d8; }
+    .company-loaned { color:#7b5b12; background:#fff5c9; }
+    .overdue { color:var(--red); background:#fbe7e4; }
+    .returned { color:#63716a; background:#edf0ef; }
+    .row-actions { display:flex; gap:6px; }
+    .icon-button { padding:7px 10px; background:#eef3ef; color:var(--green); font-size:12px; }
+    .empty { padding:56px 20px; text-align:center; color:var(--muted); }
+    .table-actions { display:flex; justify-content:flex-end; padding-top:8px; }
+    .table-actions .secondary { height:auto; padding:11px 18px; font-size:14px; box-shadow:0 8px 18px #11182766; }
+    dialog { width:min(560px,92vw); border:0; padding:0; border-radius:12px; box-shadow:0 18px 60px #19382c33; }
+    dialog::backdrop { background:#10251b66; }
+    .modal-head { padding:22px 24px; background:#19382c; color:#fff; display:flex; justify-content:space-between; }
+    .modal-head h2 { margin:0; font-size:19px; }
+    .close { background:transparent; color:#fff; padding:0 4px; font-size:20px; }
+    form { padding:24px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .code-parts { display:grid; grid-template-columns:1.15fr 1fr 1.35fr 1.35fr; gap:5px; min-width:0; }
+    .code-parts input::placeholder { color:#a7b0aa; }
+    .loan-code-select { display:none; }
+    .loan-field { display:none; }
+    label { display:grid; gap:7px; min-width:0; color:var(--muted); font-size:12px; font-weight:700; }
+    label input, label select { min-width:0; width:100%; }
+    label.full, .form-actions { grid-column:1 / -1; }
+    .form-actions { display:flex; justify-content:flex-end; gap:10px; padding-top:6px; }
+    .toast { position:fixed; right:24px; bottom:24px; padding:14px 18px; color:#fff; background:#19382c; border-radius:4px; opacity:0; transform:translateY(10px); transition:.2s; pointer-events:none; }
+    .toast.show { opacity:1; transform:none; }
+    button, .secondary, .loan-row, .status-row, .outline, .primary, .icon-button { border-radius:30px; }
+    .secondary, .outline, .loan-row, .status-row, .primary, .icon-button { box-shadow:0 4px 10px #11182755; }
+    @media (max-width:700px) { header { display:block; } .header-note { margin-top:16px; } main { width:94vw; margin-top:20px; } .toolbar { align-items:flex-start; flex-direction:column; } .stats { grid-template-columns:repeat(2,1fr); } form { grid-template-columns:1fr; } label.full, .form-actions { grid-column:auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>Borrowing the painted boards 002</h1></div>
+  </header>
+  <main>
+    <div class="summary-panel">
+    <section class="stats" aria-label="集計"><div class="stat"><span class="stat-label">登録枚数</span><strong class="stat-value" id="totalCount">0<small> 件</small></strong></div><div class="stat"><span class="stat-label">借入中</span><strong class="stat-value" id="borrowedCount">0<small> 件</small></strong></div><div class="stat"><span class="stat-label">返却済</span><strong class="stat-value" id="returnedCount">0<small> 件</small></strong></div><div class="stat"><span class="stat-label">製作会社へ貸出中</span><strong class="stat-value" id="companyLoanedCount">0<small> 件</small></strong></div><div class="stat"><span class="stat-label">製作会社から返却済</span><strong class="stat-value" id="companyReturnedCount">0<small> 件</small></strong></div><div class="stat"><span class="stat-label">返却期限超過</span><strong class="stat-value" id="overdueCount">0<small> 件</small></strong></div><div class="actions"><button class="secondary" id="paintInfoButton">＋ 塗板登録</button></div></section>
+    <div class="filters"><input class="search" id="searchInput" placeholder="Search by code, color name, or barcode"><select id="colorFilter"><option value="">All colors</option></select><select id="statusFilter"><option value="">All statuses</option><option value="返却済">返却済</option><option value="借入中">借入中</option><option value="製作会社へ貸出中">製作会社へ貸出中</option><option value="製作会社から返却済">製作会社から返却済</option></select><input id="dateFilter" type="date" placeholder="Borrowed date" title="Borrowed date" aria-label="Borrowed date"><button class="outline" id="clearFilter">Clear filters</button></div>
+    </div>
+    <section class="panel">
+      <div class="table-wrap"><table><thead><tr><th>コード・カラー名</th><th>ステータス</th><th>借入日</th><th>返却予定日</th><th>バーコードNo.</th><th>モデルイヤー</th><th>モデル名</th><th></th></tr></thead><tbody id="tableBody"></tbody></table><div class="empty" id="emptyState" hidden>条件に一致する塗板がありません。</div><div class="table-actions"><button class="secondary" id="paintInfoButtonBottom">塗板新規登録</button></div></div>
+    </section>
+  </main>
+  <dialog id="recordDialog"><div class="modal-head"><h2 id="modalTitle">塗板を登録</h2><button class="close" id="closeDialog" aria-label="閉じる">×</button></div><form id="recordForm"><input id="recordId" type="hidden"><label id="codeLabel">コード<span class="code-parts" id="codeParts"><select id="codePrefix" required><option value="">Front alphabet</option><option value="B">B</option><option value="NH-A">NH-A</option><option value="NH-B">NH-B</option><option value="NH-C">NH-C</option><option value="NH-D">NH-D</option><option value="PB">PB</option><option value="R">R</option><option value="Y">Y</option><option value="YR">YR</option></select><select id="codeNumber" required><option value="">Numbers</option></select><select id="codeMid"><option value="">Mid alphabet (optional)</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option><option>P</option><option>Q</option><option>R</option><option>S</option><option>T</option><option>U</option><option>V</option><option>W</option><option>X</option><option>Y</option><option>Z</option></select><select id="codeSuffix"><option value="">Rear alphabet (optional)</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M</option><option>N</option><option>O</option><option>P</option><option>Q</option><option>R</option><option>S</option><option>T</option><option>U</option><option>V</option><option>W</option><option>X</option><option>Y</option><option>Z</option></select></span></label><label id="colorEnInputLabel">カラー名（英語）<input id="colorEn" list="colorEnOptions" placeholder="英語名を入力または選択" required><datalist id="colorEnOptions"></datalist></label><label id="colorEnLoanLabel" class="loan-field">カラー名（英語）<select id="loanColorEn"><option value="">登録済みカラーを選択</option></select></label><label id="colorJaInputLabel">カラー名（日本語）<input id="colorJa" list="colorJaOptions" placeholder="日本語名を入力または選択" required><datalist id="colorJaOptions"></datalist></label><label id="colorJaLoanLabel" class="loan-field">カラー名（日本語）<select id="loanColorJa"><option value="">登録済みカラーを選択</option></select></label><label id="lendDateLabel">借入日<input id="lendDate" type="date"></label><label id="returnDateLabel">返却予定日<input id="returnDate" type="date"></label><label id="statusLabel">ステータス<select id="status"><option>返却済</option><option>借入中</option><option>製作会社へ貸出中</option><option>製作会社から返却済</option></select></label><div class="form-actions"><button type="button" class="outline" id="cancelDialog">キャンセル</button><button class="primary" type="submit">保存する</button></div></form></dialog>
+  <div class="toast" id="toast"></div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCbHKrzy4CfKViCSgCF6rOuidqLuJbfldA",
+      authDomain: "my-work-app-001-29318.firebaseapp.com",
+      databaseURL: "https://my-work-app-001-29318-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "my-work-app-001-29318",
+      storageBucket: "my-work-app-001-29318.firebasestorage.app",
+      messagingSenderId: "1019862097993",
+      appId: "1:1019862097993:web:e4dd58e88763b6ffebdf98"
+    };
+    const firebaseApp = firebase.initializeApp(firebaseConfig);
+    const firebaseDatabase = firebase.database(firebaseApp);
+    const firebaseRecordsRef = firebaseDatabase.ref("paint-board-records");
+    const seed = [
+      { id: "1", code: "B-197M", colorEn: "GLINT WAVE BLUE METALLIC", colorJa: "グリント ウェーブ ブルー メタリック", lendDate: "2026-06-04", returnDate: "2026-09-30", status: "借入中", barcode: "62485", modelYear: "2027", modelName: "CB750" },
+      { id: "2", code: "B-198M", colorEn: "GLINT WAVE BLUE METALLIC", colorJa: "グリント ウェーブ ブルー メタリック", lendDate: "2026-06-18", returnDate: "2026-09-11", status: "製作会社から返却済", barcode: "25321", modelYear: "2027", modelName: "CB750" },
+      { id: "3", code: "NH-167M-U", colorEn: "IRON NAIL SILVER METALLIC-U", colorJa: "アイアンネイルシルバーメタリック-U", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "借入中", barcode: "25993", modelYear: "2027", modelName: "CB750" },
+      { id: "4", code: "NH-167M-U", colorEn: "IRON NAIL SILVER METALLIC-U", colorJa: "アイアンネイルシルバーメタリック-U", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "25994", modelYear: "2027", modelName: "CB750" },
+      { id: "5", code: "NH-194M-U", colorEn: "HEAVY GRAY METALLIC-U", colorJa: "ヘビーグレーメタリック-U", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "借入中", barcode: "15965", modelYear: "2027", modelName: "CB750" },
+      { id: "6", code: "NH-194M-U", colorEn: "HEAVY GRAY METALLIC-U", colorJa: "ヘビーグレーメタリック-U", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "借入中", barcode: "243", modelYear: "2027", modelName: "CB750" },
+      { id: "7", code: "NH-A30M", colorEn: "DIGITAL SILVER METALLIC", colorJa: "デジタルシルバーメタリック", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "借入中", barcode: "17043", modelYear: "2027", modelName: "CB750" },
+      { id: "8", code: "NH-A30M", colorEn: "DIGITAL SILVER METALLIC", colorJa: "デジタルシルバーメタリック", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "59179", modelYear: "2027", modelName: "CB750" },
+      { id: "9", code: "NH-A86M", colorEn: "MAT BALLISTIC BLACK METALLIC", colorJa: "マットバリスティックブラックメタリック", lendDate: "2026-06-02", returnDate: "2026-09-30", status: "借入中", barcode: "67904", modelYear: "2027", modelName: "X-ADV" },
+      { id: "10", code: "NH-A86M", colorEn: "MAT BALLISTIC BLACK METALLIC", colorJa: "マットバリスティックブラックメタリック", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "50488", modelYear: "2027", modelName: "X-ADV" },
+      { id: "11", code: "NH-A86M", colorEn: "MAT BALLISTIC BLACK ETALLIC", colorJa: "マットバリスティックブラックメタリック", lendDate: "2026-06-18", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "23411", modelYear: "2027", modelName: "XL750" },
+      { id: "12", code: "NH-B01", colorEn: "GRAPHITE BLACK", colorJa: "グラファイトブラック", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "借入中", barcode: "25884", modelYear: "2027", modelName: "CB750" },
+      { id: "13", code: "NH-B01", colorEn: "GRAPHITE BLACK", colorJa: "グラファイトブラック", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "借入中", barcode: "10659", modelYear: "2027", modelName: "CB750" },
+      { id: "14", code: "NH-C08M", colorEn: "MAT BETA SILVER METALLIC", colorJa: "マットベータシルバーメタリック", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "22092", modelYear: "2027", modelName: "X-ADV" },
+      { id: "15", code: "NH-C08M", colorEn: "MAT BETA SILVER METALLIC", colorJa: "マットベータシルバーメタリック", lendDate: "2026-06-18", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "61491", modelYear: "2027", modelName: "XL750" },
+      { id: "16", code: "NH-C47P", colorEn: "PEARL DEEP MUD GRAY", colorJa: "パールディープマッドグレー", lendDate: "2026-06-02", returnDate: "2026-09-30", status: "借入中", barcode: "10659", modelYear: "2027", modelName: "NC750X" },
+      { id: "17", code: "NH-C47P", colorEn: "PEARL DEEP MUD GRAY", colorJa: "パールディープマッドグレー", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "25867", modelYear: "2027", modelName: "NC750X" },
+      { id: "18", code: "NH-C52M", colorEn: "GUNMETAL BLACK METALLIC", colorJa: "ガンメタルブラックメタリック", lendDate: "2026-06-04", returnDate: "2026-09-30", status: "借入中", barcode: "67895", modelYear: "2027", modelName: "CB750" },
+      { id: "19", code: "NH-C52M", colorEn: "GUNMETAL BLACK METALLIC", colorJa: "ガンメタルブラックメタリック", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "25927", modelYear: "2027", modelName: "FORZA750" },
+      { id: "20", code: "NH-C52M", colorEn: "GUNMETAL BLACK METALLIC", colorJa: "ガンメタルブラックメタリック", lendDate: "2026-06-18", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "65435", modelYear: "2027", modelName: "CB750" },
+      { id: "21", code: "NH-C64M", colorEn: "MAT IRIDIUM GRAY METALLIC", colorJa: "マットイリジウムグレーメタリック", lendDate: "2026-06-18", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "67537", modelYear: "2027", modelName: "CB750" },
+      { id: "22", code: "NH-C65M", colorEn: "IRIDIUM GRAY METALLIC", colorJa: "イリジウムグレーメタリック", lendDate: "2026-06-18", returnDate: "2026-09-30", status: "借入中", barcode: "62648", modelYear: "2027", modelName: "CB750" },
+      { id: "23", code: "NH-C65M", colorEn: "IRIDIUM GRAY METALLIC", colorJa: "イリジウムグレーメタリック", lendDate: "2026-06-18", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "23992", modelYear: "2027", modelName: "CB750" },
+      { id: "24", code: "NH-D05", colorEn: "MAT DEEP MUD GRAY", colorJa: "マットディープマッドグレー", lendDate: "2026-06-04", returnDate: "2026-09-30", status: "借入中", barcode: "62858", modelYear: "2027", modelName: "NC750X" },
+      { id: "25", code: "NH-D19M", colorEn: "WOLF SILVER METALLIC", colorJa: "ウルフシルバーメタリック", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "借入中", barcode: "66003", modelYear: "2027", modelName: "CB750" },
+      { id: "26", code: "NH-D19M", colorEn: "WOLF SILVER METALLIC", colorJa: "ウルフシルバーメタリック", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "借入中", barcode: "28049", modelYear: "2027", modelName: "CB750" },
+      { id: "27", code: "PB-417M", colorEn: "MAT JEANS BLUE METALLIC", colorJa: "マットジーンズブルーメタリック", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "借入中", barcode: "22109", modelYear: "2027", modelName: "CB750" },
+      { id: "28", code: "PB-417M", colorEn: "MAT JEANS BLUE METALLIC", colorJa: "マットジーンズブルーメタリック", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "借入中", barcode: "61534", modelYear: "2027", modelName: "CB750" },
+      { id: "29", code: "PB-417M", colorEn: "MAT JEANS BLUE METALLIC", colorJa: "マットジーンズブルーメタリック", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "借入中", barcode: "61536", modelYear: "2027", modelName: "CB750" },
+      { id: "30", code: "R-380", colorEn: "GRAND PRIX RED", colorJa: "グランプリレッド", lendDate: "2026-06-02", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "なし", modelYear: "2027", modelName: "X-ADV" },
+      { id: "31", code: "R-380", colorEn: "GRAND PRIX RED", colorJa: "グランプリレッド", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "借入中", barcode: "61119", modelYear: "2027", modelName: "X-ADV" },
+      { id: "32", code: "R-380", colorEn: "GRAND PRIX RED", colorJa: "グランプリレッド", lendDate: "2026-06-18", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "なし", modelYear: "2027", modelName: "CB750" },
+      { id: "33", code: "Y-234", colorEn: "GOLDFINCH YELLOW", colorJa: "ゴールドフィンチイエロー", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "借入中", barcode: "27205", modelYear: "2027", modelName: "CB750" },
+      { id: "34", code: "Y-243", colorEn: "GOLDFINCH YELLOW", colorJa: "ゴールドフィンチイエロー", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "27208", modelYear: "2027", modelName: "CB750" },
+      { id: "35", code: "YR-386M", colorEn: "MAT WARM ASH METALLIC", colorJa: "マットウォームアッシュメタリック", lendDate: "2026-06-02", returnDate: "2026-09-30", status: "借入中", barcode: "62632", modelYear: "2027", modelName: "FORZA750" },
+      { id: "36", code: "YR-386M", colorEn: "MAT WARM ASH METALLIC", colorJa: "マットウォームアッシュメタリック", lendDate: "2026-06-11", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "27719", modelYear: "2027", modelName: "FORZA750" },
+      { id: "37", code: "YR-386M", colorEn: "MAT WARM ASH METALLIC", colorJa: "マットウォームアッシュメタリック", lendDate: "2026-06-18", returnDate: "2026-09-30", status: "製作会社から返却済", barcode: "27716", modelYear: "2027", modelName: "XL750" }
+    ];
+    let records = JSON.parse(localStorage.getItem("paint-board-records") || "null") || seed;
+    let firebaseLoaded = false;
+    const $ = (id) => document.getElementById(id);
+    const normalize = (value) => String(value ?? "").trim();
+    const statusClass = (status) => ({ "借入中":"borrowed", "製作会社へ貸出中":"company-loaned", "返却済":"returned", "製作会社から返却済":"company-returned", "利用可能":"available", "期限超過":"overdue" }[status] || "returned");
+    const formatDate = (value) => { if (!value) return "-"; if (value instanceof Date) return value.toISOString().slice(0, 10); return String(value).replaceAll("/", "-").slice(0, 10); };
+    const displayDate = (value) => formatDate(value).replaceAll("-", "/");
+    const today = () => new Date().toISOString().slice(0, 10);
+    function colorChoices() { return [...new Map(records.filter((item) => item.colorJa).map((item) => [item.colorJa, item])).values()]; }
+    function fillNumberOptions(selected = "") { $("codeNumber").innerHTML = `<option value="">Numbers</option>${Array.from({ length: 500 }, (_, index) => { const number = String(index + 1).padStart(2, "0"); return `<option value="${number}">${number}</option>`; }).join("")}`; $("codeNumber").value = selected; }
+    function optionList(items, key, placeholder) { return `<option value="">${placeholder}</option>${items.map((item) => `<option value="${item[key] || ""}">${item[key] || "-"}</option>`).join("")}`; }
+    function renderColorSelectors(selected = {}) { const choices = colorChoices(); const sortedChoices = [...choices].sort((left, right) => String(left.colorEn || left.colorJa || "").localeCompare(String(right.colorEn || right.colorJa || ""), "en")); const filterValue = $("colorFilter").value; $("colorFilter").innerHTML = `<option value="">All colors</option>${sortedChoices.map((item) => `<option value="${item.colorJa}">${item.colorEn || item.colorJa}</option>`).join("")}`; $("colorFilter").value = filterValue; $("loanColorEn").innerHTML = `<option value="">Select registered color</option>${sortedChoices.map((item) => `<option value="${item.colorEn}">${item.colorEn}</option>`).join("")}`; $("loanColorJa").innerHTML = `<option value="">Select registered color</option>${sortedChoices.map((item) => `<option value="${item.colorJa}">${item.colorJa}</option>`).join("")}`; $("colorEnOptions").innerHTML = sortedChoices.map((item) => `<option value="${item.colorEn || ""}"></option>`).join(""); $("colorJaOptions").innerHTML = sortedChoices.map((item) => `<option value="${item.colorJa || ""}"></option>`).join(""); $("colorEn").value = selected.colorEn || ""; $("colorJa").value = selected.colorJa || ""; $("loanColorEn").value = selected.colorEn || ""; $("loanColorJa").value = selected.colorJa || ""; }
+    function syncRecordSelection(source) { const value = $(source).value; const item = records.find((record) => record[source] === value); if (item) renderColorSelectors(item); }
+    function japaneseColorForEnglish(englishName) { const knownNames = { "GRAPHITE BLACK": "グラファイトブラック", "GLINT WAVE BLUE METALLIC": "グリント ウェーブ ブルー メタリック", "IRON NAIL SILVER METALLIC-U": "アイアンネイルシルバーメタリック-U", "HEAVY GRAY METALLIC-U": "ヘビーグレーメタリック-U", "DIGITAL SILVER METALLIC": "デジタルシルバーメタリック", "PEARL DEEP MUD GRAY": "パールディープマッドグレー", "GUNMETAL BLACK METALLIC": "ガンメタルブラックメタリック", "IRIDIUM GRAY METALLIC": "イリジウムグレーメタリック", "MAT DEEP MUD GRAY": "マットディープマッドグレー", "WOLF SILVER METALLIC": "ウルフシルバーメタリック", "MAT JEANS BLUE METALLIC": "マットジーンズブルーメタリック", "GRAND PRIX RED": "グランプリレッド", "GOLDFINCH YELLOW": "ゴールドフィンチイエロー", "MAT WARM ASH METALLIC": "マットウォームアッシュメタリック", "MAT BETA SILVER METALLIC": "マットベータシルバーメタリック", "MAT BALLISTIC BLACK METALLIC": "マットバリスティックブラックメタリック", "MAT IRIDIUM GRAY METALLIC": "マットイリジウムグレーメタリック" }; return knownNames[String(englishName || "").trim().toUpperCase()] || records.find((record) => record.colorEn === englishName && record.colorJa)?.colorJa || ""; }
+    function ensurePrefixOption() { if (![...$("codePrefix").options].some((option) => option.value === "NH")) { const option = document.createElement("option"); option.value = "NH"; option.textContent = "NH"; $("codePrefix").insertBefore(option, $("codePrefix").options[2] || null); } }
+    function ensureStatusOptions() { const options = [["製作会社へ貸出中", "製作会社へ貸出中"], ["製作会社から返却済", "製作会社から返却済"]]; [$("status"), $("statusFilter")].forEach((select) => options.forEach(([value, label]) => { if (![...select.options].some((option) => option.value === value)) select.add(new Option(label, value)); })); }
+    ensurePrefixOption(); ensureStatusOptions(); $("paintInfoButton").textContent = "＋ 新規塗板登録"; $("paintInfoButton").addEventListener("click", () => setTimeout(() => $("modalTitle").textContent = "塗板新規登録", 0)); $("paintInfoButtonBottom").addEventListener("click", () => { openDialog(); setTimeout(() => $("modalTitle").textContent = "塗板新規登録", 0); });
+    function splitCode(code) { const value = String(code || "").trim(); const match = value.match(/^([A-Z]+(?:-[A-D])?)-?(\d{1,3})([A-Z]?)(?:-?([A-Z]))?$/); return match ? ["", match[1], match[2].padStart(2, "0"), match[3] || "", match[4] || ""] : ["", "", "", "", ""]; }
+    $("tableBody").addEventListener("click", (event) => { if (event.target.closest("[data-edit]")) setTimeout(() => { $("modalTitle").textContent = "塗板情報編集"; }, 0); });
+    function save() {
+      localStorage.setItem("paint-board-records", JSON.stringify(records));
+      if (firebaseLoaded) {
+        firebaseRecordsRef.set(records).catch((error) => console.error("Firebase save failed:", error));
+      }
+    }
+    function loadFromFirebase() {
+      firebaseRecordsRef.once("value").then((snapshot) => {
+        const cloudRecords = snapshot.val();
+        if (Array.isArray(cloudRecords)) {
+          records = cloudRecords;
+          localStorage.setItem("paint-board-records", JSON.stringify(records));
+        } else if (!snapshot.exists()) {
+          firebaseRecordsRef.set(records).catch((error) => console.error("Firebase initial save failed:", error));
+        }
+        firebaseLoaded = true;
+        render();
+      }).catch((error) => {
+        console.error("Firebase load failed:", error);
+        firebaseLoaded = true;
+      });
+    }
+    function currentStatus(item) { const today = new Date().toISOString().slice(0, 10); if (item.status !== "返却済" && item.returnDate && item.returnDate < today) return "期限超過"; return item.status; }
+    function updateOverdueStatuses() { let changed = false; records.forEach((item) => { const rawCode = String(item.code || ""); const nhMatch = rawCode.match(/^NH-?(\d+)([A-Z]?)(?:-?([A-Z]))?$/); const bMatch = rawCode.match(/^B-?(\d+)([A-Z]?)(?:-?([A-Z]))?$/); const compactMatch = rawCode.match(/^([A-Z]+)(\d+)([A-Z]?)(?:-?([A-Z]))?$/); const normalizedCode = nhMatch ? `NH-${nhMatch[1]}${nhMatch[2]}${nhMatch[3] ? `-${nhMatch[3]}` : ""}` : bMatch ? `B-${bMatch[1]}${bMatch[2]}${bMatch[3] ? `-${bMatch[3]}` : ""}` : compactMatch ? `${compactMatch[1]}-${compactMatch[2]}${compactMatch[3]}${compactMatch[4] ? `-${compactMatch[4]}` : ""}` : rawCode.replace(/^(NH-[A-D])-/, "$1"); if (normalizedCode !== item.code) { item.code = normalizedCode; changed = true; } if (item.status === "製作会社_返却済") { item.status = "製作会社から返却済"; changed = true; } const correctedColor = japaneseColorForEnglish(item.colorEn); if (correctedColor && item.colorJa !== correctedColor) { item.colorJa = correctedColor; changed = true; } const status = currentStatus(item); if (item.status !== status) { item.status = status; changed = true; } if (item.status === "返却済" && (item.lendDate || item.returnDate)) { item.lendDate = ""; item.returnDate = ""; changed = true; } }); if (changed) save(); }
+    function render() {
+      updateOverdueStatuses(); renderColorSelectors(); const query = $("searchInput").value.toLowerCase(); const color = $("colorFilter").value; const status = $("statusFilter").value; const date = $("dateFilter").value;
+      const filtered = records.filter((item) => { const text = [item.code, item.colorEn, item.colorJa, item.barcode].join(" ").toLowerCase(); return (!query || text.includes(query)) && (!color || item.colorJa === color) && (!status || currentStatus(item) === status) && (!date || formatDate(item.lendDate) === date); }).sort((left, right) => String(left.code || "").localeCompare(String(right.code || ""), "en", { numeric: true }));
+      $("totalCount").innerHTML = `${records.length}<small> 件</small>`; $("borrowedCount").innerHTML = `${records.filter((x) => currentStatus(x) === "借入中").length}<small> 件</small>`; $("returnedCount").innerHTML = `${records.filter((x) => currentStatus(x) === "返却済").length}<small> 件</small>`; $("companyLoanedCount").innerHTML = `${records.filter((x) => currentStatus(x) === "製作会社へ貸出中").length}<small> 件</small>`; $("companyReturnedCount").innerHTML = `${records.filter((x) => currentStatus(x) === "製作会社から返却済").length}<small> 件</small>`; $("overdueCount").innerHTML = `${records.filter((x) => currentStatus(x) === "期限超過").length}<small> 件</small>`;
+      $("tableBody").innerHTML = filtered.map((item) => { const status = currentStatus(item); const statusView = status === "利用可能" ? `<button class="loan-row" data-loan="${item.id}">貸出開始</button>` : `<button class="status-row ${statusClass(status)}" data-status-edit="${item.id}">${status || "-"}</button>`; const modelYear = status === "返却済" ? "-" : item.modelYear || "-"; const modelName = status === "返却済" ? "-" : item.modelName || "-"; return `<tr><td><span class="code">${item.code || "-"}</span><br><strong>${item.colorEn || "-"}</strong><br><small style="color:#68746b">${item.colorJa || ""}</small></td><td>${statusView}</td><td>${displayDate(item.lendDate)}</td><td>${displayDate(item.returnDate)}</td><td>${item.barcode || "-"}</td><td>${modelYear}</td><td>${modelName}</td><td><div class="row-actions"><button class="icon-button" data-edit="${item.id}">編集</button><button class="icon-button" data-delete="${item.id}">削除</button></div></td></tr>`; }).join("");
+      $("tableBody").querySelectorAll("[data-edit]").forEach((button) => { button.textContent = "塗板情報編集"; }); $("emptyState").hidden = filtered.length !== 0;
+    }
+    let dialogMode = "info";
+    function ensureModelFields() { if ($("modelYearLabel")) return; const modelYearLabel = document.createElement("label"); modelYearLabel.id = "modelYearLabel"; modelYearLabel.className = "loan-field"; modelYearLabel.innerHTML = 'モデルイヤー<input id="modelYear" placeholder="Model year" readonly>'; const modelNameLabel = document.createElement("label"); modelNameLabel.id = "modelNameLabel"; modelNameLabel.className = "loan-field"; modelNameLabel.innerHTML = 'モデル名<input id="modelName" placeholder="Model name" readonly>'; $("statusLabel").after(modelYearLabel, modelNameLabel); }
+    function ensureBarcodeField() { if ($("barcodeLabel")) return; const barcodeLabel = document.createElement("label"); barcodeLabel.id = "barcodeLabel"; barcodeLabel.innerHTML = 'バーコードNo.<input id="barcode" placeholder="Barcode No.">'; $("colorEnInputLabel").after(barcodeLabel); $("barcode").addEventListener("input", () => { const index = records.findIndex((record) => record.id === $("recordId").value); if (index >= 0) { records[index].barcode = $("barcode").value; save(); } }); }
+    function updateStatusWindow() { ensureModelFields(); ensureBarcodeField(); $("recordForm").insertBefore($("statusLabel"), $("lendDateLabel")); const isInfoForm = dialogMode === "info" || dialogMode === "edit"; $("recordForm").style.gridTemplateColumns = isInfoForm ? "1fr" : "repeat(2, minmax(0, 1fr))"; $("codeLabel").style.gridColumn = "auto"; $("colorEnInputLabel").style.gridColumn = "auto"; $("barcodeLabel").style.gridColumn = "auto"; const status = $("status").value; const showModelFields = dialogMode === "loan" || (dialogMode === "status" && status === "借入中"); if (dialogMode === "status" && $("status").dataset.originalStatus === "返却済" && status === "借入中") { $("modelYear").value = ""; $("modelName").value = ""; } $("modelYearLabel").style.display = showModelFields ? "grid" : "none"; $("modelNameLabel").style.display = showModelFields ? "grid" : "none"; $("modelYear").readOnly = status !== "借入中"; $("modelName").readOnly = status !== "借入中"; $("barcodeLabel").style.display = isInfoForm ? "grid" : "none"; if (dialogMode === "info") $("barcode").value = ""; if (dialogMode === "status") $("modalTitle").textContent = status; $("lendDate").readOnly = status !== "借入中"; if (status === "返却済") { $("lendDate").value = ""; $("returnDate").value = ""; } }
+    function openDialog(item = {}, mode = item.id ? "edit" : "info") { dialogMode = mode; const isLoan = mode === "loan"; const isStatusEdit = mode === "status"; const isInfo = !isLoan && !isStatusEdit; const defaultDate = item.lendDate || ((isLoan || isStatusEdit) ? today() : ""); const codeParts = String(item.code || "").match(/^([^-]+)-([^-]+)(.*)$/) || []; const numberValue = codeParts[2] ? String(Number(codeParts[2])).padStart(2, "0") : ""; $("modalTitle").textContent = isLoan ? "貸出開始" : (isStatusEdit ? item.status : "塗板登録"); $("recordId").value = item.id || ""; $("codeLabel").style.display = isLoan || isStatusEdit ? "none" : "grid"; $("codePrefix").required = !isLoan && !isStatusEdit; $("codeNumber").required = !isLoan && !isStatusEdit; $("codeMid").required = false; $("codeSuffix").required = false; $("codePrefix").readOnly = isLoan || isStatusEdit; $("codeNumber").readOnly = isLoan || isStatusEdit; $("codeMid").readOnly = isLoan || isStatusEdit; $("codeSuffix").readOnly = isLoan || isStatusEdit; $("colorEnInputLabel").style.display = isLoan || isStatusEdit ? "none" : "grid"; $("colorJaInputLabel").style.display = "none"; $("colorEn").readOnly = isLoan || isStatusEdit; $("colorJa").readOnly = true; $("colorEnLoanLabel").style.display = "none"; $("colorJaLoanLabel").style.display = "none"; $("lendDateLabel").style.display = isInfo ? "none" : "grid"; $("returnDateLabel").style.display = isInfo ? "none" : "grid"; $("statusLabel").style.display = isInfo ? "none" : "grid"; $("loanColorEn").required = false; $("loanColorJa").required = false; $("colorEn").required = !isLoan && !isStatusEdit; $("colorJa").required = false; $("codePrefix").value = codeParts[1] || ""; fillNumberOptions(numberValue); $("codeMid").value = ""; $("codeSuffix").value = codeParts[3] || ""; $("lendDate").value = item.lendDate || defaultDate; $("returnDate").value = item.returnDate || defaultDate; $("status").value = item.status || (isLoan ? "借入中" : "借入中"); updateStatusWindow(); $("modelYear").value = item.modelYear || ""; $("modelName").value = item.modelName || ""; renderColorSelectors(item); $("recordDialog").showModal(); }
+    function notify(message) { $("modalTitle").textContent = $("modalTitle").textContent === "塗板登録変更" ? "塗板情報編集" : $("modalTitle").textContent; $("toast").textContent = message; $("toast").classList.add("show"); setTimeout(() => $("toast").classList.remove("show"), 2200); }
+    $("tableBody").addEventListener("click", (event) => { const edit = event.target.closest("[data-edit]"); if (!edit) return; setTimeout(() => { const item = records.find((record) => record.id === edit.dataset.edit); if (!item) return; const parts = splitCode(item.code); ensurePrefixOption(); $("modalTitle").textContent = "塗板情報編集"; $("codePrefix").value = parts[1] || ""; fillNumberOptions(parts[2] || ""); $("codeMid").value = parts[3] || ""; $("codeSuffix").value = parts[4] || ""; $("colorEn").value = item.colorEn || ""; $("colorJa").value = item.colorJa || japaneseColorForEnglish(item.colorEn); if ($("barcode")) $("barcode").value = item.barcode || ""; }, 50); });
+    $("recordForm").addEventListener("submit", (event) => { event.preventDefault(); const id = $("recordId").value || crypto.randomUUID(); const index = records.findIndex((x) => x.id === id); const current = index >= 0 ? records[index] : {}; const status = $("status").value; const colorEn = dialogMode === "info" ? $("colorEn").value.trim() : current.colorEn; const colorJa = dialogMode === "info" ? (japaneseColorForEnglish(colorEn) || $("colorJa").value.trim()) : current.colorJa; const code = dialogMode === "info" ? `${$("codePrefix").value.trim()}-${$("codeNumber").value.trim()}${$("codeMid").value.trim()}${$("codeSuffix").value.trim()}` : current.code; const item = { ...current, id, code, colorEn, colorJa, barcode: dialogMode === "info" ? $("barcode").value.trim() : current.barcode, modelYear: status === "借入中" ? $("modelYear").value : current.modelYear, modelName: status === "借入中" ? $("modelName").value : current.modelName, lendDate: status === "返却済" ? "" : $("lendDate").value, returnDate: status === "返却済" ? "" : $("returnDate").value, status }; if (index >= 0) records[index] = item; else records.push(item); save(); render(); $("recordDialog").close(); notify(index >= 0 ? "情報を更新しました" : "塗板を登録しました"); });
+    $("tableBody").addEventListener("click", (event) => { const loan = event.target.closest("[data-loan]"); const statusEdit = event.target.closest("[data-status-edit]"); const edit = event.target.closest("[data-edit]"); const remove = event.target.closest("[data-delete]"); if (loan) openDialog(records.find((x) => x.id === loan.dataset.loan), "loan"); if (statusEdit) openDialog(records.find((x) => x.id === statusEdit.dataset.statusEdit), "status"); if (edit) openDialog(records.find((x) => x.id === edit.dataset.edit)); if (remove && confirm("この塗板を削除しますか？")) { records = records.filter((x) => x.id !== remove.dataset.delete); save(); render(); notify("削除しました"); } });
+    ["colorEn", "colorJa"].forEach((id) => $(id).addEventListener("change", () => syncRecordSelection(id))); $("colorEn").addEventListener("input", () => { if (dialogMode === "info") $("colorJa").value = japaneseColorForEnglish($("colorEn").value); }); $("status").addEventListener("change", updateStatusWindow); ["searchInput", "colorFilter", "statusFilter", "dateFilter"].forEach((id) => $(id).addEventListener("input", render)); $("clearFilter").onclick = () => { $("searchInput").value = ""; $("colorFilter").value = ""; $("statusFilter").value = ""; $("dateFilter").value = ""; render(); }; $("paintInfoButton").onclick = () => openDialog(); $("closeDialog").onclick = () => $("recordDialog").close(); $("cancelDialog").onclick = () => $("recordDialog").close(); render(); loadFromFirebase();
+    $("status").addEventListener("change", () => { const item = records.find((record) => record.id === $("recordId").value); if (item?.status === "返却済" && $("status").value === "借入中") { $("modelYear").value = ""; $("modelName").value = ""; } });
+  </script>
+</body>
+</html>

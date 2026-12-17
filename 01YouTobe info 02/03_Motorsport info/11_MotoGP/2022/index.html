@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<base target="_blank">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotoGP 2022</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f5f5f5;color:#222;font-family:Arial,"Yu Gothic",Meiryo,sans-serif;font-size:14px}
+.header{height:140px;background:linear-gradient(#171717,#0a0a0a);color:#fff;display:grid;grid-template-columns:1fr 600px 1fr;align-items:center;padding:0 20px;box-shadow:0 2px 4px rgba(0,0,0,0.1)}
+.site-title{font-size:48px;font-weight:700;color:#fff;margin:0;letter-spacing:2px;justify-self:start;padding-left:20px}
+.logo-box{width:600px;max-width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;justify-self:center}
+.logo-box img{width:auto;height:auto;max-width:80%;max-height:80%;object-fit:contain}
+.header-caption{color:#fff;font-size:28px;font-weight:600;justify-self:end;align-self:start;padding:10px 20px 0 0;text-align:right;white-space:nowrap}
+.nav{background:#fff;border-bottom:1px solid #ddd;padding:12px 40px;font-size:13px}
+.breadcrumb{color:#666;margin:0}
+.breadcrumb a{color:#0563c1;text-decoration:none}
+.main{max-width:1400px;margin:0 auto;padding:32px 20px}
+.series-title-grid,.series-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+.series-title-grid{margin:0 0 20px}
+.series-title-grid h1{font-size:18px;margin:0;color:#333}
+.series{min-width:0}
+.official-ranking-btn{
+  display:inline-block;
+  margin-top:12px;
+  padding:8px 14px;
+  background:#fff;
+  border:1px solid #bbb;
+  border-radius:3px;
+  color:#0563c1;
+  font-size:13px;
+  font-weight:600;
+  text-decoration:none;
+}
+.official-ranking-btn:hover{background:#e8e8e8;border-color:#888}
+.image-panel{margin:20px 0 0;background:#fff;border:1px solid #ccc}
+.image-controls{
+  display:flex;
+  gap:8px;
+  padding:8px;
+  background:#f8f8f8;
+  border-bottom:1px solid #ccc;
+  align-items:center;
+}
+.image-title{
+  flex:1;
+  min-width:0;
+  font-size:11px;
+  color:#555;
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.fullscreen-btn{
+  flex-shrink:0;
+  background:#fff;
+  border:1px solid #bbb;
+  padding:4px 12px;
+  font-size:11px;
+  border-radius:3px;
+  color:#333;
+  text-decoration:none;
+}
+.fullscreen-btn:hover{background:#e8e8e8;border-color:#888}
+.chart{display:block;width:100%;height:auto}
+.video-card{overflow:hidden;border:1px solid #ccc;background:#fff}
+.video-title{display:block;padding:14px;color:#222;font-size:16px;font-weight:700;line-height:1.35;text-decoration:none}
+.video-title:hover{text-decoration:underline}
+.youtube-embed{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.footer{background:#fff;border-top:1px solid #ddd;padding:20px 40px;text-align:center;color:#999;font-size:12px;margin-top:40px}
+@media(max-width:1200px){.header{grid-template-columns:minmax(0,1fr) minmax(0,45%) minmax(0,1fr)}.site-title{font-size:38px;padding-left:10px}.header-caption{font-size:22px;padding-right:10px}.logo-box{height:140px}}
+@media(max-width:900px){.series-title-grid,.series-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){.header{height:auto;grid-template-columns:1fr;padding:20px;gap:14px}.site-title{font-size:36px;justify-self:center;padding-left:0}.logo-box{width:400px;height:120px}.header-caption{font-size:22px;justify-self:center;align-self:center;padding:0;text-align:center;white-space:normal}.nav{padding:10px 20px}.main{padding:24px 15px}}
+@media(max-width:650px){.series-title-grid,.series-grid{grid-template-columns:1fr}}
+@media(max-width:570px){.site-title{font-size:28px}.logo-box{width:300px;height:90px}.header-caption{font-size:18px}}
+/* ===== Unified source footer ===== */
+.footer{width:100%;margin:60px 0 0;background:#fff;border-top:1px solid #ddd;padding:20px 40px;text-align:center;color:#999;font-size:12px}
+.header{position:relative}.header-brand{position:absolute;top:25px;right:40px;font-size:19.6px;font-weight:600;color:#fff;transform:translateY(-9px);z-index:1}</style>
+</head>
+<body>
+<nav class="nav">
+  <p class="breadcrumb">
+    <a href="../../../index.html">YouToube info.</a> /
+    <a href="../../index.html">Motorsport info.</a> /
+    <a href="../index.html">MotoGP</a> /
+    2022
+  </p>
+</nav>
+<header class="header">
+  <h1 class="site-title">2022</h1>
+  <div class="logo-box"><img src="../2026/Image/rapture_20261124154421.png" alt="MotoGP黒帯"></div>
+  <div class="header-caption"></div>
+<span class="header-brand">YouTobe info.</span></header>
+<main class="main">
+  <div class="series-title-grid">
+    <h1 id="motogp-title">MotoGP</h1>
+    <h1 id="moto2-title">Moto2</h1>
+    <h1 id="moto3-title">Moto3</h1>
+  </div>
+  <div class="series-grid">
+    <section class="series" aria-labelledby="motogp-title">
+      <article class="video-card">
+        <a class="video-title" href="https://www.youtube.com/watch?v=7Kf09nYyB5Y" target="_blank" rel="noopener noreferrer">Francesco Bagnaia is the 2022 MotoGP World Champion! 🏆 | #PerfectComb1nation</a>
+        <iframe class="youtube-embed" src="https://www.youtube.com/embed/7Kf09nYyB5Y?rel=0" title="Francesco Bagnaia is the 2022 MotoGP World Champion! 🏆 | #PerfectComb1nation" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </article>
+      <a class="official-ranking-btn" href="https://www.motogp.com/ja/world-standing/2022/motogp/championship-standings" target="_blank" rel="noopener noreferrer">チャンピオンシップスタンディング</a>
+      <figure class="image-panel">
+        <div class="image-controls">
+          <span class="image-title">MotoGP 年間ランキング</span>
+          <a class="fullscreen-btn" href="Document/MotoGP.png" target="_blank" rel="noopener noreferrer">全画面表示</a>
+        </div>
+        <img class="chart" src="Document/MotoGP.png" alt="MotoGP 2022 年間ランキング">
+      </figure>
+    </section>
+    <section class="series" aria-labelledby="moto2-title">
+      <article class="video-card">
+        <a class="video-title" href="https://www.youtube.com/watch?v=C3QCuro7Gac" target="_blank" rel="noopener noreferrer">Antigravity | Genzbestie</a>
+        <iframe class="youtube-embed" src="https://www.youtube.com/embed/C3QCuro7Gac?rel=0" title="Antigravity | Genzbestie" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </article>
+      <a class="official-ranking-btn" href="https://www.motogp.com/ja/world-standing/2022/moto2/championship-standings" target="_blank" rel="noopener noreferrer">チャンピオンシップスタンディング</a>
+      <figure class="image-panel">
+        <div class="image-controls">
+          <span class="image-title">Moto2 年間ランキング</span>
+          <a class="fullscreen-btn" href="Document/Moto2.png" target="_blank" rel="noopener noreferrer">全画面表示</a>
+        </div>
+        <img class="chart" src="Document/Moto2.png" alt="Moto2 2022 年間ランキング">
+      </figure>
+    </section>
+    <section class="series" aria-labelledby="moto3-title">
+      <article class="video-card">
+        <a class="video-title" href="https://www.youtube.com/watch?v=-2_9dt3hv_E" target="_blank" rel="noopener noreferrer">Izan Guevara is the 2022 Moto3 World Champion! 🏆 | #IZAN</a>
+        <iframe class="youtube-embed" src="https://www.youtube.com/embed/-2_9dt3hv_E?rel=0" title="Izan Guevara is the 2022 Moto3 World Champion! 🏆 | #IZAN" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </article>
+      <a class="official-ranking-btn" href="https://www.motogp.com/ja/world-standing/2022/moto3/championship-standings" target="_blank" rel="noopener noreferrer">チャンピオンシップスタンディング</a>
+      <figure class="image-panel">
+        <div class="image-controls">
+          <span class="image-title">Moto3 年間ランキング</span>
+          <a class="fullscreen-btn" href="Document/Moto3.png" target="_blank" rel="noopener noreferrer">全画面表示</a>
+        </div>
+        <img class="chart" src="Document/Moto3.png" alt="Moto3 2022 年間ランキング">
+      </figure>
+    </section>
+  </div>
+</main>
+<footer class="footer">YouTobe info.</footer>
+</body>
+</html>

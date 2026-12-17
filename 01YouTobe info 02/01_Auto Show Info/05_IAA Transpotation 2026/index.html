@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<base target="_blank">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IAA Transportation 2026 | Information on the Auto Show</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f5f5f5;color:#222;font-family:Arial,"Yu Gothic",Meiryo,sans-serif;font-size:14px}
+
+/* ===== Header ===== */
+.header{
+  background:linear-gradient(#171717,#0a0a0a);
+  color:#fff;
+  padding:25px 40px;
+  box-shadow:0 2px 4px rgba(0,0,0,0.1);
+}
+.site-title{
+  font-size:28px;
+  font-weight:600;
+  margin:0;
+  letter-spacing:0.5px;
+}
+
+/* ===== Navigation ===== */
+.nav{
+  background:#fff;
+  border-bottom:1px solid #ddd;
+  padding:12px 40px;
+  font-size:13px;
+}
+.breadcrumb{
+  color:#666;
+  margin:0;
+}
+
+/* ===== Main Content ===== */
+.main{
+  max-width:1200px;
+  margin:0 auto;
+  padding:40px 20px;
+}
+.page-header{
+  margin-bottom:30px;
+}
+.page-header h1{
+  font-size:24px;
+  font-weight:600;
+  color:#333;
+  margin:0 0 8px;
+}
+.page-header p{
+  color:#666;
+  margin:0;
+  font-size:13px;
+}
+
+/* ===== Cards Grid ===== */
+.tiles{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
+  gap:20px;
+  margin-top:20px;
+}
+
+.tile{
+  background:#fff;
+  border:1px solid #e0e0e0;
+  border-radius:4px;
+  overflow:hidden;
+  text-decoration:none;
+  color:#333;
+  transition:all 0.2s ease;
+  box-shadow:0 1px 3px rgba(0,0,0,0.08);
+}
+.tile:hover{
+  border-color:#4a90e2;
+  box-shadow:0 4px 12px rgba(74,144,226,0.15);
+  transform:translateY(-2px);
+}
+
+.tile-icon{
+  width:100%;
+  height:180px;
+  background:linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:64px;
+  font-weight:700;
+  position:relative;
+  padding:20px;
+  text-align:center;
+}
+.card-label{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:rgba(0,0,0,0.7);
+  color:#fff;
+  padding:4px 10px;
+  border-radius:3px;
+  font-size:11px;
+  font-weight:600;
+}
+.card-content{
+  padding:20px;
+}
+.tile-title{
+  font-size:16px;
+  font-weight:600;
+  color:#222;
+  margin:0 0 8px;
+}
+.tile-desc{
+  font-size:13px;
+  color:#666;
+  line-height:1.5;
+  margin:0;
+}
+
+/* ===== Footer ===== */
+.footer{
+  background:#fff;
+  border-top:1px solid #ddd;
+  padding:20px 40px;
+  text-align:center;
+  color:#999;
+  font-size:12px;
+  margin-top:60px;
+}
+
+@media(max-width:768px){
+  .header{padding:20px}
+  .nav{padding:10px 20px}
+  .main{padding:30px 15px}
+  .tiles{grid-template-columns:1fr}
+}
+/* ===== Header band (MotoGP style) ===== */
+.header{height:140px;display:grid;grid-template-columns:1fr 600px 1fr;align-items:center;padding:0 20px}
+.logo-box{width:600px;max-width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;justify-self:center;grid-column:2}
+.logo-box img{width:auto;height:auto;max-width:80%;max-height:80%;object-fit:contain}
+.header-caption{color:#fff;font-size:28px;font-weight:600;justify-self:end;align-self:start;padding:10px 20px 0 0;text-align:right;white-space:nowrap;grid-column:3}
+@media(max-width:1200px){.header{grid-template-columns:minmax(0,1fr) minmax(0,45%) minmax(0,1fr)}.header-caption{font-size:22px;padding-right:10px}.logo-box{height:140px}}
+@media(max-width:750px){.header{height:auto;grid-template-columns:1fr;padding:20px;gap:14px}.logo-box,.header-caption{grid-column:1}.logo-box{width:400px;height:120px}.header-caption{font-size:22px;justify-self:center;align-self:center;padding:0;text-align:center;white-space:normal}}
+@media(max-width:570px){.logo-box{width:300px;height:90px}.header-caption{font-size:18px}}
+/* ===== Auto Show unified header ===== */
+.header{height:140px;display:grid;grid-template-columns:1fr 520px 1fr;align-items:center;padding:0 20px}
+.site-title,.header-title{font-size:30px!important;font-weight:600!important;justify-self:start;padding-left:10px!important;white-space:nowrap;grid-column:1}
+.logo-box{width:520px;max-width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;justify-self:center;grid-column:2}
+.header-caption{font-size:28px;font-weight:600;justify-self:end;align-self:start;padding:10px 20px 0 0;text-align:right;white-space:nowrap;grid-column:3}
+@media(max-width:1200px){.header{grid-template-columns:minmax(0,1fr) minmax(0,45%) minmax(0,1fr)}.site-title,.header-title{font-size:28px!important}.header-caption{font-size:22px;padding-right:10px}.logo-box{height:140px}}
+@media(max-width:750px){.header{height:auto;grid-template-columns:1fr;padding:20px;gap:14px}.site-title,.header-title,.logo-box,.header-caption{grid-column:1}.site-title,.header-title{justify-self:center;padding:0!important;font-size:26px!important}.logo-box{width:400px;height:120px}.header-caption{font-size:22px;justify-self:center;align-self:center;padding:0;text-align:center;white-space:normal}}
+@media(max-width:570px){.site-title,.header-title{font-size:22px!important}.logo-box{width:300px;height:90px}.header-caption{font-size:18px}}
+/* ===== Auto Show unified tiles ===== */
+.tiles{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.tile-icon{height:140px;font-size:48px;padding:16px}
+.card-label{top:10px;left:10px;padding:3px 8px;font-size:10px}
+.card-content{padding:16px}
+.tile-title{font-size:14px;margin:0 0 6px}
+.tile-desc{font-size:11px}
+/* ===== Unified source footer ===== */
+.footer{width:100%;margin:60px 0 0;background:#fff;border-top:1px solid #ddd;padding:20px 40px;text-align:center;color:#999;font-size:12px}
+.header{position:relative}.header-brand{position:absolute;top:25px;right:40px;font-size:19.6px;font-weight:600;color:#fff;transform:translateY(-9px);z-index:1}</style>
+</head>
+<body>
+
+<nav class="nav">
+  <p class="breadcrumb"><a href="../../index.html" style="color:#4a90e2;text-decoration:none;">YouToube info.</a> &gt; <a href="../index.html" style="color:#4a90e2;text-decoration:none;">Auto Show Info</a> &gt; IAA Transportation</p>
+</nav>
+
+<header class="header">
+  <div class="site-title" style="grid-column:1;justify-self:start;padding-left:20px;font-size:36px;font-weight:700;color:#fff">IAA Transportation</div>
+  <div class="logo-box"><img src="2026/Image/IAA TRANSPORTATION 2026.png" alt="IAA Transportation 2026"></div>
+  <div class="header-caption"></div>
+<span class="header-brand">YouTobe info.</span></header>
+
+<main class="main">
+  <div class="page-header">
+    <h1>IAA Transportation</h1>
+    <p>2026</p>
+  </div>
+
+  <div class="tiles">
+    <a href="2026/index.html" class="tile" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">
+      <div class="tile-icon">
+        <div class="card-label">Information</div>
+        2026
+      </div>
+      <div class="card-content">
+        <h2 class="tile-title">IAA Transportation 2026</h2>
+        <p class="tile-desc">ドイツ・ハノーバーで開催される商用車見本市。</p>
+      </div>
+    </a>
+
+    <a href="Example/index.html" class="tile" target="_blank" rel="noopener noreferrer" onclick="window.open(this.href, '_blank', 'noopener,noreferrer'); return false;">
+      <div class="tile-icon">
+        <div class="card-label">Example</div>
+        Example
+      </div>
+      <div class="card-content">
+        <h2 class="tile-title">Example</h2>
+        <p class="tile-desc">サンプルコンテンツとテンプレート</p>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="footer">
+  YouTobe info.</footer>
+
+</body>
+</html>

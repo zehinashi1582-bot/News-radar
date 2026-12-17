@@ -93,5 +93,34 @@ html,body{margin:0;padding:0;background:#f5f5f5;color:#222;font-family:Arial,"Yu
   </div>
 </main>
 <footer class="footer">The source of YouTube.</footer>
-</body>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getDatabase } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyADr7uMymT9ABMzQUdy49ljQfndmHtIK0g",
+    authDomain: "news-radar-6d5c3.firebaseapp.com",
+    databaseURL: "https://news-radar-6d5c3-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "news-radar-6d5c3",
+    storageBucket: "news-radar-6d5c3.firebasestorage.app",
+    messagingSenderId: "723670804449",
+    appId: "1:723670804449:web:904081b8b5b9bde45354a0",
+    measurementId: "G-T4BDYVJL8K"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+console.log("Firebase initialized");
+</script>
+
+
+</body>  
 </html>
